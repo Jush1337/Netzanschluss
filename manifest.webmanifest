@@ -1,0 +1,22 @@
+{
+  "name": "Netzanschluss lernen",
+  "short_name": "Netzanschluss",
+  "description": "Nachschlagewerk und Übungen zu Netzanschluss, Zählerschrank, Messkonzepten und Normen",
+  "lang": "de",
+  "start_url": "./index.html",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "background_color": "#14110f",
+  "theme_color": "#14110f",
+  "icons": [
+    {"src": "symbole/192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "symbole/512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "symbole/maske.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Üben", "url": "./ueben.html#lernen"},
+    {"name": "Prüfung", "url": "./ueben.html#pruefung"},
+    {"name": "Suchen", "url": "./lesen.html#v-suche"}
+  ]
+}
