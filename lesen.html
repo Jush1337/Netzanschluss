@@ -215,7 +215,7 @@ dialog::backdrop{background:#000a}
 #mnl h3{font-size:13px;font-weight:700;color:var(--red);margin:0;padding:20px 16px 4px}.mk>a{display:flex!important;align-items:center;min-height:50px}.mk>a b{font-weight:600}
 
 /* Fachwörter und Erklärfenster */
-a.bg{cursor:pointer;text-decoration:underline dotted;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px}a.bg:active{color:var(--red)}a.bg sub{text-decoration:inherit}
+a.bg{cursor:pointer;color:inherit;text-decoration:none;background:color-mix(in srgb,var(--ink) 11%,transparent);border-radius:4px;padding:.1em .2em;margin:0 -.1em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background .15s}a.bg:hover,a.bg:active{background:color-mix(in srgb,var(--ink) 24%,transparent)}
 #bgd{border:0;padding:0;margin:auto auto 0;width:100%;max-width:640px;height:fit-content;max-height:82dvh;background:var(--bg);color:var(--ink);border-top:3px solid var(--red);overflow-y:auto;overscroll-behavior:contain}
 #bgd .dk{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;align-items:center;border-bottom:1px solid var(--soft);padding:4px 6px 4px 16px}#bgd .dk h2{flex:1;font-size:20px;line-height:1.2;margin:0}#bgd .dk button{font:inherit;font-size:22px;border:0;background:transparent;color:inherit;width:48px;min-height:48px;padding:0;cursor:pointer;text-align:center}#bgz{margin-left:-14px}
 #bgb{padding:14px 16px calc(22px + env(safe-area-inset-bottom))}#bgb p{margin:0 0 12px}#bgb .lead{font-size:17px;font-weight:600}#bgb label{font-size:14px;font-weight:700;display:block;margin-bottom:4px}
@@ -224,6 +224,24 @@ a.bg{cursor:pointer;text-decoration:underline dotted;text-decoration-color:var(-
 .bgk{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 12px}.kn_,.frg,#fgs,#fgk{font:inherit;font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:8px 14px;border:1.5px solid var(--line);border-radius:3px;background:transparent;color:inherit;text-decoration:none;cursor:pointer;text-align:start}.haupt_{background:var(--redbg);border-color:var(--redbg);color:#fff}
 .frg svg,#kkf svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media(min-width:900px){#bgd{margin:auto}}
+
+/* Fotos: Zahlen am Rand, Nahaufnahme im Fenster */
+.fb.rand{padding-inline:28px}.fb img,.fbz img{cursor:zoom-in}.fb svg.li{position:absolute;left:0;top:0;width:100%;pointer-events:none;fill:none;overflow:visible}
+.fb svg.li path,.fb svg.li circle{stroke:#fff;stroke-width:1.3}.fb svg.li .h{stroke:#000b;stroke-width:3.4}.fb svg.li .an path:not(.h),.fb svg.li .an circle:not(.h){stroke:#ff6a48;stroke-width:2}.fb svg.li .gut path:not(.h),.fb svg.li .gut circle:not(.h){stroke:#5fd389;stroke-width:2}
+.fb.rand>span>button,.fb.rand>button:not(.lup),.fb.rand>span[style]{width:22px;height:22px;margin:-11px 0 0 -11px;border:0;font-size:12px;line-height:22px;box-shadow:none;z-index:1;text-align:center}.fb.rand button::after{inset:-5px -3px}
+.fb.rand button:not(.lup)[aria-pressed=true],.fb.rand button:not(.lup):hover{background:#fff;color:#14110f;box-shadow:0 0 0 2px #c8371e}
+.fb span.rg{width:34px;height:34px;margin:-17px 0 0 -17px;background:transparent;border:2.5px solid #ff6a48;box-shadow:0 0 0 1.5px #000a,inset 0 0 0 1.5px #000a;cursor:zoom-in}
+.fbz{position:relative;width:fit-content;max-width:100%}
+.fb button.lup,.fbz button.lup{position:absolute;right:6px;bottom:6px;left:auto;top:auto;margin:0;width:38px;height:38px;min-height:0;padding:0;border:0;border-radius:3px;background:#000a;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:none;z-index:1}.fb.rand button.lup{right:34px}.lup svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#fzd{border:0;padding:0;margin:0;width:100vw;max-width:none;height:100dvh;max-height:none;background:#0d0b0a;color:#f1ede7;overflow:hidden}#fzd[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto}
+#fzd button{font:inherit;color:inherit;background:transparent;cursor:pointer}
+.fzk{display:flex;align-items:center;justify-content:space-between;padding:max(4px,env(safe-area-inset-top)) 4px 4px 16px}.fzk b{font-size:16px}.fzk button{border:0;width:48px;height:48px;font-size:22px!important}
+.fzb{position:relative;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.fzb img{position:absolute;left:0;top:0;max-width:none;display:block;pointer-events:none}
+.fzm button{position:absolute;left:0;top:0;width:0;height:0;border:0;padding:0}.fzm i{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1.5px #000a,inset 0 0 0 1.5px #000a}.fzm i::after{content:"";position:absolute;inset:-12px}.fzm b{position:absolute;left:9px;top:-25px;min-width:20px;height:20px;line-height:20px;border-radius:10px;background:#c8371e;color:#fff;font-size:12px;text-align:center}
+.fzm .an i,.fzm .ln i{width:46px;height:46px;margin:-23px 0 0 -23px;border-color:#ff6a48}.fzm .an b{display:none}
+.fzs{display:flex;justify-content:center;gap:8px;padding:8px}.fzs button{min-width:52px;min-height:46px;border:1.5px solid #8a827a;border-radius:3px;padding:4px 14px}.fzs button:disabled{opacity:.45}
+.fzt{padding:6px 8px calc(14px + env(safe-area-inset-bottom));min-height:118px;max-height:34dvh;overflow-y:auto}.fzn{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;max-width:720px;margin:auto}.fzn>button{border:0;font-size:34px!important;min-height:64px}.fzn p,.fzh{margin:2px 0 0;font-size:15px;line-height:1.4}.fzh{text-align:center;color:#c0b8af}.fzn .fzw{border:1.5px solid #8a827a;border-radius:3px;min-height:48px;padding:8px 14px}
+.nahb{display:block;position:relative;width:100%;aspect-ratio:16/10;max-width:420px;margin:10px 0 0;border:0!important;padding:0!important;background-color:#000;background-repeat:no-repeat;border-radius:3px;cursor:zoom-in}
 /* Leseseite als App */
 #nav.kk{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:0;padding-inline:max(4px,calc((100vw - 1208px)/2));border-bottom:2px solid var(--line);border-top:0;min-height:52px;overflow:visible}
 #nav.kk a,#nav.kk button{border:0;min-height:48px;padding:8px 6px;font-size:15px;font-weight:500;display:flex;align-items:center;text-decoration:none;white-space:nowrap}#nav.kk button{justify-content:center}#nav.kk #kkt{display:block;text-align:start;overflow:hidden;text-overflow:ellipsis;font-weight:700;font-size:16px}#nav.kk button:hover{background:transparent;color:inherit}
@@ -966,9 +984,9 @@ dialog::backdrop{background:#000a}
 </section>
 <section class="black" id="fotos">
 <h2>Zählerschränke auf echten Fotos</h2>
-<p>In Wirklichkeit ist selten alles so aufgeräumt wie in der Zeichnung. Wähl ein Foto und tipp auf die Nummern.</p>
+<p>In Wirklichkeit ist selten alles so aufgeräumt wie in der Zeichnung. Wähl ein Foto. Ein Tipp auf eine Zahl holt das Bauteil nah heran.</p>
 <div class="fw" id="fw"></div>
-<div class="fo" id="fo"><div><div class="fb" id="fb"></div><p class="note" id="fq" style="margin-top:10px"></p><div class="fl"><button type="button" id="fz">Foto vergrößern</button><button type="button" id="fv" aria-pressed="false">Namen verdecken</button></div></div>
+<div class="fo" id="fo"><div><div class="fb" id="fb"></div><p class="note" id="fq" style="margin-top:10px"></p><div class="fl"><button type="button" id="fz">Foto groß ansehen</button><button type="button" id="fv" aria-pressed="false">Namen verdecken</button></div></div>
 <div><h3 id="ft"></h3><p id="fi"></p><ol class="fl2" id="fl"></ol><div class="ur" id="fu"></div></div></div>
 </section>
 <section data-ix="schrank">
@@ -1522,6 +1540,15 @@ dialog::backdrop{background:#000a}
 </div>
 
 <div id="v-rechnen" data-view hidden>
+<section id="t-wirt">
+<h2>Lohnt sich die PV-Anlage?</h2>
+<p>Der Rechner zeigt, nach wie vielen Jahren PV-Anlage und Speicher bezahlt sind. Für Einfamilienhaus, Gewerbe, Mehrfamilienhaus und zum Nachrüsten eines Speichers.</p>
+<p><a class="kn_ haupt_" href="wirtschaft.html">PV-Wirtschaftlichkeit berechnen</a></p>
+<h3>Die wichtigsten Kennzahlen</h3>
+<ul><li><b>Amortisation:</b> die Jahre, bis die Anlage mehr eingebracht hat, als sie gekostet hat.</li><li><b>Rendite (interner Zinsfuß):</b> so viel Zinsen müsste ein Sparkonto bringen, damit am Ende gleich viel herauskommt.</li><li><b>Kapitalwert:</b> der Gewinn in heutigem Geld. Über null lohnt sich die Anlage.</li><li><b>Stromgestehungskosten:</b> alle Kosten geteilt durch den genutzten Solarstrom, in ct/kWh.</li></ul>
+<h3>Was die Rechnung am stärksten beeinflusst</h3>
+<ul><li><b>Eigenverbrauch:</b> Selbst genutzter Strom spart den vollen Strompreis. Eingespeister bringt nur die Vergütung.</li><li><b>Preis je kWp:</b> Große Anlagen kosten je kWp weniger.</li><li><b>Speicher:</b> Er erhöht den Eigenverbrauch, verlängert aber oft die Amortisation.</li><li><b>Strompreis:</b> Steigt er schneller, ist die Anlage früher bezahlt.</li></ul>
+</section>
 <section id="kwkva" data-ix="blind">
 <h2>kW in kVA umrechnen</h2>
 <p><b>kW</b> ist die Leistung, die wirklich etwas tut: heizen, drehen, laden. <b>kVA</b> ist die Leistung, für die Kabel, Sicherung und Trafo gebaut sein müssen. Dazwischen steht der <b>cos φ</b>, gesprochen „Kosinus Phi“.</p>
@@ -2313,92 +2340,92 @@ Object.entries(B).forEach(([k,b])=>{if(!['f2','wb','rcd','ls','sz'].includes(k))
 const CC={a:['CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0/'],b:['CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'],c:['CC BY-SA 3.0','https://creativecommons.org/licenses/by-sa/3.0/'],p:['gemeinfrei','']};
 const FT=[
 {i:'labor',t:'Moderner Zählerschrank',j:'um 2018',x:'Ausstellungsstück im Labor der Netze BW. Links das Zählerfeld, rechts das Verteilerfeld. So sieht es nach einem neuen Einbau aus.',u:'Beste Ausgangslage. Im Raum über dem Zähler ist neben dem Gateway noch Platz, etwa für eine Steuerbox. Es fehlt auf dem Foto eine sichtbare Schnittstelle für § 14a, denn die wurde erst später Pflicht.',m:[
-[37,78.5,'SLS-Schalter','Dreipolig, beschriftet mit L1, L2, L3. Aufdruck „E 50“, also 50 A. Er sitzt unter dem Zähler im netzseitigen Anschlussraum.'],
-[31.5,60.5,'Zähler (eHZ)','Elektronischer Drehstromzähler, nur aufgesteckt. Er wird ohne Schrauben getauscht.'],
-[44.8,54.5,'Platz für zweiten Zähler','Noch verschlossen. Hier könnte zum Beispiel ein eigener Zähler für Wärmepumpe oder Wallbox hin.'],
-[37,39.3,'Smart-Meter-Gateway','Sitzt im Raum für Zusatzanwendungen. Auf der Abdeckung steht, dass das Lösen der Plombe nicht erlaubt ist.'],
-[37,28.5,'Anlagenseitiger Anschlussraum','Hinter dem Zähler beginnt die Kundenanlage. Hier sitzen drei Schraubkappen, das sieht nach einem Sicherungssockel aus.'],
-[56.2,37.2,'FI-Schutz','Erstes Gerät jeder Reihe, mit blauer Prüftaste. Aufdruck 0,03 A, also 30 mA.'],
-[68.7,37.2,'LS-Schalter','Zehn Stück je Reihe, beschriftet mit B10.'],
+[30.5,78.5,'SLS-Schalter','Dreipolig, beschriftet mit L1, L2, L3. Aufdruck „E 50“, also 50 A. Er sitzt unter dem Zähler im netzseitigen Anschlussraum.'],
+[31.5,53.5,'Zähler (eHZ)','Elektronischer Drehstromzähler, nur aufgesteckt. Er wird ohne Schrauben getauscht.'],
+[45,54.5,'Platz für zweiten Zähler','Noch verschlossen. Hier könnte zum Beispiel ein eigener Zähler für Wärmepumpe oder Wallbox hin.'],
+[30,39.2,'Smart-Meter-Gateway','Sitzt im Raum für Zusatzanwendungen. Auf der Abdeckung steht, dass das Lösen der Plombe nicht erlaubt ist.'],
+[30.5,28.3,'Anlagenseitiger Anschlussraum','Hinter dem Zähler beginnt die Kundenanlage. Hier sitzen drei Schraubkappen, das sieht nach einem Sicherungssockel aus.'],
+[57,33.6,'FI-Schutz','Erstes Gerät jeder Reihe, mit blauer Prüftaste. Aufdruck 0,03 A, also 30 mA.'],
+[68,33.6,'LS-Schalter','Zehn Stück je Reihe, beschriftet mit B10.'],
 [66.4,62,'Freie Reihen','Reserve für spätere Stromkreise, mit Blindstreifen verschlossen.'],
-[62.5,81,'Dreipoliges Gerät','Hier kommt vermutlich die Zuleitung vom Zählerfeld an. Genau erkennen lässt es sich auf dem Foto nicht.']],a:'Franziska Fahrbach',c:'a',s:'Zertifiziertes_Smart_Meter_Gateway.jpg'},
+[57,81,'Dreipoliges Gerät','Hier kommt vermutlich die Zuleitung vom Zählerfeld an. Genau erkennen lässt es sich auf dem Foto nicht.']],a:'Franziska Fahrbach',c:'a',s:'Zertifiziertes_Smart_Meter_Gateway.jpg'},
 {i:'imsys',t:'Intelligentes Messsystem',j:'2024',x:'Ein Dreipunkt-Zähler mit aufgesetztem Gateway. Die Nummern hat der Fotograf unkenntlich gemacht.',u:'Zähler und Gateway sind auf dem neuen Stand. Für § 14a fehlt die Steuerbox. Ob dafür Platz ist, zeigt erst der ganze Schrank.',m:[
-[86.5,13.4,'Zweirichtungszähler','Misst Bezug und Einspeisung. Die beiden Pfeile auf dem Typenschild zeigen das.'],
-[69.5,19.6,'Anzeige','1.8.0 ist der Zählerstand für Bezug, 2.8.0 wäre Einspeisung.'],
-[81,21.5,'Optische Schnittstelle','Hier passt ein Lesekopf drauf, zum Beispiel für einen Energiemanager.'],
-[72,38.8,'Smart-Meter-Gateway','Steckt in einer Abdeckung vor dem Zähler. Das Wappen gehört zum BSI-Zertifikat.'],
-[92,49,'HAN-Buchse','Schnittstelle für den Kunden, um eigene Messwerte auszulesen.'],
-[57.5,69.6,'Plombe','Rot und versiegelt. Nur der Messstellenbetreiber darf sie öffnen.'],
-[24,85.7,'Klemmenabdeckung','Dahinter liegen die Anschlüsse des Zählers.'],
-[73,85,'Zählerwechsel-Aufkleber','Hier trägt der Monteur Stände des alten und neuen Zählers ein.']],a:'Achimsh',c:'a',s:'2024-SmartMeter.jpg'},
+[31,13,'Zweirichtungszähler','Misst Bezug und Einspeisung. Die beiden Pfeile auf dem Typenschild zeigen das.'],
+[51,18.5,'Anzeige','1.8.0 ist der Zählerstand für Bezug, 2.8.0 wäre Einspeisung.'],
+[81,16.4,'Optische Schnittstelle','Hier passt ein Lesekopf drauf, zum Beispiel für einen Energiemanager.'],
+[66,46,'Smart-Meter-Gateway','Steckt in einer Abdeckung vor dem Zähler. Das Wappen gehört zum BSI-Zertifikat.'],
+[86,49.5,'HAN-Buchse','Schnittstelle für den Kunden, um eigene Messwerte auszulesen.'],
+[51.5,69.5,'Plombe','Rot und versiegelt. Nur der Messstellenbetreiber darf sie öffnen.'],
+[18,88,'Klemmenabdeckung','Dahinter liegen die Anschlüsse des Zählers.'],
+[49,85,'Zählerwechsel-Aufkleber','Hier trägt der Monteur Stände des alten und neuen Zählers ein.']],a:'Achimsh',c:'a',s:'2024-SmartMeter.jpg'},
 {i:'digital',t:'Zwei Zählerfelder nebeneinander',j:'um 2010',x:'Stecktechnik mit getrennten Feldern für Wärmepumpe und Haus. Nur ein Zähler ist eingesetzt.',u:'Gut geeignet. Für Modul 2 nach § 14a ist der eigene Zählerplatz schon da.',m:[
-[18.3,60,'Leerer Zählerplatz','Die Grundplatte (BKE-I) ist montiert, der Zähler fehlt noch.'],
-[67.7,74,'Elektronischer Zähler','Drehstromzähler auf der gleichen Grundplatte.'],
+[18.3,45,'Leerer Zählerplatz','Die Grundplatte (BKE-I) ist montiert, der Zähler fehlt noch.'],
+[64.5,58,'Elektronischer Zähler','Drehstromzähler auf der gleichen Grundplatte.'],
 [38.7,46,'Vorgestanzter Platz','Je Feld passen zwei Zähler. Die gestrichelte Fläche wird dafür ausgeschnitten.'],
-[81,36.4,'Optische Schnittstelle','Zum Auslesen mit einem Lesekopf.'],
-[28,14.3,'Beschriftung','„Zähler Wärmepumpe“ und „Zähler Haus“. Ohne klare Beschriftung wird später der falsche Zähler getauscht.'],
-[82,65,'Verriegelung','Sichert den Zähler auf seiner Platte.']],a:'sarang',c:'p',s:'Digitalzähler.jpg'},
+[73.5,36.3,'Optische Schnittstelle','Zum Auslesen mit einem Lesekopf.'],
+[14,14.3,'Beschriftung','„Zähler Wärmepumpe“ und „Zähler Haus“. Ohne klare Beschriftung wird später der falsche Zähler getauscht.'],
+[77,64.5,'Verriegelung','Sichert den Zähler auf seiner Platte.']],a:'sarang',c:'p',s:'Digitalzähler.jpg'},
 {i:'smgw',t:'Gateway von Nahem',j:'Mustergerät',x:'Ein Smart-Meter-Gateway auf der Hutschiene, ohne Abdeckung. Hier siehst du alle Anschlüsse.',u:'Für § 14a ist CLS der wichtigste Anschluss: Von dort geht es zur Steuerbox.',m:[
-[55,39.6,'Smart-Meter-Gateway','Gehört dem Messstellenbetreiber. Dieses Stück ist ein Muster ohne Funktion.'],
-[29,84,'PWR','Stromversorgung, abgenommen aus dem ungemessenen Bereich.'],
-[49,82,'SIM','Verbindung über Mobilfunk.'],
-[72,75.5,'CLS','Datenkabel zur Steuerbox.'],
-[73,62.5,'HAN','Schnittstelle für den Kunden.'],
-[58,25.5,'Antennenanschluss','Im Keller führt von hier oft ein Kabel zu einer Antenne außerhalb des Schranks.'],
-[17,60,'Plombe','Am Draht hängt das Siegel.']],a:'Pichiciago',c:'a',s:'Smart-meter-gateway.jpg'},
+[45,38,'Smart-Meter-Gateway','Gehört dem Messstellenbetreiber. Dieses Stück ist ein Muster ohne Funktion.'],
+[36,81,'PWR','Stromversorgung, abgenommen aus dem ungemessenen Bereich.'],
+[48.7,76,'SIM','Verbindung über Mobilfunk.'],
+[64,75.5,'CLS','Datenkabel zur Steuerbox.'],
+[62.5,65,'HAN','Schnittstelle für den Kunden.'],
+[49.5,26,'Antennenanschluss','Im Keller führt von hier oft ein Kabel zu einer Antenne außerhalb des Schranks.'],
+[23,60,'Plombe','Am Draht hängt das Siegel.']],a:'Pichiciago',c:'a',s:'Smart-meter-gateway.jpg'},
 {i:'holz60',t:'Einbauschrank der 1960er',j:'Zähler von 2004',x:'Holzschrank mit schwarzen Kunststoffplatten. Über Jahrzehnte wurde immer nur das Nötigste ersetzt. Solche Schränke triffst du im Altbau häufig.',u:'Kein Platz für Gateway und Steuerbox, kein SLS-Schalter zu sehen, kein FI-Schalter zu sehen. Bei Wallbox oder PV ist ein neuer Zählerschrank der richtige Weg.',m:[
-[43.7,13.6,'Automaten mit Druckknopf','Die ältesten Geräte im Schrank: ein Knopf zum Einschalten, ein kleiner zum Auslösen.'],
-[29,13.6,'Nachgerüstete LS-Schalter','Aufdruck „H 16 A“. H ist eine alte Auslösekennlinie, heute wird B oder C eingebaut.'],
-[41,23.8,'Stromkreisliste','Handschriftlich und mehrfach geändert. Vor einer Planung nachprüfen.'],
-[65.6,24.6,'Drei Automaten für Drehstrom','Einzelne Geräte, nicht mechanisch verbunden. Schaltet einer ab, bleiben die anderen beiden an.'],
-[42.7,38,'Schraubsicherungen','Drei belegt, einer leer. Sie sitzen hier über dem Zähler.'],
-[46,58.6,'Ferraris-Zähler','Mit Drehscheibe und Zählwerk. 10(60) A: Nennstrom 10 A, höchstens 60 A.'],
-[34.5,68,'Eichmarke','Zeigt, bis wann der Zähler gültig geeicht ist.'],
+[43.5,17,'Automaten mit Druckknopf','Die ältesten Geräte im Schrank: ein Knopf zum Einschalten, ein kleiner zum Auslösen.'],
+[29,17,'Nachgerüstete LS-Schalter','Aufdruck „H 16 A“. H ist eine alte Auslösekennlinie, heute wird B oder C eingebaut.'],
+[41,22,'Stromkreisliste','Handschriftlich und mehrfach geändert. Vor einer Planung nachprüfen.'],
+[66,28,'Drei Automaten für Drehstrom','Einzelne Geräte, nicht mechanisch verbunden. Schaltet einer ab, bleiben die anderen beiden an.'],
+[43.5,42,'Schraubsicherungen','Drei belegt, einer leer. Sie sitzen hier über dem Zähler.'],
+[28,58.5,'Ferraris-Zähler','Mit Drehscheibe und Zählwerk. 10(60) A: Nennstrom 10 A, höchstens 60 A.'],
+[27.5,67.8,'Eichmarke','Zeigt, bis wann der Zähler gültig geeicht ist.'],
 [30,78.5,'Plombierte Klemmenabdeckung','Hier ist der Zähler angeschlossen.'],
-[82,52.4,'Lose Leitungen im Schrank','Die Rückwand ist aus Holz. Heute würde man so nicht mehr bauen.']],a:'Phiarc',c:'a',s:'Mid-1960s_wooden_main_distribution_board.jpg'},
+[78,52,'Lose Leitungen im Schrank','Die Rückwand ist aus Holz. Heute würde man so nicht mehr bauen.']],a:'Phiarc',c:'a',s:'Mid-1960s_wooden_main_distribution_board.jpg'},
 {i:'ddr',t:'Zählertafel aus der DDR',j:'ohne Zähler',x:'Tafel mit Sicherungssockeln, hier ohne Zähler und Sicherungen. In Ostdeutschland noch oft zu finden.',u:'Nicht weiterverwenden. Die TAB 2026 sieht bei neuen Wallboxen, Speichern oder PV-Anlagen einen neuen Zählerschrank vor.',m:[
-[38.7,20,'Schraubsicherungen','Vier Fassungen ohne Einsätze. Ohne eingeschraubte Kappe ist der Kontakt berührbar.'],
+[40,13.5,'Schraubsicherungen','Vier Fassungen ohne Einsätze. Ohne eingeschraubte Kappe ist der Kontakt berührbar.'],
 [26,53,'Zählertafel','Schwarzer Kunststoff ohne Gehäuse und ohne Tür.'],
 [50,66,'Schiene für den Zähler','Das Schraubloch oben und die Nut passen zu verschieden großen Zählern. Das ist die Dreipunkt-Befestigung.'],
-[84,83.7,'Untere Befestigung','Zwei Langlöcher für die unteren Schrauben.'],
+[84,83.5,'Untere Befestigung','Zwei Langlöcher für die unteren Schrauben.'],
 [47,91.5,'Klemmenkasten','Hier kommen die Leitungen an.']],a:'Rergeshhheim',c:'b',s:'Sicherungskasten_ohne_Schmelzsicherungen_und_Zähler.jpg'},
 {i:'rundsteuer',t:'Alte Zähler und Rundsteuerung',j:'ausgebaut',x:'Drei Geräte, die bis heute in vielen Kellern hängen. So wurde früher zwischen Tag- und Nachtstrom umgeschaltet.',u:'Der Rundsteuerempfänger war die alte Art der Fernsteuerung. Neue Anlagen nach § 14a brauchen Gateway und Steuerbox.',m:[
-[16,47,'Rundsteuerempfänger','Empfängt Signale über das Stromnetz und schaltet Tarife oder Geräte.'],
-[41.7,50.5,'Wechselstromzähler','Einphasig, mit zwei Zählwerken.'],
-[73,58,'Drehstromzähler','Dreiphasig, mit zwei Zählwerken für zwei Tarife.'],
-[92,20,'Zwei Zählwerke','Das eine zählt im Hochtarif, das andere im Niedertarif.'],
-[50,66,'Klemmendeckel','Darunter die Anschlüsse, seitlich die Plomben.']],a:'Electronicfox',c:'a',s:'StromzählerRundsteuer.jpg'},
+[14.5,30,'Rundsteuerempfänger','Empfängt Signale über das Stromnetz und schaltet Tarife oder Geräte.'],
+[41.5,32,'Wechselstromzähler','Einphasig, mit zwei Zählwerken.'],
+[79,35,'Drehstromzähler','Dreiphasig, mit zwei Zählwerken für zwei Tarife.'],
+[76.5,20,'Zwei Zählwerke','Das eine zählt im Hochtarif, das andere im Niedertarif.'],
+[42.5,66,'Klemmendeckel','Darunter die Anschlüsse, seitlich die Plomben.']],a:'Electronicfox',c:'a',s:'StromzählerRundsteuer.jpg'},
 {i:'hak2010',t:'Hausanschlusskasten, neuer',j:'Kunststoff',x:'Die Grenze zwischen Netz und Haus. Meist im Keller, dort wo das Kabel hereinkommt.',u:'Die Größe der Sicherung steht nicht außen. Sie muss beim Netzbetreiber erfragt oder vom Elektrobetrieb abgelesen werden.',m:[
 [49,94.5,'Netzanschlusskabel','Kommt durch die Wand aus der Straße.'],
 [35.4,45.8,'Deckel','Dahinter sitzen die drei NH-Sicherungen.'],
 [35.4,71.5,'Anschlussraum für das Kabel','Hier wird das Netzkabel aufgelegt.'],
-[25,18.5,'Hauptleitung','Führt weiter zum Zählerschrank.'],
-[52.5,13,'Schutzleiter','Grün-gelb, vermutlich zur Haupterdungsschiene.']],a:'Nogo',c:'p',s:'Hausanschlusskasten_2010.jpg'},
+[31,18,'Hauptleitung','Führt weiter zum Zählerschrank.'],
+[46,13,'Schutzleiter','Grün-gelb, vermutlich zur Haupterdungsschiene.']],a:'Nogo',c:'p',s:'Hausanschlusskasten_2010.jpg'},
 {i:'hak70',t:'Hausanschlusskasten, alt',j:'1970er',x:'Bakelit mit Schraubsicherungen. Der Aufdruck „2 × 3 × 63 A“ heißt: zwei Abgänge mit je drei Sicherungen bis 63 A.',u:'Vor einer Wallbox immer den Netzbetreiber fragen. Kasten und Kabel aus dieser Zeit sind oft der Engpass.',m:[
-[54,94,'Netzanschlusskabel','Von unten, aus der Straße.'],
-[73,69,'Kabelendverschluss','Trichterförmiges Gehäuse um das Kabelende.'],
+[42.7,92,'Netzanschlusskabel','Von unten, aus der Straße.'],
+[66,68,'Kabelendverschluss','Trichterförmiges Gehäuse um das Kabelende.'],
 [47,57,'Sicherungsdeckel','Aufdruck 2 × 3 × 63 A, 500 V. Das ist die Größe der Sockel, die eingesetzte Sicherung kann kleiner sein.'],
-[62.5,34.4,'Plombe','Vom Netzbetreiber. Der Deckel trägt den Hinweis, dass das Lösen verboten ist.'],
-[50.5,4.5,'Zwei Abgänge','Für zwei Hauptleitungen.'],
-[30,77,'Hinweisschild','Der Anschluss muss zugänglich bleiben, Brennbares darf nicht daneben liegen.']],a:'Markus Hekman',c:'a',s:'Hausanschlusskasten.jpg'},
+[50,33.5,'Plombe','Vom Netzbetreiber. Der Deckel trägt den Hinweis, dass das Lösen verboten ist.'],
+[36,4,'Zwei Abgänge','Für zwei Hauptleitungen.'],
+[50,77,'Hinweisschild','Der Anschluss muss zugänglich bleiben, Brennbares darf nicht daneben liegen.']],a:'Markus Hekman',c:'a',s:'Hausanschlusskasten.jpg'},
 {i:'uv',t:'Stromkreisverteiler',j:'Unterputz',x:'Der „Sicherungskasten“ in der Wohnung. Hier gibt es keinen Zähler, nur die einzelnen Stromkreise.',u:'Für eine Wallbox braucht es einen eigenen Stromkreis. Hier sind alle Reihen voll, also wäre ein zusätzlicher Verteiler nötig.',m:[
-[36.6,24.5,'FI-Schutzschalter','Breiter als ein LS-Schalter. Schützt mehrere Stromkreise gemeinsam.'],
-[41,46,'LS-Schalter','Einer je Stromkreis.'],
-[58.4,24.5,'Stromstoßschalter','Blau. Schaltet Licht, das mit Tastern bedient wird.'],
-[36,79,'Reihenklemmen','Hier werden die Leitungen sauber aufgelegt.'],
-[62,79,'Neozed-Sicherungen','Drei Schraubsicherungen, mit eigenem Schild darüber.'],
-[62,60.5,'Beschriftung','Jeder Platz trägt seinen Raum. So soll es sein.']],a:'Uwe Schwöbel',c:'c',s:'Unterverteilung.jpg'},
+[37.5,31,'FI-Schutzschalter','Breiter als ein LS-Schalter. Schützt mehrere Stromkreise gemeinsam.'],
+[35,52,'LS-Schalter','Einer je Stromkreis.'],
+[58.5,31.5,'Stromstoßschalter','Blau. Schaltet Licht, das mit Tastern bedient wird.'],
+[36,72.5,'Reihenklemmen','Hier werden die Leitungen sauber aufgelegt.'],
+[61.5,72.5,'Neozed-Sicherungen','Drei Schraubsicherungen, mit eigenem Schild darüber.'],
+[62,60,'Beschriftung','Jeder Platz trägt seinen Raum. So soll es sein.']],a:'Uwe Schwöbel',c:'c',s:'Unterverteilung.jpg'},
 {i:'lauterach',t:'Verteiler ohne Abdeckung',j:'Österreich, 1950er mit Umbauten',x:'Geöffneter Verteiler, in den über Jahrzehnte nachgerüstet wurde. Aus Österreich, die Technik ist aber vergleichbar. Nur Fachleute dürfen so einen Kasten öffnen.',u:'Vor jeder Erweiterung erst aufräumen, messen und einen Plan erstellen. Sonst weiß niemand, welche Ader wohin geht.',m:[
-[15.6,90,'FI-Schalter','Vierpolig, 40 A, mit Prüfknopf.'],
-[48,92,'LS-Schalter','Eine lange Reihe, darunter eine Kupferschiene zur Verteilung.'],
-[80,14.5,'Schienen für N und PE','Oben blaue Neutralleiter, darunter grün-gelbe Schutzleiter.'],
-[24.5,67,'Schraubsicherungen','Drei Stück, vor den Automaten.'],
-[68,48,'Netzteil','Für die Türsprechanlage.'],
-[78,68.5,'Installationsschütz','Schaltet größere Verbraucher, zum Beispiel einen Warmwasserspeicher.'],
-[48,33,'Lose Steueradern','Nicht beschriftet und nicht befestigt. Das macht die Fehlersuche schwer.']],a:'Asurnipal',c:'a',s:'Lauterach-Distribution_board-1950s-01ASD.jpg'}];
+[15.6,82,'FI-Schalter','Vierpolig, 40 A, mit Prüfknopf.'],
+[48,82,'LS-Schalter','Eine lange Reihe, darunter eine Kupferschiene zur Verteilung.'],
+[82,22,'Schienen für N und PE','Oben blaue Neutralleiter, darunter grün-gelbe Schutzleiter.'],
+[24,57.5,'Schraubsicherungen','Drei Stück, vor den Automaten.'],
+[67,59,'Netzteil','Für die Türsprechanlage.'],
+[78.5,58,'Installationsschütz','Schaltet größere Verbraucher, zum Beispiel einen Warmwasserspeicher.'],
+[58,43,'Lose Steueradern','Nicht beschriftet und nicht befestigt. Das macht die Fehlersuche schwer.']],a:'Asurnipal',c:'a',s:'Lauterach-Distribution_board-1950s-01ASD.jpg'}];
 const MS={digital:[960,720],holz60:[960,2098],hak70:[960,1280],uv:[486,626],smgw:[960,960],ddr:[960,1887],lauterach:[1100,825],hak2010:[960,1528],imsys:[960,1459],kompensation:[960,720],rundsteuer:[960,723],labor:[1100,1649]};
 FT.forEach(f=>[f.b,f.h]=MS[f.i]);
-const KF={b:MS.kompensation[0],h:MS.kompensation[1],i:'kompensation',t:'Kompensationsanlage, 75 kvar',m:[[27,5,'Sicherungen','Je Stufe drei NH-Sicherungen.'],[46,34,'Schütze','Schalten die Stufen zu und ab.'],[22.5,54,'Drosseln','Verhindern Resonanz mit Oberschwingungen. Daran erkennst du eine verdrosselte Anlage.'],[35.5,95,'Kondensatoren','Die Metallbecher unten liefern die Blindleistung.'],[85,31,'Regler','In der Tür, hier von hinten. Misst den cos φ am Anschluss.'],[80.7,79,'Lüfter','Kondensatoren altern schneller, wenn sie warm werden.']],a:'Echoray',c:'a',s:'PFCunit-inside.jpg'};
+const KF={b:MS.kompensation[0],h:MS.kompensation[1],i:'kompensation',t:'Kompensationsanlage, 75 kvar',m:[[27,16,'Sicherungen','Je Stufe drei NH-Sicherungen.'],[34,35,'Schütze','Schalten die Stufen zu und ab.'],[30,54,'Drosseln','Verhindern Resonanz mit Oberschwingungen. Daran erkennst du eine verdrosselte Anlage.'],[35,81,'Kondensatoren','Die Metallbecher unten liefern die Blindleistung.'],[84,17,'Regler','In der Tür, hier von hinten. Misst den cos φ am Anschluss.'],[80,90,'Lüfter','Kondensatoren altern schneller, wenn sie warm werden.']],a:'Echoray',c:'a',s:'PFCunit-inside.jpg'};
 const bild=f=>`img/${f.i}.jpg`,cred=f=>`Foto: ${f.a}, ${CC[f.c][1]?`<a href="${CC[f.c][1]}">${CC[f.c][0]}</a>`:CC[f.c][0]}, <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f.s)}">Wikimedia Commons</a>. Verkleinert, Nummern ergänzt.`;
 FT.forEach(f=>ein('Foto',`<img src="img/t-${f.i}.jpg" alt="" loading="lazy">`,f.t+(f.j?`, ${f.j}`:''),`<p>${f.x}</p><ul>${f.m.map(m=>`<li><b>${m[2]}:</b> ${m[3]}</li>`).join('')}</ul><p>${f.u}</p>`,['schrank'],[],'foto bild beispiel zählerschrank echt','f-'+f.i));
 const NF=[
@@ -2615,10 +2642,10 @@ let bb=0;window.NABLIND=()=>{bzei();kzei()};new ResizeObserver(()=>{const w=$('v
 
 /* ---------- Fotos ---------- */
 const punkte=(f,s)=>f.m.map((m,i)=>`<button type="button" data-m="${i}" style="left:${m[0]}%;top:${m[1]}%" aria-label="${i+1}${s.vd?'':': '+esc(m[2])}" aria-pressed="${s.m===i}">${i+1}</button>`).join('');
-const FS={n:0,m:0,vd:false};
+const FS={n:0,m:0,vd:false},nahb=(f,m,i)=>{const z=3.1,v=z*f.h/f.b*1.6,p=(a,k)=>Math.max(0,Math.min(100,(a*k-50)/(k-1)));return`<button type="button" class="nahb" data-nah="${i}" aria-label="Nahaufnahme: ${esc(m[2])}" style="background-image:url(${bild(f)});background-size:${z*100}% auto;background-position:${p(m[0],z)}% ${p(m[1],v)}%"></button>`};
 function fzei(neu){const f=FT[FS.n];if(neu||!$('fb').querySelector('img'))$('fb').innerHTML=`<img src="${bild(f)}" alt="Foto: ${esc(f.t)}" width="${f.b}" height="${f.h}"><span></span>`;$('fb').querySelector('span').innerHTML=punkte(f,FS);
  $('fq').innerHTML=cred(f);$('ft').textContent=f.t;$('fi').innerHTML=`<b>${f.j[0].toUpperCase()+f.j.slice(1)}.</b> ${f.x}`;$('fu').innerHTML=`<b>Was heißt das für dich?</b><p style="margin:4px 0 0">${f.u}</p>`;
- $('fl').innerHTML=f.m.map((m,i)=>`<li><button type="button" data-m="${i}" aria-pressed="${FS.m===i}"><b>${i+1}</b><span>${FS.vd&&FS.m!==i?'Was ist das?':m[2]}</span></button>${FS.m===i?`<p>${m[3]}</p>`:''}</li>`).join('');
+ $('fl').innerHTML=f.m.map((m,i)=>`<li><button type="button" data-m="${i}" aria-pressed="${FS.m===i}"><b>${i+1}</b><span>${FS.vd&&FS.m!==i?'Was ist das?':m[2]}</span></button>${FS.m===i?`<p>${m[3]}${FS.vd?'':nahb(f,m,i)}</p>`:''}</li>`).join('');
  [...$('fw').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===FS.n))}
 const fwahl=n=>{FS.n=n;FS.m=FS.vd?-1:0;fzei(1);const b=$('fw').children[n];$('fw').scrollLeft=b.offsetLeft-$('fw').offsetLeft-60};
 $('fw').innerHTML=FT.map((f,i)=>`<button type="button" id="f-${f.i}" data-n="${i}"><img src="img/t-${f.i}.jpg" alt="" loading="lazy"><span>${f.t.replace("anschlusskasten","\u00adanschluss\u00adkasten").replace("kreisverteiler","\u00adkreis\u00adverteiler")}</span></button>`).join('');
@@ -2725,6 +2752,6 @@ const ausH=()=>window.NAstill||document.querySelector('dialog[open]')?undefined:
 
 const alt=ls.get('na-plan');let okp=false;try{if(alt&&S[alt.s]&&Array.isArray(alt.c)){baum=reid(alt);sel=baum.id;bau();okp=true}}catch{}if(!okp){baum=reid(V['Einfamilienhaus']());sel=baum.id;bau()}
 zk(10);such();ausH();
-window.NA={E,merk,suche:such,S,N,K,NO,draw,ic,esc,q,go,FT,$,cred,ein,norm,var_,baum:()=>baum,ki:()=>ki,konzept:zk,baukasten:b=>{aufg=null;setz(b);go('t-bau')},blindneu:()=>window.NABLIND?.(),fertig(){vs.push($('v-kapitel'));E.forEach(e=>{e.go=window.NAZUL?.[e.go]||e.go;if(e.n1===undefined){e.tt=txt(e.t);e.x=txt(e.h);e.n1=norm(e.tt+' '+(e.w.startsWith('<')?'':e.w));e.n2=norm(e.k);e.n3=norm(e.x)}});such();ausH()}};
+window.NA={E,KF,merk,suche:such,S,N,K,NO,draw,ic,esc,q,go,FT,$,cred,ein,norm,var_,baum:()=>baum,ki:()=>ki,konzept:zk,baukasten:b=>{aufg=null;setz(b);go('t-bau')},blindneu:()=>window.NABLIND?.(),fertig(){vs.push($('v-kapitel'));E.forEach(e=>{e.go=window.NAZUL?.[e.go]||e.go;if(e.n1===undefined){e.tt=txt(e.t);e.x=txt(e.h);e.n1=norm(e.tt+' '+(e.w.startsWith('<')?'':e.w));e.n2=norm(e.k);e.n3=norm(e.x)}});such();ausH()}};
 }</script>
-<script src="normen.js"></script><script src="bilder.js"></script><script src="nachweis.js"></script><script src="plantext.js"></script><script src="menue.js"></script><script src="rechner.js"></script><script src="bedarf.js"></script><script src="lesen.js"></script><script src="glossar.js"></script><script src="begriffe-texte.js"></script><script src="struktur.js"></script><script src="kapitelsuche.js"></script><script src="begriffe.js"></script><script src="suche.js"></script><script src="gemeinsam.js"></script></body></html>
+<script src="normen.js"></script><script src="bilder.js"></script><script src="nachweis.js"></script><script src="plantext.js"></script><script src="menue.js"></script><script src="rechner.js"></script><script src="bedarf.js"></script><script src="lesen.js"></script><script src="glossar.js"></script><script src="begriffe-texte.js"></script><script src="struktur.js"></script><script src="kapitelsuche.js"></script><script src="begriffe.js"></script><script src="suche.js"></script><script src="fotos.js"></script><script src="gemeinsam.js"></script></body></html>
