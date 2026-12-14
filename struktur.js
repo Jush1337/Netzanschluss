@@ -18,7 +18,7 @@ const TH=window.NATH={
 'v-rechnen':[['skr','Sicherung, RCD, Kabel','Wallbox · Wechselrichter · Herd','quer'],['t-haus','Hausanschluss','Wohnungen · Wallbox · Wärmepumpe','quer'],['din18','Strombedarf im Haushalt','Personen · DIN 18015','quer'],['t-leitung','Leitung prüfen','Querschnitt · Spannungsfall','quer'],['t-abschalt','Abschaltung prüfen','Erder · RCD · Netzform','quer'],['kwkva','kW in kVA und Ampere','cos φ · Formeln · Beispiele'],['rechnen','Spannung und Q(U)','Spannungsanhebung · Kennlinie'],['t-blrech','Blindleistung','Wechselrichter · Kompensation · Kosten','quer'],['t-14dimm','Dimmen nach § 14a','4,2 kW · Mindestleistung','quer'],['t-check','4105 oder 4110?','Anschluss-Check','quer'],['t-mivert','Mieterstrom verteilen','Viertelstunde','quer'],['t-mijahr','Mieterstrom im Jahr','Überschuss · Preisgrenze','quer']],
 'v-normen':[['t-nliste','Normenliste','38 Normen · Filter · Details','Normen für'],['t-nneu','Neu bis 2027','Termine','Was sich bei'],['t-neins','Normen anwenden','Kürzel · Planungsschritte · Bestand','Normen richtig']],
 'v-ueben':[['t-quiz','Quiz und Planaufgaben','Wissen · Symbole · Rechnen · Zeichnen','Üben, bis'],['lernen','Lernen in sechs Schritten','Lernplan · 16 Lernfragen']],
-'v-quellen':[['glossar','Begriffe','Abkürzungen · Formelzeichen'],['quellen','Quellen','Quellenliste · Grenzen']]};
+'v-quellen':[['glossar','Begriffe','von A bis Z · Formelzeichen'],['quellen','Quellen','Quellenliste · Grenzen']]};
 
 /* Schlagwort für die zugeklappte Zeile. Die alte Überschrift steht weiter im Text, wenn sie eine Frage ist. */
 const KU={
@@ -89,5 +89,8 @@ NA.beiZiel=(e,v,h=true,id='')=>{akt=id||v.id;const l=TH[v.id];
 history.scrollRestoration='manual';
 /* Suchtreffer ohne genaues Ziel zum passenden Thema schicken */
 window.NAZUL={'v-sicherung':'t-kette','v-blind':'t-blvorg','v-netz':'t-netzregeln','v-normen':'t-nliste','v-schrank':'t-teile'};
+/* Fachwörter in die Suche, soweit sie dort noch fehlen */
+{const D=new Map(window.GLB.map(g=>[g[0],[g[2],g[3]]])),T={};window.BGT.forEach(b=>{T[b[0]]=b;if(!D.has(b[0]))D.set(b[0],[b[4],b[5]])});const weg=new Set('AAR,APZ,HAK,HLAK,HÜP,NAR,RfZ,zRfZ,SLS-Schalter,SPD,Smart-Meter-Gateway,EMS,Koppelrelais,Steuerbox,Zählerfeld,Verteilerfeld,Spannungsabgriff,Sammelschiene,Stromkreisverteiler,RJ45-Buchse,Steuersignal-Klemmleiste,NA-Schutz,EnFluRi,iMSys,ZEREZ,MaStR,Sternpunkt,Betriebserder,Anlagenerder,Haupterdungsschiene,Körperschluss,EAAV,cos φ,EZA-Regler'.split(',')),RU={schrank:'schrank',zaehl:'zaehler',miete:'zaehler',sich:'sicherung',netz:'netz',steu:'steuer',ns:'4105',ms:'4110',plan:'plan',norm:'norm',blind:'blind',recht:'recht'};
+D.forEach(([k,h],n)=>{if(!weg.has(n)){const b=T[n];NA.ein('Begriff','',n,`<p>${k}</p>${b?`<p>${b[2]}</p>`:''}`,RU[h]?[RU[h]]:[],[],'begriff erklärung',b?.[3])}})}
 NA.kap?.();NA.fertig();
 })();

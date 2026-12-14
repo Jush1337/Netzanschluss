@@ -4,13 +4,14 @@ window.NAKAP=[['v-check','Anschluss-Check','4105 oder 4110?'],['v-regeln','VDE 4
 (()=>{
 const RS=/lesen/.test(location.pathname)?'manual':'auto';
 /* Fenster, das sich auch mit der Zurück-Taste schließt, ohne die Leseposition zu verlieren */
-window.NADLG=d=>{let y=null,an=false;const hin=()=>{if(y!==null){const z=y;y=null;scrollTo(0,z);requestAnimationFrame(()=>scrollTo(0,z))}};
+const ST=[];window.NADLG=d=>{let y=null,an=false;const hin=()=>{if(y!==null){const z=y;y=null;scrollTo(0,z);requestAnimationFrame(()=>scrollTo(0,z))}};
  /* Das Ereignis „close“ kann verspätet kommen. Darum merkt sich „an“, ob dieses Fenster noch einen Eintrag im Verlauf hat. */
- const zu=()=>{if(!an)return;an=false;if(d.open)d.close();if(history.state&&history.state.mn){window.NAstill=1;history.back()}};
+ const raus=()=>{const i=ST.indexOf(d);if(i>=0)ST.splice(i,1)};d.naWeg=()=>{if(d.open){y=null;an=false;raus();history.replaceState(null,'');d.close()}};
+ const zu=()=>{if(!an)return;an=false;raus();if(d.open)d.close();if(history.state&&history.state.mn){window.NAstill=1;history.back()}};
  d.addEventListener('cancel',e=>{e.preventDefault();zu()});d.addEventListener('close',()=>{if(!d.open)zu()});
- addEventListener('popstate',()=>{if(an){an=false;if(d.open)d.close()}hin();setTimeout(()=>{window.NAstill=0;if(!an)history.scrollRestoration=RS})});
+ addEventListener('popstate',e=>{if(an){if(e.na_||ST.at(-1)!==d)return;e.na_=1;an=false;raus();if(d.open)d.close()}else if(ST.length)return;hin();setTimeout(()=>{window.NAstill=0;if(!an)history.scrollRestoration=RS})});
  d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-zu]'))zu()});
- return{auf(){if(!d.open){y=scrollY;an=true;history.scrollRestoration='manual';d.showModal();history.pushState({mn:1},'')}},weg(){if(d.open){y=null;an=false;history.replaceState(null,'');d.close();history.scrollRestoration=RS}}}};
+ return{auf(){if(!d.open){y=scrollY;an=true;ST.push(d);history.scrollRestoration='manual';d.showModal();history.pushState({mn:1},'')}},weg(){if(d.open){y=null;an=false;raus();history.replaceState(null,'');d.close();history.scrollRestoration=RS}}}};
 const lesen=/lesen/.test(location.pathname),d=document.createElement('dialog');d.id='menu';d.setAttribute('aria-labelledby','mnt');
 d.innerHTML='<div class="dk"><h2 id="mnt">Alle Themen</h2><button type="button" data-zu aria-label="Schließen">✕</button></div><nav id="mnl" aria-label="Kapitel"></nav>';document.body.append(d);
 const f=window.NADLG(d),l=d.querySelector('#mnl'),jetzt=()=>{const v=lesen&&[...document.querySelectorAll('[data-view]')].find(x=>!x.hidden);return v?v.id:''};

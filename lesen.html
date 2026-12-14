@@ -213,6 +213,17 @@ dialog::backdrop{background:#000a}
 .mk>button{border:0;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer;padding:0;min-height:48px}.mk>button[aria-expanded=true] svg{transform:rotate(180deg)}
 .mu{grid-column:1/-1;padding:0 12px 12px 16px}.mu a{display:flex;align-items:center;min-height:44px;padding:6px 8px 6px 16px;text-decoration:none;font-size:15px;line-height:1.3;border:0;border-inline-start:2px solid var(--soft)}
 #mnl h3{font-size:13px;font-weight:700;color:var(--red);margin:0;padding:20px 16px 4px}.mk>a{display:flex!important;align-items:center;min-height:50px}.mk>a b{font-weight:600}
+
+/* Fachwörter und Erklärfenster */
+a.bg{cursor:pointer;text-decoration:underline dotted;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px}a.bg:active{color:var(--red)}a.bg sub{text-decoration:inherit}
+#bgd{border:0;padding:0;margin:auto auto 0;width:100%;max-width:640px;height:fit-content;max-height:82dvh;background:var(--bg);color:var(--ink);border-top:3px solid var(--red);overflow-y:auto;overscroll-behavior:contain}
+#bgd .dk{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;align-items:center;border-bottom:1px solid var(--soft);padding:4px 6px 4px 16px}#bgd .dk h2{flex:1;font-size:20px;line-height:1.2;margin:0}#bgd .dk button{font:inherit;font-size:22px;border:0;background:transparent;color:inherit;width:48px;min-height:48px;padding:0;cursor:pointer;text-align:center}#bgz{margin-left:-14px}
+#bgb{padding:14px 16px calc(22px + env(safe-area-inset-bottom))}#bgb p{margin:0 0 12px}#bgb .lead{font-size:17px;font-weight:600}#bgb label{font-size:14px;font-weight:700;display:block;margin-bottom:4px}
+#bgb textarea{font:inherit;width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:3px;background:var(--panel);color:var(--ink);resize:vertical}
+.fgv{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}.fgv button{font:inherit;font-size:14px;min-height:42px;padding:6px 10px;border:1.5px solid var(--soft);border-radius:3px;background:transparent;color:inherit;cursor:pointer}
+.bgk{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 12px}.kn_,.frg,#fgs,#fgk{font:inherit;font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:8px 14px;border:1.5px solid var(--line);border-radius:3px;background:transparent;color:inherit;text-decoration:none;cursor:pointer;text-align:start}.haupt_{background:var(--redbg);border-color:var(--redbg);color:#fff}
+.frg svg,#kkf svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:900px){#bgd{margin:auto}}
 /* Leseseite als App */
 #nav.kk{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:0;padding-inline:max(4px,calc((100vw - 1208px)/2));border-bottom:2px solid var(--line);border-top:0;min-height:52px;overflow:visible}
 #nav.kk a,#nav.kk button{border:0;min-height:48px;padding:8px 6px;font-size:15px;font-weight:500;display:flex;align-items:center;text-decoration:none;white-space:nowrap}#nav.kk button{justify-content:center}#nav.kk #kkt{display:block;text-align:start;overflow:hidden;text-overflow:ellipsis;font-weight:700;font-size:16px}#nav.kk button:hover{background:transparent;color:inherit}
@@ -303,6 +314,10 @@ dialog::backdrop{background:#000a}
 .syg{grid-column:1/-1;margin:14px 0 0;font-size:16px}.syg:first-child{margin-top:0}
 #v-suche header{padding-block:22px}#v-suche h1{font-size:30px}
 @media(max-width:820px){#nt,#ns2{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:0 16px 6px;scrollbar-width:none}#nt button,#ns2 button{flex:none}}
+#nav.kk.mitf{grid-template-columns:48px minmax(0,1fr) 48px 48px}
+.fgz{margin:0!important;padding:0 max(16px,calc((100vw - 1200px)/2)) 18px;max-width:none}[data-view]:not(.offen)>.fgz{display:none}
+#gls{font:inherit;font-size:17px;width:100%;max-width:560px;min-height:48px;padding:8px 12px;border:1.5px solid var(--line);border-radius:3px;background:var(--panel);color:var(--ink);margin:0 0 14px}
+.glz{list-style:none;margin:0;padding:0 0 12px}.glz li{max-width:none;margin:0;padding:10px 2px;border-top:1px solid var(--soft);cursor:pointer;line-height:1.4}.glz b{display:block;font-size:16px}.glz span{font-size:14px;color:var(--mut)}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
 
 <nav id="nav" class="scroll" aria-label="Bereiche"><a href="#v-suche">Suchen</a><a href="#v-check">Check</a><a href="#v-regeln">4105/4110</a><a href="#v-sicherung">Absicherung</a><a href="#v-netz">Netzform</a><a href="#v-schrank">Zählerschrank</a><a href="#v-steuer">§ 14a</a><a href="#v-blind">Blindleistung</a><a href="#v-zaehler">Zählerkonzepte</a><a href="#v-plan">Schaltplan</a><a href="#v-rechnen">Rechnen</a><a href="#v-normen">Normen</a><a href="#v-ueben">Üben</a><a href="#v-quellen">Quellen</a></nav>
@@ -2702,4 +2717,4 @@ const alt=ls.get('na-plan');let okp=false;try{if(alt&&S[alt.s]&&Array.isArray(al
 zk(10);such();ausH();
 window.NA={S,N,K,NO,draw,ic,esc,q,go,FT,$,cred,ein,norm,var_,baum:()=>baum,ki:()=>ki,konzept:zk,baukasten:b=>{aufg=null;setz(b);go('t-bau')},blindneu:()=>window.NABLIND?.(),fertig(){vs.push($('v-kapitel'));E.forEach(e=>{e.go=window.NAZUL?.[e.go]||e.go;if(e.n1===undefined){e.tt=txt(e.t);e.x=txt(e.h);e.n1=norm(e.tt+' '+(e.w.startsWith('<')?'':e.w));e.n2=norm(e.k);e.n3=norm(e.x)}});such();ausH()}};
 }</script>
-<script src="normen.js"></script><script src="bilder.js"></script><script src="nachweis.js"></script><script src="plantext.js"></script><script src="menue.js"></script><script src="rechner.js"></script><script src="bedarf.js"></script><script src="lesen.js"></script><script src="struktur.js"></script><script src="kapitelsuche.js"></script><script src="gemeinsam.js"></script></body></html>
+<script src="normen.js"></script><script src="bilder.js"></script><script src="nachweis.js"></script><script src="plantext.js"></script><script src="menue.js"></script><script src="rechner.js"></script><script src="bedarf.js"></script><script src="lesen.js"></script><script src="glossar.js"></script><script src="begriffe-texte.js"></script><script src="struktur.js"></script><script src="kapitelsuche.js"></script><script src="begriffe.js"></script><script src="gemeinsam.js"></script></body></html>
