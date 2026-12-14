@@ -270,6 +270,13 @@ dialog::backdrop{background:#000a}
 @media(max-width:700px){.skr2{grid-template-columns:minmax(0,1fr)}}@media(max-width:380px){#v-plan .zw :is(th,td){font-size:14px;padding-inline-end:6px}}
 @media(max-width:820px){#bpk{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:0 16px 6px;scrollbar-width:thin}#bpk button{flex:none}.pg{gap:8px}.pg .pe{margin:0}.pg .bild{padding:10px 8px}}
 #skr-q td:first-child{white-space:nowrap}#skr-q :is(th,td):last-child{white-space:normal}
+/* Haushaltsbedarf und Umrechner */
+.bed{align-items:start;margin:16px 0}.bkv svg,.kvs{width:100%;max-width:620px;display:block}.bkv text,.kvs text{font-size:12.5px;fill:currentColor}.bkv .b,.kvs .b{font-weight:700}.bkv .rt2{fill:var(--red)}
+.bkv .gi{stroke:var(--soft);fill:none}.bkv .ax{stroke:currentColor;stroke-width:1.5}.bkv .k1,.bkv .k2{fill:none;stroke-width:3;stroke:currentColor}.bkv .k1{stroke:var(--red)}.bkv .hl{fill:none;stroke:currentColor;stroke-dasharray:4 4}.bkv .p1{fill:var(--red)}.bkv .p2{fill:currentColor}
+.kvs path{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}.kvs .bp{stroke:var(--red)}
+#btb td,#bts td{vertical-align:top}#btb .note{font-weight:400}
+@media(max-width:700px){.bed .f label:is([for=dhg],[for=dhe],[for=kvg],[for=kvp]){grid-column:1/-1}}
+#btb :is(th,td):not(:first-child),#bts :is(th,td):not(:first-child){text-align:end}#btb th:first-child,#bts th:first-child{width:31%;overflow-wrap:normal}#btb th{font-size:14px}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
 
 <nav id="nav" class="scroll" aria-label="Bereiche"><a href="#v-suche">Suchen</a><a href="#v-check">Check</a><a href="#v-regeln">4105/4110</a><a href="#v-sicherung">Absicherung</a><a href="#v-netz">Netzform</a><a href="#v-schrank">Zählerschrank</a><a href="#v-steuer">§ 14a</a><a href="#v-blind">Blindleistung</a><a href="#v-zaehler">Zählerkonzepte</a><a href="#v-plan">Schaltplan</a><a href="#v-rechnen">Rechnen</a><a href="#v-normen">Normen</a><a href="#v-ueben">Üben</a><a href="#v-quellen">Quellen</a></nav>
@@ -591,6 +598,83 @@ dialog::backdrop{background:#000a}
 <p class="note">Überschlag zum Lernen. Die Größe der Hausanschlusssicherung legt der Netzbetreiber fest. <a class="q" href="#q22">22</a></p>
 </div></div>
 </section>
+<section class="white" id="din18" data-ix="sicherung">
+<h2>Wie viel Strom braucht ein Haushalt?</h2>
+<p>Dahinter stecken zwei verschiedene Fragen. Die eine lautet: Wie viel läuft <b>gleichzeitig</b>? Die andere: Wie viel kommt <b>im ganzen Jahr</b> zusammen?</p>
+<table class="stack"><thead><tr><th>Frage</th><th>Einheit</th><th>Hängt ab von</th><th>Quelle</th><th>Wofür</th></tr></thead><tbody>
+<tr><td><b>Leistung:</b> Wie viel gleichzeitig?</td><td>kVA</td><td>Zahl der <b>Wohnungen</b> und Art des Warmwassers</td><td>DIN 18015-1</td><td>Hausanschluss, Hauptleitung, Sicherung</td></tr>
+<tr><td><b>Energie:</b> Wie viel im Jahr?</td><td>kWh</td><td>Zahl der <b>Personen</b>, Haus oder Wohnung, Warmwasser</td><td>Stromspiegel, keine Norm</td><td>Stromkosten, Größe von PV und Speicher</td></tr></tbody></table>
+<p class="info">Die DIN 18015-1 kennt keine Werte für 1, 2 oder 3 Personen. Sie zählt Wohnungen. Werte nach Personen gibt es nur für den Jahresverbrauch.</p>
+<div class="two bed">
+<div class="calc"><div class="f">
+<label for="dhw">Anzahl Wohnungen<input id="dhw" type="number" min="1" max="300" step="1" value="1" inputmode="numeric"></label>
+<label for="dhn">Personen je Wohnung<select id="dhn"><option value="1">1 Person</option><option value="2">2 Personen</option><option value="3">3 Personen</option><option value="4" selected>4 Personen</option><option value="5">5 und mehr</option></select></label>
+<label for="dhg">Gebäude<select id="dhg"><option value="h">Einfamilienhaus</option><option value="w">Wohnung im Mehrfamilienhaus</option></select></label>
+<label class="cb" for="dhe"><input type="checkbox" id="dhe">Warmwasser elektrisch, zum Beispiel Durchlauferhitzer</label></div></div>
+<div class="erg" id="bq1" aria-live="polite"></div></div>
+<div id="bq2"></div>
+<h3>Die zwei Kurven der Norm</h3>
+<p>In der Norm steht keine Tabelle, sondern ein Diagramm mit zwei Kurven. Kurve 1 gilt mit elektrischem Warmwasser, Kurve 2 ohne. Der Punkt zeigt deine Auswahl.</p>
+<div class="bild bkv" id="bkv"></div>
+<p class="note">Selbst gezeichnet nach den Werten, die Stromnetz Berlin aus den Kurven errechnet hat. <a class="q" href="#q23">23</a> Beide gelten für Wohnungen ohne Elektroheizung.</p>
+<h3>Alle Werte als Tabelle</h3>
+<p>Der Strom gilt je Außenleiter bei 400 V Drehstrom.</p>
+<details class="zr"><summary>Tabelle von 1 bis 100 Wohnungen öffnen</summary><table class="zw" id="btb"><thead><tr><th>Wohnungen</th><th>ohne elektr. Warmwasser</th><th>mit elektr. Warmwasser</th></tr></thead><tbody></tbody></table><p class="note">Über 100 Wohnungen kommen je Wohnung 0,2 kVA dazu, mit elektrischem Warmwasser 0,4 kVA. <a class="q" href="#q23">23</a></p></details>
+<h3>So liest du die Werte</h3>
+<ol>
+<li><b>Wohnungen zählen,</b> nicht Personen und nicht Zähler.</li>
+<li><b>Warmwasser klären.</b> Durchlauferhitzer: Kurve 1. Zentrale Heizung mit Gas, Fernwärme oder Wärmepumpe macht das Warmwasser: Kurve 2.</li>
+<li><b>Wert ablesen.</b> Er gilt für alle Wohnungen zusammen. Die Gleichzeitigkeit ist schon eingerechnet.</li>
+<li><b>Den Rest addieren:</b> Wallbox, Wärmepumpe, Klimaanlage, Elektroheizung, Gewerbe. Diese Geräte stecken nicht im Wert. <a class="q" href="#q23">23</a></li>
+<li><b>In Ampere umrechnen:</b> kVA × 1,44. <a href="#kwkva">So funktioniert die Umrechnung</a></li>
+<li><b>Sicherung wählen:</b> die nächste Größe nach oben.</li></ol>
+<h3>Warum nicht einfach Wohnungen mal 14,5 kVA?</h3>
+<p>Weil nie alle zur selben Minute kochen und waschen. Bei zehn Wohnungen wären es 145 kVA, die Norm rechnet mit 55 kVA. Je Wohnung bleiben also 5,5 kVA. Je mehr Wohnungen, desto besser verteilt sich der Bedarf. Das heißt <b>Gleichzeitigkeit</b>.</p>
+<h3>Warum zählt die Personenzahl bei der Leistung nicht?</h3>
+<p>Auch wer allein wohnt, kann Herd, Backofen und Waschmaschine zusammen einschalten. Die kurze Spitze ist dann fast so hoch wie bei einer Familie, sie kommt nur seltener vor. Außerdem wechseln die Bewohner, die Leitung bleibt Jahrzehnte in der Wand. Mehr Personen erhöhen vor allem den Jahresverbrauch. <span class="note">(Begründung aus Fachwissen)</span></p>
+<h3>Jahresverbrauch nach Personen</h3>
+<table class="zw" id="bts"><thead><tr><th>Personen</th><th>Haus</th><th>Wohnung</th></tr></thead><tbody></tbody></table>
+<p>In kWh pro Jahr. Der erste Wert gilt ohne, der zweite mit elektrischem Warmwasser. Es sind Durchschnittswerte aus dem Stromspiegel, ohne Wallbox und Wärmepumpe gedacht. <a class="q" href="#q62">62</a> Die eigene Stromrechnung ist immer genauer.</p>
+<h3>Beispiel: Haus mit sechs Wohnungen und zwei Wallboxen</h3>
+<ol><li>Sechs Wohnungen, Warmwasser aus der Zentralheizung: 44 kVA</li><li>Zwei Wallboxen mit 11 kW laufen voll: + 22 kVA</li><li>Zusammen 66 kVA, also 66 × 1,44 = 95 A</li><li>Nächste Sicherungsgröße: 100 A</li></ol>
+<p>Mit Durchlauferhitzern wären es 87 + 22 = 109 kVA, also 157 A und 160-A-Sicherungen.</p>
+</section>
+<section id="din18a" data-ix="sicherung">
+<h2>So ist die DIN 18015 aufgebaut</h2>
+<p>Die Norm heißt „Elektrische Anlagen in Wohngebäuden“ und hat fünf Teile. Die Leistungswerte stehen in Teil 1.</p>
+<table class="stack"><thead><tr><th>Teil</th><th>Ausgabe</th><th>Frage, die er beantwortet</th></tr></thead><tbody>
+<tr><td><b>1</b> Planungsgrundlagen</td><td>2020-05</td><td>Wie plane ich die Anlage, und für welche Leistung?</td></tr>
+<tr><td><b>2</b> Mindestausstattung</td><td>2021-10</td><td>Wie viele Steckdosen und Stromkreise braucht jeder Raum?</td></tr>
+<tr><td><b>3</b> Leitungsführung</td><td>2016-09</td><td>Wo in der Wand dürfen Leitungen liegen?</td></tr>
+<tr><td><b>4</b> Gebäudesystemtechnik</td><td>2022-08</td><td>Wie plane ich Smart Home und Steuerung?</td></tr>
+<tr><td><b>5</b> Luftdichte Installation</td><td>2015-07</td><td>Wie bleiben gedämmte Wände trotz Dosen und Leitungen dicht?</td></tr></tbody></table>
+<p class="note">Ausgaben von Teil 4 und 5 aus einer Websuche. Den aktuellen Stand vor einem Projekt bei DIN Media prüfen.</p>
+<h3>Was steht in Teil 1?</h3>
+<p>Die Norm hat 38 Seiten. Für den Netzanschluss brauchst du vor allem Abschnitt 5.2 und Anhang A. <a class="q" href="#q61">61</a></p>
+<table class="zw2"><tbody>
+<tr><th>1 bis 3</th><td>Wofür sie gilt, andere Normen, Begriffe</td></tr>
+<tr><th>4</th><td>Planung: Anschlusseinrichtungen, Schlitze, Rohrnetze, Dosen, Pläne und Dokumentation</td></tr>
+<tr><th class="rt">5</th><td><b>Starkstrom. In 5.2 die Hausinstallation</b> mit Hauptleitung, Zählerplatz und Stromkreisen</td></tr>
+<tr><th>6</th><td>Telefon, Internet, Fernsehen, Klingel</td></tr>
+<tr><th>7 und 8</th><td>Erdung und Potentialausgleich</td></tr>
+<tr><th>9</th><td>Blitz- und Überspannungsschutz</td></tr>
+<tr><th class="rt">Anhang A</th><td><b>Bemessung der Hauptleitungen: die Kurven von oben</b></td></tr>
+<tr><th>Anhang B bis D</th><td>Beispiele für Rohrnetze, Dokumentation und Kommunikationsverteiler</td></tr></tbody></table>
+<h3>Normativ und informativ: Was ist der Unterschied?</h3>
+<p>Steht hinter einem Anhang <b>normativ</b>, gehört er zu den Anforderungen der Norm. Das gilt für Anhang A. <b>Informativ</b> heißt: Hilfe und Beispiele, keine Pflicht. Das gilt für B, C und D. <a class="q" href="#q61">61</a></p>
+<h3>Warum 63 A, wenn eine Wohnung nur 21 A braucht?</h3>
+<p>14,5 kVA sind 21 A. Trotzdem muss jede Hauptleitung mindestens 63 A vertragen, ebenso der Zählerplatz und die Leitung zum ersten Stromkreisverteiler der Wohnung. <a class="q" href="#q31">31</a> Das ist Reserve für später. Die Sicherung davor darf kleiner sein, zum Beispiel 35 A.</p>
+<h3>Was regelt Teil 1 noch?</h3>
+<ul>
+<li><b>Drehstrom:</b> Hauptleitungen haben immer drei Außenleiter. <a class="q" href="#q31">31</a></li>
+<li><b>Dauerstrom:</b> Für Wallbox, PV, Speicher und Elektroheizung wird der Querschnitt eigens berechnet. Das ist neu seit 2020. <a class="q" href="#q31">31</a></li>
+<li><b>Spannungsfall:</b> hinter dem Zähler möglichst nicht mehr als 3 %. Die 0,5 % davor stehen in § 13 NAV. <a class="q" href="#q31">31</a></li>
+<li><b>RCD:</b> Hinter einem vierpoligen RCD sitzen höchstens sechs einphasige Stromkreise, hinter einem zweipoligen zwei. <a class="q" href="#q31">31</a></li></ul>
+<h3>Ist die DIN 18015 Pflicht?</h3>
+<p>Sie ist kein Gesetz. Verbindlich wird sie, wenn sie im Vertrag steht. Der Musterwortlaut der Technischen Anschlussbedingungen verlangt sie zum Beispiel für Hauptleitungen. <a class="q" href="#q31">31</a> Für den Hausanschluss entscheidet am Ende der Netzbetreiber.</p>
+<h3>Häufige Fehler mit der DIN 18015-1</h3>
+<ul><li>Personen statt Wohnungen gezählt</li><li>14,5 kVA mit der Zahl der Wohnungen malgenommen</li><li>Durchlauferhitzer übersehen und die falsche Kurve genommen</li><li>Wallbox oder Wärmepumpe vergessen, weil sie angeblich schon drinstecken</li><li>kVA mit kWh verwechselt</li></ul>
+</section>
 <section class="white" data-ix="sicherung">
 <h2>Wer schützt was, vom Netz bis zur Steckdose?</h2>
 <h3>Die Sicherungskette im Haus</h3>
@@ -615,8 +699,7 @@ dialog::backdrop{background:#000a}
 <li>Leitungen vom Zählerplatz zum Stromkreisverteiler bemessen, jetzt in Stromrichtung</li></ol>
 <h3>Wie viel Leistung braucht eine Wohnung gleichzeitig?</h3>
 <p>Niemand benutzt alles auf einmal. Deshalb zählt nicht die Summe aller Typenschilder, sondern ein Erfahrungswert nach DIN 18015-1. Je mehr Wohnungen, desto kleiner der Anteil je Wohnung.</p>
-<table><thead><tr><th>Wohnungen</th><th>ohne Durchlauferhitzer</th><th>mit Durchlauferhitzer</th></tr></thead><tbody>
-<tr><td>1</td><td>14,5 kVA</td><td>34 kVA</td></tr><tr><td>2</td><td>24 kVA</td><td>52 kVA</td></tr><tr><td>3</td><td>32 kVA</td><td>64 kVA</td></tr><tr><td>6</td><td>44 kVA</td><td>87 kVA</td></tr><tr><td>10</td><td>55 kVA</td><td>107 kVA</td></tr><tr><td>20</td><td>72 kVA</td><td>134 kVA</td></tr><tr><td>50</td><td>95 kVA</td><td>175 kVA</td></tr></tbody></table>
+<p><b>Eine Wohnung: 14,5 kVA</b>, mit Durchlauferhitzer 34 kVA. Zehn Wohnungen zusammen: 55 oder 107 kVA. Alle Werte, die Kurven und den Aufbau der Norm findest du unter <a href="#din18">Wie viel Strom braucht ein Haushalt?</a></p>
 <p>Das gilt für Wohnungen ohne elektrische Heizung. Wallbox, Wärmepumpe, Klima und Gewerbe kommen <b>oben drauf</b>. <a class="q" href="#q23">23</a> <a class="q" href="#q31">31</a></p>
 <h3>Welche Gleichzeitigkeit gilt für Wallboxen und Wärmepumpen?</h3>
 <p>Wer mindestens eine Stunde am Stück mit voller Leistung läuft, zählt mit Faktor 1, also voll. <a class="q" href="#q30">30</a> Das trifft auf Wallbox, Wärmepumpe und Speicher zu. Erst bei mehreren Ladepunkten sinkt der Anteil: 1 × 11 kW = 11 kVA, 5 × 11 kW = 43,7 kVA, 10 × 11 kW = 62,1 kVA. Ab 80 A Ladestrom empfiehlt Stromnetz Berlin ein Lastmanagement. <a class="q" href="#q23">23</a></p>
@@ -1029,7 +1112,7 @@ dialog::backdrop{background:#000a}
 <tr><td>Wirkleistung P</td><td>kW</td><td>Wird zu Wärme, Licht oder Bewegung</td><td>√3 × U × I × cos φ</td></tr>
 <tr><td>Blindleistung Q</td><td>kvar</td><td>Pendelt für Magnetfelder oder elektrische Felder</td><td>√3 × U × I × sin φ</td></tr>
 <tr><td>Scheinleistung S</td><td>kVA</td><td>Das, wofür Leitung, Trafo und Wechselrichter gebaut sein müssen</td><td>√3 × U × I = √(P² + Q²)</td></tr></tbody></table>
-<p>P und Q stehen im rechten Winkel. Darum darfst du sie nicht einfach addieren: 80 kW und 60 kvar ergeben 100 kVA, nicht 140.</p>
+<p class="info">Zum Umrechnen mit Beispielen: <a href="#kwkva">kW in kVA umrechnen</a></p><p>P und Q stehen im rechten Winkel. Darum darfst du sie nicht einfach addieren: 80 kW und 60 kvar ergeben 100 kVA, nicht 140.</p>
 <h3>Was sagt der cos φ?</h3>
 <p>Er ist das Verhältnis P ÷ S. Bei 1 fließt nur Wirkleistung. Bei 0,9 sind 90 % der Scheinleistung nutzbar, und die Blindleistung beträgt trotzdem schon 48 % der Wirkleistung. Fachwort: Verschiebungsfaktor. Er vergleicht nur die Grundschwingungen von Spannung und Strom. <a class="q" href="#q22">22</a> Der <b>Leistungsfaktor λ</b> enthält zusätzlich Oberschwingungen und ist bei viel Elektronik kleiner.</p>
 <table><thead><tr><th>cos φ</th><th>Winkel</th><th>Q je 100 kW</th><th>Mehr Strom</th><th>Mehr Verluste</th></tr></thead><tbody id="bc"></tbody></table>
@@ -1388,6 +1471,53 @@ dialog::backdrop{background:#000a}
 </div>
 
 <div id="v-rechnen" data-view hidden>
+<section id="kwkva" data-ix="blind">
+<h2>kW in kVA umrechnen</h2>
+<p><b>kW</b> ist die Leistung, die wirklich etwas tut: heizen, drehen, laden. <b>kVA</b> ist die Leistung, für die Kabel, Sicherung und Trafo gebaut sein müssen. Dazwischen steht der <b>cos φ</b>, gesprochen „Kosinus Phi“.</p>
+<div class="two bed">
+<div class="calc"><div class="f">
+<label for="kvw">Wert<input id="kvw" type="number" min="0" max="100000" step="any" value="10" inputmode="decimal"></label>
+<label for="kve">Einheit<select id="kve"><option value="kW">kW</option><option value="kVA">kVA</option><option value="A">A je Außenleiter</option></select></label>
+<label for="kvg">Was ist es für ein Gerät?<select id="kvg"><option value="1">Herd, Heizstab, Durchlauferhitzer</option><option value="1">Wallbox</option><option value="1">Wechselrichter, cos φ 1</option><option value="0.95">Wechselrichter, Vorgabe 0,95</option><option value="0.9">Wechselrichter, Vorgabe 0,90</option><option value="0.8" selected>Motor, Pumpe</option><option value="">Eigener Wert</option></select></label>
+<label for="kvc">cos φ<input id="kvc" type="number" min="0.1" max="1" step="0.01" value="0.8" inputmode="decimal"></label>
+<label for="kvp">Anschluss<select id="kvp"><option value="3">Drehstrom, 400 V</option><option value="1">Einphasig, 230 V</option></select></label></div>
+<p class="note" style="margin-top:12px">Die Werte je Gerät sind übliche Richtwerte aus Fachwissen. Genau steht der cos φ auf dem Typenschild.</p></div>
+<div class="erg" id="kvo" aria-live="polite"></div></div>
+<div class="two bed"><div><p class="lead" style="margin:0 0 6px"><b>Dein Rechenweg</b></p><ol class="rw" id="kvr"></ol></div><div class="bild" id="kvd"></div></div>
+<h3>Die zwei Formeln, die du brauchst</h3>
+<table class="zw2"><tbody>
+<tr><th>kW → kVA</th><td><b>kW ÷ cos φ</b><br>10 kW ÷ 0,8 = 12,5 kVA</td></tr>
+<tr><th>kVA → kW</th><td><b>kVA × cos φ</b><br>12,5 kVA × 0,8 = 10 kW</td></tr></tbody></table>
+<p>Merkhilfe: Die kVA-Zahl ist nie kleiner als die kW-Zahl. Kommt weniger heraus, hast du malgenommen statt geteilt.</p>
+<h3>Und wie komme ich auf Ampere?</h3>
+<p>Immer von den kVA aus, denn durch das Kabel fließt der ganze Strom.</p>
+<table class="zw2"><tbody>
+<tr><th>Drehstrom</th><td><b>A = kVA × 1000 ÷ (√3 × 400 V)</b>, kurz kVA × 1,44<br>14,5 kVA × 1,44 = 21 A</td></tr>
+<tr><th>Einphasig</th><td><b>A = kVA × 1000 ÷ 230 V</b>, kurz kVA × 4,35<br>2,3 kVA × 4,35 = 10 A</td></tr>
+<tr><th>Zurück</th><td><b>kVA = A × 0,69</b> bei Drehstrom<br>35 A × 0,69 = 24 kVA</td></tr></tbody></table>
+<h3>Wie kann ich mir das vorstellen?</h3>
+<p>Wie ein Glas Bier. Das <b>Bier</b> ist die Wirkleistung in kW, die willst du haben. Der <b>Schaum</b> ist die Blindleistung in kvar. Er nimmt Platz weg, macht aber nicht satt. Das <b>ganze Glas</b> ist die Scheinleistung in kVA. So groß muss es sein, damit beides hineinpasst.</p>
+<p>An einer Stelle stimmt das Bild nicht: Bier und Schaum darfst du addieren, kW und kvar nicht. Sie stehen im rechten Winkel zueinander, darum gilt kVA = √(kW² + kvar²). Das Dreieck oben zeigt es.</p>
+<h3>Warum plant man in kVA und nicht in kW?</h3>
+<p>Das Kabel wird vom Strom warm. Ob der Strom etwas Nützliches tut, ist dem Kabel egal. Ein Motor mit 10 kW und cos φ 0,8 zieht 18 A, ein Heizstab mit 10 kW nur 14,4 A. Wer nur auf die kW schaut, nimmt beim Motor eine zu kleine Sicherung. Deshalb rechnet auch die <a href="#din18">DIN 18015-1</a> in kVA.</p>
+<h3>Wann darf ich kW und kVA gleichsetzen?</h3>
+<p>Bei cos φ 1. Das trifft auf Herd, Heizstab und Durchlauferhitzer zu, und fast genau auf Wallboxen. Bei einem Haushalt ist der Unterschied so klein, dass 14,5 kVA und 14,5 kW im Überschlag dasselbe sind. Aufpassen musst du bei Motoren, bei Trafos und wenn der Netzbetreiber dem Wechselrichter einen cos φ vorgibt.</p>
+<h3>Beispiel: Wechselrichter mit 10 kVA</h3>
+<p>Verlangt der Netzbetreiber cos φ 0,9, liefert er höchstens 10 × 0,9 = 9 kW Wirkleistung. Willst du volle 10 kW, brauchst du 10 ÷ 0,9 = 11,1 kVA. Ampere und Kabel richten sich in beiden Fällen nach den kVA.</p>
+<h3>Wo steht welche Einheit?</h3>
+<table class="zw2"><tbody>
+<tr><th>kWp</th><td>Solarmodule: Leistung unter Testbedingungen</td></tr>
+<tr><th>kW</th><td>Wallbox, Wärmepumpe, Herd, 4,2 kW bei § 14a</td></tr>
+<tr><th>kVA</th><td>Trafo, Wechselrichter, Hausanschluss, 30-kVA-Grenze beim NA-Schutz</td></tr>
+<tr><th>kvar</th><td>Blindleistung und Kompensation</td></tr>
+<tr><th>A</th><td>Sicherungen, Schalter, Zähler</td></tr>
+<tr><th>kWh</th><td>Stromrechnung, Zählerstand, Speicher</td></tr></tbody></table>
+<h3>kW oder kWh?</h3>
+<p>kW ist das Tempo, kWh die gefahrene Strecke. <b>kWh = kW × Stunden.</b> Eine Wallbox mit 11 kW lädt in 3 Stunden 33 kWh. Aus kWh allein kannst du keine Sicherung bestimmen, weil du nicht weißt, wie schnell die Energie fließt.</p>
+<h3>Häufige Fehler beim Umrechnen</h3>
+<ul><li>Bei kW → kVA malgenommen statt geteilt</li><li>kW und kvar einfach addiert</li><li>Ampere aus den kW berechnet und den cos φ vergessen</li><li>Bei Drehstrom die √3 weggelassen</li><li>kVA und kWh verwechselt</li></ul>
+<p>Mehr zu Blindleistung und cos φ steht im Kapitel <a href="#v-blind">Blindleistung</a>.</p>
+</section>
 <section class="white" id="rechnen">
 <h2>Zwei Rechnungen, die den Netzanschluss entscheiden</h2>
 <div class="two">
@@ -1546,6 +1676,8 @@ dialog::backdrop{background:#000a}
 <li id="q58">[58] go-e: <a href="https://go-e.com/de-at/magazin/versorgungsleitung-und-kabelquerschnitt-fuer-wallbox">Kabelquerschnitt für eine Wallbox, 2024</a>; The Mobility House: <a href="https://www.mobilityhouse.com/media/productattachments/files/Tipps-zur-Installation-einer-Wallbox_Stand-10_2021_The_Mobility_House.pdf">Tipps zur Installation einer Wallbox, 2021</a></li>
 <li id="q59">[59] Siemens: <a href="https://www.siemens.com/de-de/content/solar-panel-ev-charging-heat-pump-installation/">Schutz für PV, Wallbox und Wärmepumpe</a></li>
 <li id="q60">[60] Fronius: <a href="https://manuals.fronius.com/html/4204260490/de.html">Bedienungsanleitung Verto, Abschnitt zur AC-Absicherung</a></li>
+<li id="q61">[61] DIN: <a href="https://www.din.de/de/mitwirken/normenausschuesse/nabau/veroeffentlichungen/wdc-beuth:din21:320242977/toc-3143895/download">Inhaltsverzeichnis DIN 18015-1:2020-05</a>; DIN Media: <a href="https://www.dinmedia.de/de/norm/din-18015-1/320242977">Seite zur Norm</a></li>
+<li id="q62">[62] co2online: <a href="https://www.stromspiegel.de/stromverbrauch-verstehen/stromverbrauch-im-haushalt/">Stromspiegel, Stromverbrauch im Haushalt, Stand 05/2025</a></li>
 </ol></section>
 </div>
 
@@ -2266,7 +2398,7 @@ $('s').oninput=()=>{lim=25;such()};$('mehr').onclick=()=>{lim+=25;such()};$('fx'
 
 {
 /* ---------- Absicherung ---------- */
-const W1=[[1,14.5,34],[2,24,52],[3,32,64],[4,37,73],[5,41,81],[6,44,87],[7,47,93],[8,50,98],[9,53,103],[10,55,107],[11,57,110],[12,59,113],[13,61,116],[14,63,119],[15,65,122],[16,67,125],[17,69,128],[18,70,130],[19,71,132],[20,72,134],[22,74,138],[24,76,142],[26,78,146],[28,80,150],[30,82,153],[40,89,165],[50,95,175],[100,108,205]];
+const W1=[[1,14.5,34],[2,24,52],[3,32,64],[4,37,73],[5,41,81],[6,44,87],[7,47,93],[8,50,98],[9,53,103],[10,55,107],[11,57,110],[12,59,113],[13,61,116],[14,63,119],[15,65,122],[16,67,125],[17,69,128],[18,70,130],[19,71,132],[20,72,134],[22,74,138],[24,76,142],[26,78,146],[28,80,150],[30,82,153],[32,84,156],[34,86,159],[36,87,161],[38,88,163],[40,89,165],[45,92,170],[50,95,175],[55,97,179],[60,99,183],[65,101,186],[70,102,189],[80,104,195],[90,106,200],[100,108,205]];
 const L1=[[0,0,0,0],[1,3.7,11,22],[2,7.4,22,44],[3,11.1,33,65.1],[4,14.8,38.7,78.3],[5,17.1,43.7,86.5],[6,19.3,48.1,93.5],[7,21.4,52.1,99.5],[8,23.3,55.7,104.7],[9,25.2,59,109.4],[10,26.9,62.1,113.6],[15,34.9,75.4,130.8],[20,42.2,87.1,145.2]];
 const tab=(t,n,c)=>{const i=t.findIndex(r=>r[0]>=n);if(i<0)return t.at(-1)[c];const b=t[i];if(b[0]===n||!i)return b[c];const a=t[i-1];return a[c]+(b[c]-a[c])*(n-a[0])/(b[0]-a[0])};
 const w3=Math.sqrt(3)*.4,amp=s=>s/w3,NH=[35,50,63,80,100,125,160,200,250],gr=(i,l)=>l.find(x=>x>=i-.005),zahl=(i,a,b)=>{const x=parseFloat($(i).value);return isNaN(x)?a:Math.min(b,Math.max(a,x))};
@@ -2544,4 +2676,4 @@ const alt=ls.get('na-plan');let okp=false;try{if(alt&&S[alt.s]&&Array.isArray(al
 zk(10);such();ausH();
 window.NA={S,N,K,NO,draw,ic,esc,q,go,FT,$,cred,ein,norm,var_,baum:()=>baum,ki:()=>ki,konzept:zk,baukasten:b=>{aufg=null;setz(b);go('v-plan')},fertig(){vs.push($('v-kapitel'));E.forEach(e=>{if(e.n1===undefined){e.tt=txt(e.t);e.x=txt(e.h);e.n1=norm(e.tt+' '+(e.w.startsWith('<')?'':e.w));e.n2=norm(e.k);e.n3=norm(e.x)}});such();ausH()}};
 }</script>
-<script src="normen.js"></script><script src="bilder.js"></script><script src="nachweis.js"></script><script src="plantext.js"></script><script src="menue.js"></script><script src="rechner.js"></script><script src="lesen.js"></script><script src="kapitelsuche.js"></script><script src="gemeinsam.js"></script></body></html>
+<script src="normen.js"></script><script src="bilder.js"></script><script src="nachweis.js"></script><script src="plantext.js"></script><script src="menue.js"></script><script src="rechner.js"></script><script src="bedarf.js"></script><script src="lesen.js"></script><script src="kapitelsuche.js"></script><script src="gemeinsam.js"></script></body></html>
