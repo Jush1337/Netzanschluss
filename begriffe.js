@@ -68,7 +68,6 @@ if(lesen){
  const jetzt=()=>{mo.disconnect();clearTimeout(uhr);uhr=0;const x=[...document.querySelectorAll('.thm')].find(x=>x.offsetHeight);$('kkf').hidden=!x;document.querySelector('#nav').classList.toggle('mitf',!!x);s=x&&!OHNE.has(x.id)?x:null;los()};
  const alt=NA.beiZiel;NA.beiZiel=(...a)=>{const r=alt(...a);jetzt();return r};jetzt();
  new MutationObserver(()=>verlinke($('dlb'))).observe($('dlb'),{childList:true});
- $('tr').addEventListener('toggle',e=>{const i=e.target.open&&e.target.querySelector?.('.in');if(i)setTimeout(()=>verlinke(i))},true);
  /* Alle Begriffe von A bis Z */
  const A={};[...M.values()].sort((a,b)=>a.n.replace(/^§\s*/,'').localeCompare(b.n.replace(/^§\s*/,''),'de')).forEach(e=>{const c=e.n[0].normalize('NFD')[0].toUpperCase(),b=/[A-Z]/.test(c)?c:'0–9, §';(A[b]??=[]).push(e)});
  const dl=$('gl'),g=dl.closest('section');dl.insertAdjacentHTML('beforebegin',`<p class="note">${M.size} Begriffe. Im Text sind sie gepunktet unterstrichen: antippen, lesen, weiter.</p><input id="gls" type="search" autocomplete="off" placeholder="Begriff suchen" aria-label="Begriff suchen"><div id="gla">${Object.entries(A).sort((a,b)=>/\d/.test(a[0])-/\d/.test(b[0])||a[0].localeCompare(b[0])).map(([b,l])=>`<details class="ak"><summary>${b}</summary><ul class="glz">${l.map(e=>`<li role="button" tabindex="0" data-bg="${esc(e.n)}"><b>${esc(e.n)}</b> <span>${e.k}</span></li>`).join('')}</ul></details>`).join('')}<details class="ak" id="glf"><summary>Formelzeichen und Kürzel</summary><div class="akb"></div></details></div>`);$('glf').lastChild.append(dl);
