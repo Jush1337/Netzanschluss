@@ -5,7 +5,7 @@ const{S,N,K,NO,draw,ic,esc,q,go,FT,$}=window.NA,BB=BILDER({S,N,K,esc}),{PLAN,VOR
 
 /* ---------- Fenster ---------- */
 const dlg=el('<dialog id="nadl" aria-labelledby="dlt"><div class="dk"><h2 id="dlt"></h2><button type="button" id="dlx" data-zu aria-label="Schließen">✕</button></div><div id="dlb"></div></dialog>');document.body.append(dlg);
-const fd=window.NADLG(dlg),oeffne=(t,h)=>{$('dlt').textContent=t;$('dlb').innerHTML=h;fd.auf();dlg.scrollTop=0};
+const fd=window.NADLG(dlg),oeffne=NA.oeffne=(t,h,blatt)=>{dlg.classList.toggle('blatt',!!blatt);$('dlt').textContent=t;$('dlb').innerHTML=h;fd.auf();dlg.scrollTop=0};
 /* Links im Fenster: erst schließen, dann springen */
 dlg.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();e.stopPropagation();const z=a.getAttribute('href').slice(1);fd.weg();go(z)},true);
 
@@ -75,11 +75,50 @@ const foto=k=>{if(F2[k]){const n=NACHWEIS[k];return`<figure><img src="img/${k}.j
 const KFO=[['labor'],['digital'],['labor','uv'],['digital'],['imsys'],['imsys','uv'],['digital'],['digital','imsys'],['smgw','imsys'],['digital','smgw'],['digital','smgw'],['imsys','digital'],['wandler2','wandler','reihe2'],['imsys','reihe2'],['imsys','etage']];
 
 /* ---------- Schrankbilder bei den Zählerkonzepten ---------- */
-const schrankHtml=i=>{const r=schrank(i);return`<div class="scroll schw">${r.svg}</div><p class="lead">${r.s}</p><ol class="lg">${r.leg.map(l=>`<li><b>${l[1]}</b> ${l[2]}</li>`).join('')}</ol>`};
-const zsec=$('zb').closest('section'),zs=el('<section class="white" id="zsb"><h2>So sieht das im Zählerschrank aus</h2><p>Ansicht von vorn bei offener Tür. <span class="ku">Kupferfarben</span> ist die ungemessene Seite vor dem Zähler, <span class="bl_">blau</span> die gemessene dahinter. Unten steht, was die Nummern bedeuten.</p><h3 id="zsk"></h3><div id="zsi"></div><h3>Fotos aus der Praxis</h3><div class="fo2" id="zsf"></div><p class="note">Die Zeichnung zeigt den typischen Aufbau, keinen Ausführungsplan. Anordnung und Zahl der Felder bestimmt der Netzbetreiber. Arbeiten am Zählerschrank darf nur ein eingetragener Elektrobetrieb ausführen.</p></section>');zsec.after(zs);
-const schr=i=>{$('zsk').textContent=K[i].t;$('zsi').innerHTML=schrankHtml(i);$('zsf').innerHTML=KFO[i].map(foto).join('')};
-NA.beiKonzept=schr;schr(NA.ki());
-$('zu').after(el('<button type="button" id="zsk2">Zählerschrank dazu ansehen</button>'));$('zsk2').onclick=()=>go('zsb');
+const nrListe=r=>`<ol class="lg lgk">${r.leg.map(l=>`<li data-l="${l[0]}"><button type="button" class="lgn" data-b="${l[0]}" aria-label="Nummer ${l[0]} im Bild zeigen">${l[0]}</button><span><b>${l[1]}</b> ${l[2]}${l[3]&&NA.feld?` <button type="button" class="mehr" data-feld="${l[3]}">Mehr dazu</button>`:''}</span></li>`).join('')}</ol>`;
+const schrankHtml=i=>{const r=schrank(i,{tipp:1});return`<div class="sbx"><div class="scroll schw">${r.svg}</div><p class="lead">${r.s}</p>${nrListe(r)}</div>`};
+/* Nummer im Bild und Punkt in der Liste gehören zusammen */
+const zeigNr=(e,k,c)=>{const x=e.closest('.sbx').querySelector(`[${k}="${c}"]`);if(!x)return;e.closest('.sbx').querySelectorAll('.an_').forEach(y=>y.classList.remove('an_'));x.classList.add('an_');const ru=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ x.scrollIntoView({block:'center',inline:'center',behavior:ru?'auto':'smooth'});return x};
+const nrTipp=e=>{const a=e.target.closest('.sbx [data-n]'),b=e.target.closest('.sbx [data-b]');if(a)zeigNr(a,'data-l',a.dataset.n)?.querySelector('.lgn').focus({preventScroll:true});else if(b)zeigNr(b,'data-n',b.dataset.b)?.focus({preventScroll:true});return a||b};
+document.addEventListener('click',nrTipp);document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest?.('.sbx g[data-n]')){e.preventDefault();nrTipp(e)}});
+
+const zsec=$('zb').closest('section'),GRU=[['Ohne Erzeugung',[0]],['Photovoltaik',[2,1,3,11]],['PV mit Speicher',[4,5]],['Mehrere Anlagen',[6,7]],['Wärmepumpe oder Wallbox',[8,9,10]],['Mehrfamilienhaus',[12,13,14]]],REI=GRU.flatMap(g=>g[1]);
+const zs=el(`<section class="white" id="zsb"><h2>So sieht das im Zählerschrank aus</h2>
+<div class="kwl"><button type="button" id="kwz" aria-label="Voriges Konzept">‹</button><label for="kws"><span id="kwn"></span><select id="kws">${GRU.map(g=>`<optgroup label="${g[0]}">${g[1].map(i=>`<option value="${i}">${K[i].t}</option>`).join('')}</optgroup>`).join('')}</select></label><button type="button" id="kwv" aria-label="Nächstes Konzept">›</button></div>
+<h3 id="zsk"></h3><p class="lead" id="kwt"></p>
+<div class="wz" id="kwu" role="group" aria-label="Tageszeit"></div><div class="kwe" id="kwe" aria-live="polite"></div>
+<div id="zsi"></div>
+<h3>So fließt der Strom</h3><ol id="kwf"></ol><div class="bild"><div class="scroll" id="kwp"></div></div><p class="note">Die Zahlen gehören zur gewählten Tageszeit. <a href="#t-konzept">Eigene Werte einstellen</a></p>
+<h3>Was auf der Rechnung steht</h3><p id="kwo"></p><table class="zw2"><tbody id="kwr"></tbody></table><p id="kwm"></p>
+<h3>Wann es passt</h3><p id="kwa"></p><div class="kwpc"><div><b>Dafür spricht</b><ul id="kwd"></ul></div><div><b>Dagegen spricht</b><ul id="kwg"></ul></div></div>
+<h3>Platz und Sicherungen</h3><div id="kwb"></div>
+<h3>Darauf achten</h3><ul id="kwc"></ul>
+<h3>Fotos aus der Praxis</h3><div class="fo2" id="zsf"></div><p class="note">Die Zeichnung zeigt den typischen Aufbau, keinen Ausführungsplan. Anordnung und Zahl der Felder bestimmt der Netzbetreiber. Arbeiten am Zählerschrank darf nur ein eingetragener Elektrobetrieb ausführen.</p></section>`);zsec.after(zs);
+const UH=['Mittag','Abend','Nacht'];let kt=0,kn=0;
+$('kwu').innerHTML=UH.map((u,j)=>`<button type="button" data-u="${j}">${u}</button>`).join('');
+const li_=l=>l.map(x=>`<li>${x}</li>`).join('');
+/* Werte je Tageszeit: [Mittag, Abend, Nacht] */
+const UW={pv:[8,1,0],p2:[5,1,0],h:[1.5,3,.5],h2:[1,2.5,.3],h3:[1.5,2,.2],w:[2,2.5,1.5],a:[.5,.5,.5]};
+function laufend(){const k=K[kn],t=window.KTX[kn],x={};k.sl.forEach(s=>x[s[0]]=(t.x?.[s[0]]||UW[s[0]])[kt]);NA.bat(k,x);
+ const b=k.b(),m={},w={},d={};const netz=NA.flow(b,x,m);
+ const blatt=n=>n.g?({pv:1,p2:1}[n.g]?x[n.g]:-(x[n.g]||0)):0,innen=n=>n.c.reduce((s,c)=>s+(c.m?0:blatt(c)+innen(c)),0);
+ (function lauf(n){if(n.m){w[n.m]=m[n.m].b-m[n.m].l;d[n.m]=-innen(n)}n.c.forEach(lauf)})(b);
+ const r=schrank(kn,{tipp:1,werte:{w,d}}),sc=$('zsi').querySelector('.schw')?.scrollLeft||0;
+ $('zsi').innerHTML=`<div class="sbx"><div class="scroll schw">${r.svg}</div><p class="note">Tipp auf eine Nummer, dann springst du zur Erklärung. Ein Tipp auf die Zahl dort führt zurück zum Bild. <span class="ku">Kupferfarben</span> ist ungemessen, <span class="bl_">blau</span> gemessen. Die wandernden Striche zeigen, wohin der Strom gerade fließt.</p><p class="lead">${r.s}</p>${nrListe(r)}</div>`;$('zsi').querySelector('.schw').scrollLeft=sc;
+ const er=(x.pv||0)+(x.p2||0),ve=['h','h2','h3','w','a'].reduce((s,q)=>s+(x[q]||0),0),sp=k.bat?x.bat:0;
+ $('kwe').innerHTML=[['Erzeugung',er],['Verbrauch',ve],...(k.bat?[[sp<0?'Speicher gibt ab':'Speicher lädt',Math.abs(sp)]]:[]),[netz>0?'Ins Netz':'Aus dem Netz',Math.abs(netz)]].map(q=>`<div><span>${q[0]}</span><b>${de(q[1],1)} kW</b></div>`).join('');
+ $('kwr').innerHTML=k.f.map(f=>`<tr><td>${f[0]}</td><th>${de(f[1](m,x),2)} kW</th></tr>`).join('');
+ const val=n=>n.m?(m[n.m].l?['▲ '+de(m[n.m].l,2)+' kW','Lieferung']:['▼ '+de(m[n.m].b,2)+' kW','Bezug']):n.g?[de(Math.abs(x[n.g]||0),1)+' kW'+(n.g==='bat'?(x.bat>0?' laden':x.bat<0?' entladen':''):'')]:[];
+ $('kwp').innerHTML=draw(b,{w:170,val,titel:'Schaltbild '+k.t});
+ [...$('kwu').children].forEach((q,j)=>q.setAttribute('aria-pressed',j===kt))}
+const schr=i=>{kn=i;const k=K[i],t=window.KTX[i],p=REI.indexOf(i);$('zsk').textContent=k.t;$('kwt').innerHTML=k.z;$('kws').value=i;$('kwn').textContent=`Konzept ${p+1} von ${REI.length}`;
+ $('kwf').innerHTML=li_(t.w);$('kwo').innerHTML=t.r;$('kwm').innerHTML=k.h;$('kwa').innerHTML=t.p;$('kwd').innerHTML=li_(t.v);$('kwg').innerHTML=li_(t.n);$('kwb').innerHTML=window.KTXPLATZ(i,q);$('kwc').innerHTML=li_(t.a);$('zsf').innerHTML=KFO[i].map(foto).join('');$('zsi').innerHTML='';laufend()};
+$('kwu').onclick=e=>{const b=e.target.closest('[data-u]');if(b){kt=+b.dataset.u;laufend()}};
+$('kws').onchange=e=>NA.konzept(+e.target.value);
+const blaett=d=>NA.konzept(REI[(REI.indexOf(kn)+d+REI.length)%REI.length]);$('kwz').onclick=()=>blaett(-1);$('kwv').onclick=()=>blaett(1);
+NA.beiKonzept=schr;setTimeout(()=>schr(NA.ki()));
+$('zu').after(el('<button type="button" id="zsk2">Im Zählerschrank ansehen</button>'));$('zsk2').onclick=()=>go('zsb');
 
 /* ---------- Mieterstrom ---------- */
 const MK=[['Physischer Summenzähler',3,12,['wandler2','wandler','reihe2'],'Ein echter Zähler Z1 misst das ganze Haus. Das ist der bewährte Weg, kostet aber Platz und Umbau.'],['Virtueller Summenzähler',4,13,['imsys','smgw'],'Z1 gibt es nur als Rechenwert. Dafür braucht jede Wohnung ein intelligentes Messsystem.'],['Gebäudeversorgung (GGV)',4,14,['imsys','etage'],'Der Schaltplan ist derselbe wie beim virtuellen Summenzähler. Anders ist die Abrechnung: Nur der Solarstrom wird verteilt, den Rest kauft jede Wohnung selbst.']];

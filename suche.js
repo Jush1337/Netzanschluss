@@ -17,7 +17,7 @@ const worte=t=>norm(t).split(/[^a-zäöüß0-9§]+/).filter(w=>w.length>4).map(w
 const begriff=t=>{const l=[t,(t.match(/\(([^)]+)\)/)||[])[1],t.replace(/\s*\(.*/,'')].filter(Boolean).map(rein);for(const x of l)if(BG.M.has(x)&&BG.M.get(x).p)return BG.M.get(x);for(const x of l){const w=BG.W.find(w=>new RegExp('^(?:'+w.p+')$').test(x));if(w)return w}return null};
 const ziel=e=>e._z??=(()=>{let m;
  if(/^Norm/.test(e.a))return{id:'t-nliste',norm:e.tt.split(': ')[0]};
- if(m=/data-k="(\d+)"/.exec(e.h))return{id:'t-konzept',konzept:+m[1]};
+ if(m=/data-k="(\d+)"/.exec(e.h))return{id:'zsb',konzept:+m[1]};
  if(m=/data-pg="(\d+)"/.exec(e.h))return{id:'beispiele',plan:+m[1]};
  if(m=/href="#(sy-[^"]+)"/.exec(e.h))return{id:'t-symb',el:$(m[1])};
  if(/^n?f-/.test(e.go))return{id:$(e.go)?.closest('.thm')?.id||e.go,ur:e.go};

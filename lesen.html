@@ -242,6 +242,10 @@ a.bg{cursor:pointer;color:inherit;text-decoration:none;background:color-mix(in s
 .fzs{display:flex;justify-content:center;gap:8px;padding:8px}.fzs button{min-width:52px;min-height:46px;border:1.5px solid #8a827a;border-radius:3px;padding:4px 14px}.fzs button:disabled{opacity:.45}
 .fzt{padding:6px 8px calc(14px + env(safe-area-inset-bottom));min-height:118px;max-height:34dvh;overflow-y:auto}.fzn{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;max-width:720px;margin:auto}.fzn>button{border:0;font-size:34px!important;min-height:64px}.fzn p,.fzh{margin:2px 0 0;font-size:15px;line-height:1.4}.fzh{text-align:center;color:#c0b8af}.fzn .fzw{border:1.5px solid #8a827a;border-radius:3px;min-height:48px;padding:8px 14px}
 .nahb{display:block;position:relative;width:100%;aspect-ratio:16/10;max-width:420px;margin:10px 0 0;border:0!important;padding:0!important;background-color:#000;background-repeat:no-repeat;border-radius:3px;cursor:zoom-in}
+
+/* Nummern im Schrankbild, Stromfluss */
+.nu[data-n]{cursor:pointer;outline:0}.nu[data-n]:focus-visible .nk,.nu.an_ .nk{stroke:#14110f;stroke-width:3.5}.nu.an_ .nk{r:17px}
+.sch .fx{fill:none;stroke:#fff;stroke-width:2.6;stroke-dasharray:5 9;animation:fx .7s linear infinite}.sch .fx.zu{animation-direction:reverse}@keyframes fx{to{stroke-dashoffset:-14}}@media(prefers-reduced-motion:reduce){.sch .fx{animation:none}}
 /* Leseseite als App */
 #nav.kk{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:0;padding-inline:max(4px,calc((100vw - 1208px)/2));border-bottom:2px solid var(--line);border-top:0;min-height:52px;overflow:visible}
 #nav.kk a,#nav.kk button{border:0;min-height:48px;padding:8px 6px;font-size:15px;font-weight:500;display:flex;align-items:center;text-decoration:none;white-space:nowrap}#nav.kk button{justify-content:center}#nav.kk #kkt{display:block;text-align:start;overflow:hidden;text-overflow:ellipsis;font-weight:700;font-size:16px}#nav.kk button:hover{background:transparent;color:inherit}
@@ -346,6 +350,28 @@ dialog::backdrop{background:#000a}
 .e .in{grid-column:1/-1;padding:0 0 16px;min-width:0}.mk_ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}.mk_[aria-pressed=true]{background:none;color:var(--red)}.mk_[aria-pressed=true] svg{fill:currentColor}
 .kv_{padding:12px 16px;border-bottom:1px solid var(--soft)}
 @media(max-width:600px){.ez{grid-template-columns:82px minmax(0,1fr)}.e .t>span{line-height:1.5}}
+
+/* Konzepte im Schrank */
+.kwl{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:8px;align-items:end;max-width:640px}.kwl button{font-size:24px;padding:0;min-height:50px}.kwl span{display:block;font-size:13px;color:var(--mut);margin-bottom:3px}.kwl select{font:inherit;font-weight:700;width:100%;min-height:50px;padding:8px 10px;border:1.5px solid var(--line);border-radius:3px;background:var(--panel);color:var(--ink)}
+#zsk{font-size:22px;margin:20px 0 4px}#kwt{margin:0 0 12px}
+.kwe{display:flex;flex-wrap:wrap;gap:6px 28px;margin:10px 0 14px}.kwe span{display:block;font-size:13px;color:var(--mut)}.kwe b{font-size:21px;font-variant-numeric:tabular-nums}
+.lgk{list-style:none;padding:0}.lg.lgk li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:start;margin:0;padding:9px 4px;border-bottom:1px solid var(--soft);max-width:none;scroll-margin:90px}.lgn{width:44px;min-height:44px;padding:0;border:0;display:grid;place-items:center;font-weight:700;font-size:15px;color:#fff;background:radial-gradient(circle,var(--redbg,#c8371e) 0 15px,transparent 16px)!important}.lgn:hover{color:#fff}.lgk li>span{padding-top:9px}.lgk li.an_{background:light-dark(#ffe3da,#4a1d12)}
+.mehr{border:0;padding:4px 2px;min-height:32px;font-size:14px;color:var(--red);text-decoration:underline;text-underline-offset:3px}.mehr:hover{background:none;color:inherit}
+.kwpc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 36px}.kwpc ul{margin-top:4px}
+#zsb .zw2 th,#t-platz .zw2 th{text-align:end;width:auto}#zsb .zw2 td,#t-platz .zw2 td{font-weight:400}#zsb .zw2,#t-platz .zw2{max-width:620px}
+/* Fenster von unten */
+#nadl.blatt{margin:auto auto 0;max-width:640px;height:fit-content;max-height:84dvh;border-top:3px solid var(--red)}#nadl.blatt #dlb{padding:12px 16px 28px}@media(min-width:900px){#nadl.blatt{margin:auto}}
+/* Felder im Zählerschrank */
+.fp{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}.fp b{font-size:14px;padding:2px 9px;border-radius:3px;border:1.5px solid var(--red)}.fp.p1 b{background:var(--redbg,#c8371e);color:#fff}.fp.p2 b{color:var(--red)}.fp.p0 b{border-color:var(--mut);color:var(--mut)}
+.fk{font-weight:700;margin:12px 0 2px}.fu{margin:0;padding:0;list-style:none}.fu li{position:relative;padding:3px 0 3px 24px;max-width:none}.fu li::before{position:absolute;left:2px;font-weight:800}.fu.ja li::before{content:"✓"}.fu.ne li::before{content:"✕";color:var(--red)}
+.fw_{display:flex;flex-wrap:wrap;gap:8px 18px}.ik .zw2 td,#nadl.blatt .zw2 td{width:30%;font-weight:700}.ik .zw2 th,#nadl.blatt .zw2 th{font-weight:400;width:auto;font-size:15px;text-align:start}
+@media(max-width:820px){#t-aufbau:not(:has(#sq[aria-pressed=true])) #si{display:none}}
+.fss{display:block;width:100%;max-width:500px;height:auto;margin:auto}.fss text{font-family:system-ui,Roboto,sans-serif;fill:currentColor}.fss [data-feld]{cursor:pointer;outline:0}.fss [data-feld]:focus-visible>rect:first-child{stroke:var(--red);stroke-width:3}
+.fss .ma{stroke:var(--mut);fill:none}.fss .mt{font-size:12.5px;fill:var(--mut)}.fss .ft{font-size:15px;font-weight:700}.fss .fv{font-size:13px}.fss .fn{font-size:11px;fill:var(--mut)}
+.fss .f1{fill:#c8371e;stroke:#c8371e}.fss text.t1{fill:#fff}.fss .f2{fill:url(#fsh);stroke:#c8371e;stroke-width:2}.fss .fwb{fill:var(--panel)}.fss .f3{fill:var(--panel);stroke:var(--mut);stroke-dasharray:6 5}.fss .hb{fill:var(--panel)}.fss .hs_{fill:#c8371e;opacity:.55}
+.fss .fl{fill:light-dark(#efece7,#1f1c19);stroke:var(--mut)}.fss .hu{stroke:light-dark(#b9b3ab,#5e574f);stroke-width:8}.fss .st{stroke:var(--mut)}.fss .g0,.fss .g2,.fss .g1,.fss .g3,.fss .g4{stroke:light-dark(#77716a,#9a928a);fill:light-dark(#fff,#37322d)}.fss .g1{fill:light-dark(#f7d3c8,#5c2417)}.fss .g2{fill:light-dark(#d8d3cb,#4b453e)}.fss .g4{fill:light-dark(#dfe6ea,#2d3a42)}.fss .g9{fill:none;stroke:var(--mut);stroke-dasharray:4 4}.fss .kn{fill:currentColor;opacity:.75}.fss .gt{font-size:11.5px;font-weight:600}.fss .lcd{fill:#c5d2b7;stroke:#77716a}.fss .cu{stroke:#c0622d;stroke-width:4}.fss .un{fill:transparent}
+.fsl{list-style:none;padding:0;margin:12px 0 18px;display:grid;gap:4px}.fsl li{display:flex;gap:10px;align-items:center;font-size:15px;max-width:none}.fsl i{flex:none;width:26px;height:18px;border:1.5px solid #c8371e;border-radius:2px}.fsl .p1{background:#c8371e}.fsl .p2{background:repeating-linear-gradient(135deg,#c8371e90 0 4px,transparent 4px 9px)}.fsl .p3{border:1.5px dashed var(--mut)}
+#ter{max-width:640px}.tez{display:grid;grid-template-columns:minmax(0,1fr) 48px 40px 48px;gap:4px;align-items:center;border-bottom:1px solid var(--soft);padding:4px 0}.tez small{display:block;color:var(--mut);font-size:13px;font-weight:400}.tez label{margin:0;font-size:16px;font-weight:600}#fst .fss{width:540px;max-width:none}@media(min-width:700px){#fst .fss{width:100%;max-width:620px}}.tez button{padding:0;font-size:22px;min-height:44px}.tez output{text-align:center;font-weight:700;font-variant-numeric:tabular-nums}.fss.te{max-width:560px;margin:0}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
 
 <nav id="nav" class="scroll" aria-label="Bereiche"><a href="#v-suche">Suchen</a><a href="#v-check">Check</a><a href="#v-regeln">4105/4110</a><a href="#v-sicherung">Absicherung</a><a href="#v-netz">Netzform</a><a href="#v-schrank">Zählerschrank</a><a href="#v-steuer">§ 14a</a><a href="#v-blind">Blindleistung</a><a href="#v-zaehler">Zählerkonzepte</a><a href="#v-plan">Schaltplan</a><a href="#v-rechnen">Rechnen</a><a href="#v-normen">Normen</a><a href="#v-ueben">Üben</a><a href="#v-quellen">Quellen</a></nav>
@@ -975,7 +1001,7 @@ dialog::backdrop{background:#000a}
 <div id="v-schrank" data-view hidden>
 <section>
 <h2>So ist ein Zählerschrank aufgebaut</h2>
-<p>Klick auf ein Feld oder Bauteil. Der Strom kommt unten vom Hausanschluss, läuft durch den Zähler nach oben und von dort in die Stromkreise.</p>
+<p>Tipp auf ein Feld oder Bauteil. Du siehst dann, wofür es da ist, ob es Pflicht ist und was hineindarf. Der Strom kommt unten vom Hausanschluss, läuft durch den Zähler nach oben und von dort in die Stromkreise.</p>
 <div class="wz" id="sv"></div>
 <div class="zk"><div class="bild"><div class="scroll" id="sz"></div></div>
 <div><div class="ik" id="si" aria-live="polite"></div>
@@ -1004,6 +1030,98 @@ dialog::backdrop{background:#000a}
 <h3>Welche Fotos brauche ich bei der Aufnahme vor Ort?</h3>
 <ol><li>Hausanschlusskasten geschlossen, mit Aufschrift und Kabel</li><li>Zählerschrank mit offener Tür, ganz im Bild</li><li>Unteres Feld: SLS oder Sicherungen mit lesbarem Nennstrom</li><li>Zähler mit Typenschild und Nummer</li><li>Oberes Feld und Verteilerfeld, dabei freie Plätze zeigen</li><li>Stromkreisverteiler mit Beschriftung</li><li>Umgebung: Wandfläche daneben, Raumhöhe, Feuchtigkeit</li><li>Erdungsschiene</li></ol>
 <p>Plomben und Abdeckungen bleiben zu. Hinter der Abdeckung liegt auch bei ausgeschaltetem SLS noch Netzspannung. Öffnen darf nur der eingetragene Elektrobetrieb. <a class="q" href="#q29">29</a></p>
+</section>
+<section class="white" id="t-pflicht">
+<h2>Welche Felder sind Pflicht?</h2>
+<p class="lead">Ein neuer Zählerschrank braucht immer fünf Dinge: NAR, Zählerfeld, RfZ, AAR und dazu einen APZ oder ein Steuergerätefeld.</p>
+<p>So sieht das bei einem Einfamilienhaus mit Stecktechnik aus. Tipp auf ein Feld, dann öffnet sich die Erklärung.</p>
+<div class="bild fsw"><div id="fsp"></div></div>
+<ul class="fsl"><li><i class="p1"></i>Pflicht im neuen Schrank</li><li><i class="p2"></i>Pflicht, aber mit Wahl: APZ oder Steuergerätefeld</li><li><i class="p3"></i>Freiwillig</li></ul>
+<h3>Pflicht im neuen Zählerschrank</h3>
+<table class="stack"><thead><tr><th>Feld oder Bauteil</th><th>Pflicht?</th><th>Genauer</th></tr></thead><tbody>
+<tr><td>NAR, unterer Anschlussraum</td><td><b>Ja</b></td><td>300 mm hoch, mit fünfpoliger Sammelschiene</td></tr>
+<tr><td>SLS-Schalter</td><td><b>Ja</b></td><td>Vor jedem Zähler, der direkt am Hauptstromnetz hängt</td></tr>
+<tr><td>Zählerfeld</td><td><b>Ja</b></td><td>Ein Platz für jeden Zähler, der zur Abrechnung dient</td></tr>
+<tr><td>RfZ</td><td><b>Ja</b></td><td>Bei Stecktechnik schon eingebaut. Bei Dreipunkt-Zählern gibt es keinen eigenen RfZ, dort braucht es für die Steuerbox oft ein anderes Feld</td></tr>
+<tr><td>AAR, oberer Anschlussraum</td><td><b>Ja</b></td><td>300 mm hoch</td></tr>
+<tr><td>APZ oder Steuergerätefeld</td><td><b>Ja, eins von beiden</b></td><td>Einmal je Anlage. Bei mehreren Schränken am besten dort, wo der Allgemeinstrom gezählt wird</td></tr>
+<tr><td>Spannungsabgriff</td><td><b>Ja</b></td><td>Einer je Schrank für das Gateway, ein zweiter für den APZ</td></tr>
+<tr><td>Trennstelle im AAR</td><td><b>Bei Dreipunkt ja</b></td><td>Bei Stecktechnik nur, wenn der Messstellenbetreiber sie verlangt</td></tr>
+<tr><td>Überspannungsschutz</td><td><b>Fast immer</b></td><td>Nach DIN VDE 0100-443 in nahezu jedem Gebäude</td></tr>
+<tr><td>RJ45-Buchse oder Klemmleiste im AAR</td><td><b>Mit steuerbarem Gerät</b></td><td>Für Wallbox, Wärmepumpe und Co. nach § 14a. Für PV kommt die Steuerung nach § 9 EEG dazu</td></tr>
+<tr><td>Verteilerfeld</td><td>Nein</td><td>Die Stromkreise dürfen auch in einem eigenen Sicherungskasten sitzen</td></tr>
+<tr><td>Freier Zählerplatz</td><td>Nein</td><td>Sehr zu empfehlen, wenn Wärmepumpe, Wallbox oder Mieterstrom denkbar sind</td></tr>
+</tbody></table>
+<p>Stand VDE-AR-N 4100:2026-04 und TAB 2026. <a class="q" href="#q22">22</a> <a class="q" href="#q24">24</a> <a class="q" href="#q32">32</a></p>
+<h3>Warum ist der APZ mal Pflicht und mal nicht?</h3>
+<p>Weil fünf Dinge zusammenkommen:</p>
+<ol><li><b>Neubau oder Bestand:</b> Im neuen Schrank ist er Pflicht. Im alten Schrank muss er nur nachgerüstet werden, wenn der Messstellenbetreiber ihn für die Datenverbindung braucht.</li>
+<li><b>APZ oder Steuergerätefeld:</b> Seit 2026 genügt eins von beiden. Ein Schrank ohne APZ kann also völlig richtig sein.</li>
+<li><b>Welche Ausgabe gilt:</b> Nicht jeder Netzbetreiber hat seine Anschlussbedingungen schon auf 2026 umgestellt.</li>
+<li><b>Eigene Maße:</b> Die Norm verlangt mindestens 300 mm Höhe. München wollte 450 mm.</li>
+<li><b>Sonderfälle:</b> Bei Zählerschränken im Freien entscheidet jeder Netzbetreiber anders.</li></ol>
+<p>Wozu er da ist: Hier endet die Datenleitung vom Internet- oder Telefonanschluss des Hauses. So bekommt das Gateway eine Verbindung, auch wenn im Keller kein Mobilfunk ankommt. <a class="q" href="#q24">24</a> <a class="q" href="#q32">32</a></p>
+<h3>Netzbetreiber im Vergleich</h3>
+<table class="stack"><thead><tr><th>Netzbetreiber</th><th>APZ</th><th>Besonderheit</th></tr></thead><tbody>
+<tr><td>Stadtwerke Jena Netze<br><span class="note">Hinweise zur TAB, Juli 2026</span></td><td>Keine eigene Regel in den Hinweisen. Es gilt die 4100: APZ oder Steuergerätefeld</td><td>TT-System: Hauptleitung vieradrig, PE-Schiene isoliert. Über 63 A nicht mehr direkt messen. Zusätzlich gelten die Mindestanforderungen des Messstellenbetreibers <a class="q" href="#q45">45</a></td></tr>
+<tr><td>TEN Thüringer Energienetze<br><span class="note">TAB 2026</span></td><td>APZ-Platz oder Steuergerätefeld vorhalten. Im Bestand nur auf Wunsch des Messstellenbetreibers</td><td>Steuerbox im APZ erlaubt. Nachrüsten geht auch in einem Gehäuse neben dem Zählerplatz <a class="q" href="#q32">32</a></td></tr>
+<tr><td>Netze BW<br><span class="note">Vortrag für Installateure, 2026</span></td><td>APZ oder Steuergerätefeld in neuer Bauform mit Montagewand und Hutschiene</td><td>Altes Steuergerätefeld: kleiner Verteiler mit mindestens 10 TE nötig <a class="q" href="#q63">63</a></td></tr>
+<tr><td>SWM Infrastruktur, München<br><span class="note">Hinweise, Dezember 2021</span></td><td>Größer als die Norm: 250 × 450 mm, Lochblech, zwei Hutschienen, abgesichert mit 10 A</td><td>Im Schrank im Freien bis 63 A <b>kein APZ</b> nötig <a class="q" href="#q64">64</a></td></tr>
+<tr><td>Stromnetz Berlin<br><span class="note">Erläuterungen, Juli 2024</span></td><td>Ja, mit eigener Datenleitung zum RfZ und eigener Stromversorgung</td><td>Auch im Schrank im Freien <b>ist ein APZ Pflicht</b>. Grundsätzlich Stecktechnik <a class="q" href="#q65">65</a></td></tr>
+<tr><td>Mainzer Netze<br><span class="note">TAB, November 2026</span></td><td>Keine eigene Regel gefunden, es gilt die 4100</td><td>Messkonzept und Zählernummer 1,5 cm groß am Platz anschreiben, sonst wird kein Zähler eingebaut <a class="q" href="#q66">66</a></td></tr>
+</tbody></table>
+<p class="note">Beispiele, keine vollständige Liste. Berlin und München beruhen auf älteren Ausgaben. Vor dem Bestellen eines Schranks immer die aktuelle TAB des Netzbetreibers laden.</p>
+<h3>Was gilt im Bestand?</h3>
+<ul><li><b>Nichts ändert sich:</b> Der Schrank darf bleiben, solange er sicher ist.</li><li><b>Wallbox, Wärmepumpe oder PV kommt dazu:</b> Der Elektrobetrieb prüft den Zählerplatz. Der geänderte Teil muss die neue Regel erfüllen.</li><li><b>Kein Platz für die Steuerbox:</b> Dann dient die unterste Hutschiene eines plombierbaren Verteilerfelds als zusätzlicher Raum (zRfZ).</li><li><b>Auch kein Verteilerfeld da:</b> Ein plombierbares Gehäuse mit mindestens 2 × 12 TE direkt neben dem Schrank.</li><li><b>Alte Zählertafel:</b> Sie muss in der Regel einem neuen Schrank weichen.</li></ul>
+<p><a class="q" href="#q22">22</a> <a class="q" href="#q24">24</a> <a class="q" href="#q25">25</a></p>
+<h3>Wer bestimmt was?</h3>
+<table class="stack"><thead><tr><th>Wer</th><th>Legt fest</th></tr></thead><tbody>
+<tr><td>VDE-AR-N 4100</td><td>Welche Felder es gibt, wie groß sie sind und was hineindarf. Gilt bundesweit</td></tr>
+<tr><td>Netzbetreiber mit der TAB</td><td>Ergänzungen: Maße, zugelassene Schränke, Plomben, Zähler über 63 A, Schränke im Freien</td></tr>
+<tr><td>Messstellenbetreiber</td><td>Stecktechnik oder Dreipunkt, direkte Messung oder Wandler, ob er einen APZ im Bestand braucht</td></tr>
+<tr><td>Anlagenbetreiber</td><td>Das Messkonzept, in Abstimmung mit dem Netzbetreiber</td></tr>
+<tr><td>Elektrobetrieb</td><td>Planung und Ausführung. Er trägt die Verantwortung für den Schrank</td></tr></tbody></table>
+<p><a class="q" href="#q22">22</a></p>
+<h3>So findest du es für dein Projekt heraus</h3>
+<ol><li>Netzbetreiber ermitteln. Er steht auf der Stromrechnung.</li><li>Auf seiner Seite „TAB Niederspannung“ laden, dazu die Ergänzungen oder Hinweise. Auf das Datum achten.</li><li>Darin nach „APZ“, „Steuergerätefeld“ und „Zählerplatz“ suchen.</li><li>Die „Technischen Mindestanforderungen“ des Messstellenbetreibers lesen.</li><li>Steht nichts Eigenes drin, gilt die VDE-AR-N 4100. Bei Zweifel schriftlich nachfragen.</li></ol>
+</section>
+<section class="white" id="t-platz">
+<h2>Wo sitzt welche Sicherung, und wie viel passt hinein?</h2>
+<p class="lead">Eine Hutschiene im Zählerschrank fasst 12 Teilungseinheiten. Ein einfacher LS-Schalter braucht eine davon.</p>
+<p>Geräte und Schienen sind hier im gleichen Maßstab gezeichnet. Tipp auf ein Gerät für die Erklärung.</p>
+<div class="bild fsw"><div class="scroll" id="fst"></div></div>
+<p class="note">HS Hauptschalter, WP Wärmepumpe, WB Wallbox, KR Koppelrelais. Auf dem Handy lässt sich das Bild seitlich schieben. Klemmen, Gateway und Überspannungsschutz sind je nach Hersteller unterschiedlich breit.</p>
+<h3>Was ist eine Teilungseinheit?</h3>
+<p>Die Breite von Geräten auf der Hutschiene wird in Teilungseinheiten gemessen, kurz <b>TE</b>. Eine TE ist <b>18 mm</b> breit. Hersteller sagen auch Platzeinheit (PLE) oder Modul, gemeint ist dasselbe. Ein dreipoliger LS-Schalter hat 3 TE, also 54 mm. <a class="q" href="#q67">67</a></p>
+<h3>Wie viel passt auf eine Schiene?</h3>
+<table class="zw2"><tbody>
+<tr><td>Ein Feld ist breit</td><th>250 mm</th></tr>
+<tr><td>Eine Hutschiene darin</td><th>12 TE = 216 mm</th></tr>
+<tr><td>Feld mit 300 mm Höhe</td><th>2 Reihen = 24 TE</th></tr>
+<tr><td>RfZ über einem Steckzähler</td><th>1 Reihe = 12 TE</th></tr>
+<tr><td>Verteilerfeld, Schrank 1.100 mm hoch</td><th>7 Reihen, mit APZ 5</th></tr>
+<tr><td>Verteilerfeld, Schrank 1.400 mm hoch</td><th>9 Reihen, mit APZ 7</th></tr></tbody></table>
+<p>Die Reihenzahlen sind gerechnet: zwei Reihen je 300 mm Höhe, wie beim Verteilerfeld über dem AAR. Im Datenblatt des Schranks kann es eine Reihe weniger sein. <a class="q" href="#q24">24</a></p>
+<h3>Welche Sicherung sitzt wo?</h3>
+<table class="stack"><thead><tr><th>Ort</th><th>Was hineingehört</th><th>Was nicht</th></tr></thead><tbody>
+<tr><td>Hausanschlusskasten</td><td>Drei NH-Sicherungen. Sie schützen die Hauptleitung</td><td>Nichts von dir, er gehört dem Netzbetreiber</td></tr>
+<tr><td>NAR, unten</td><td>SLS-Schalter, Überspannungsschutz, kleine Sicherung (1,6 bis 10 A) für Gateway und APZ</td><td>LS-Schalter deiner Stromkreise</td></tr>
+<tr><td>RfZ und APZ</td><td>Gateway und Steuerbox des Messstellenbetreibers</td><td>Alle eigenen Geräte</td></tr>
+<tr><td>AAR, oben</td><td>Hauptschalter, Abzweigklemme, Klemmleiste und RJ45-Buchse. Dazu höchstens drei einphasige Stromkreise bis 16 A</td><td>Die ganze Wohnungsverteilung, Koppelrelais</td></tr>
+<tr><td>AAR, wenn der Zähler nur PV oder Wärmepumpe misst</td><td>Ein dreiphasiger Stromkreis bis 3 × 16 A</td><td>Weitere Stromkreise</td></tr>
+<tr><td>Verteilerfeld über dem AAR</td><td>RCD und LS-Schalter. Bei Dauerstrom höchstens zwei Stromkreise bis 3 × 16 A, zum Beispiel eine 11-kW-Wallbox</td><td>Größere Dauerströme nur nach Angabe des Herstellers</td></tr>
+<tr><td>Verteilerfeld daneben oder Sicherungskasten</td><td>Alle übrigen RCD und LS-Schalter, Koppelrelais, Schütz, Energiemanager</td><td></td></tr></tbody></table>
+<p>Teilen sich zwei Zähler ein Feld, darf jeder Kunde im AAR nur 6 TE belegen. <a class="q" href="#q24">24</a></p>
+<h3>Wie breit ist welches Gerät?</h3>
+<table class="zw2"><tbody>
+<tr><td>LS-Schalter, 1-polig</td><th>1 TE</th></tr><tr><td>LS-Schalter, 3-polig</td><th>3 TE</th></tr><tr><td>RCD, 2-polig</td><th>2 TE</th></tr><tr><td>RCD, 4-polig</td><th>4 TE</th></tr><tr><td>FI/LS-Kombination, 1-polig + N</td><th>2 TE</th></tr><tr><td>FI/LS für drei Stromkreise (Hager)</td><th>4 TE</th></tr><tr><td>SLS-Schalter, 1-polig</td><th>1,5 TE</th></tr><tr><td>SLS-Schalter, 3-polig</td><th>4,5 TE = 81 mm</th></tr><tr><td>Überspannungsschutz</td><th>1 bis 8 TE, je nach Typ</th></tr></tbody></table>
+<p>Übliche Werte. Im Datenblatt nachsehen, es gibt auch schmalere Geräte. <a class="q" href="#q24">24</a> <a class="q" href="#q67">67</a></p>
+<h3>Rechner: Passt alles hinein?</h3>
+<div class="calc" id="ter"><p>Wähl ein Beispiel oder stell die Stückzahlen selbst ein.</p><div class="wz" id="tev"></div><div id="teg"></div><div class="kwe" id="tee" aria-live="polite"></div><p id="tet"></p><div id="tes"></div><p class="note">Der Rechner packt der Reihe nach und trennt kein Gerät. Er prüft nur den Platz, nicht die Aufteilung auf RCD oder die Wärme im Schrank.</p></div>
+<h3>Wie viel Reserve?</h3>
+<ul><li>DIN 18015 empfiehlt rund 20 Prozent freie Plätze im Stromkreisverteiler.</li><li>Wohnung mit mehreren Räumen: mindestens vier Reihen. Einraumwohnung: drei.</li><li>Wohnung über mehrere Etagen: mindestens zwei Verteiler, der zweite mit mindestens zwei Reihen.</li><li>Im NAR wird es schnell eng: Zwei SLS-Schalter, Überspannungsschutz und Einspeiseklemmen brauchen fast die ganze Breite. Dann hilft ein Reservefeld oder ein Anschlussgehäuse daneben.</li></ul><p><a class="q" href="#q24">24</a> <a class="q" href="#q31">31</a></p>
+<h3>Häufige Fehler beim Platz</h3>
+<ul><li>AAR als Sicherungskasten benutzt</li><li>Eigene Relais oder Klemmen in den RfZ oder APZ gebaut</li><li>Für Wallbox und Wärmepumpe keine 3 oder 4 TE mehr frei</li><li>Breite des RCD vergessen: Zu jeder Gruppe kommen 4 TE dazu</li><li>Ohne Reservefeld gebaut. Ein zweiter Zähler bedeutet dann einen neuen Schrank</li></ul>
 </section>
 <section class="white" data-ix="schrank">
 <h2>Die Teilbereiche im Zählerschrank</h2>
@@ -1756,6 +1874,11 @@ dialog::backdrop{background:#000a}
 <li id="q60">[60] Fronius: <a href="https://manuals.fronius.com/html/4204260490/de.html">Bedienungsanleitung Verto, Abschnitt zur AC-Absicherung</a></li>
 <li id="q61">[61] DIN: <a href="https://www.din.de/de/mitwirken/normenausschuesse/nabau/veroeffentlichungen/wdc-beuth:din21:320242977/toc-3143895/download">Inhaltsverzeichnis DIN 18015-1:2020-05</a>; DIN Media: <a href="https://www.dinmedia.de/de/norm/din-18015-1/320242977">Seite zur Norm</a></li>
 <li id="q62">[62] co2online: <a href="https://www.stromspiegel.de/stromverbrauch-verstehen/stromverbrauch-im-haushalt/">Stromspiegel, Stromverbrauch im Haushalt, Stand 05/2025</a></li>
+<li id="q63">[63] Netze BW: <a href="https://assets.cdn.netze-bw.de/xytfb1vrn7of/1iNzmdc3rcLndi6zRRYsUZ/17b21c4d451403c1964993560f75b6e6/infoveranstalltung-technische-anschlussbedigungen-und-anschlussregel.pdf">Technische Anschlussbedingungen und Anschlussregel, Vortrag für Installateure, 2026</a></li>
+<li id="q64">[64] SWM Infrastruktur, München: <a href="https://www.swm-infrastruktur.de/dam/swm-infrastruktur/dokumente/strom/netzanschluss/swm-hinweise-tab2019.pdf">Hinweise zu den TAB 2019, Ausgabe Dezember 2021</a></li>
+<li id="q65">[65] Stromnetz Berlin: <a href="https://www.stromnetz.berlin/files/globalassets/dokumente/technische-anschlussbedingungen/tab-ns-nord-2023/TAB_NS_Nord_2023_v2-0_Erlaeuterungen_Berlin.pdf">Erläuterungen zu den TAB NS Nord 2023 v2.0, Juli 2024</a></li>
+<li id="q66">[66] Mainzer Netze: <a href="https://www.mainzer-netze.de/-/media/project/mainzer-stadtwerke/websites-mainzer-netze/mainzer-netze/dateien/ordnerstruktur-clean/g_s_w_anschluss/strom/s_technische-anschlussbedingungen-tab-ns.pdf">TAB Niederspannung, Ausgabe November 2026</a></li>
+<li id="q67">[67] Wikipedia: <a href="https://de.wikipedia.org/wiki/Teilungseinheit">Teilungseinheit</a>; Hager: <a href="https://hager.com/de/katalog/produkt/hts335e-sls-schalter-3p-e-35a-sammelschiene-qc">SLS-Schalter HTS335E</a></li>
 </ol></section>
 </div>
 
@@ -1986,8 +2109,8 @@ const K=[
 {t:'Kaskade mit Wärmepumpe und PV',z:'Eigener Tarif für die Wärmepumpe und trotzdem PV-Eigenverbrauch. Oft ist genau das gemeint, wenn von einer Kaskadenschaltung die Rede ist.',b:()=>netz([M('Z1',[N('fs','Steuerbox',[L('wp','w','Wärmepumpe')]),M('Z2',[L('la','h','Haushalt'),pvw('pv')],'z2','Z2 Haushalt')])]),sl:[sPV,sH,sW],f:[['Haushaltsstrom = Z2 Bezug',m=>m.Z2.b],['Wärmepumpe aus dem Netz = Z1 Bezug − Z2 Bezug',m=>m.Z1.b-m.Z2.b],['Einspeisung = Z1 Lieferung',m=>m.Z1.l],['PV-Strom für die Wärmepumpe = Z2 Lieferung − Z1 Lieferung',m=>m.Z2.l-m.Z1.l]],h:'PV deckt zuerst den Haushalt, dann die Wärmepumpe, der Rest wird eingespeist. Z1 und Z2 sitzen hintereinander, darum Kaskade. Manche Netzbetreiber nennen den inneren Zähler Z3 oder ZB.'+q(14)+q(16)+q(17),p:['klein','wallbox']},
 {t:'Kaufmännisch-bilanziell',z:'Der erzeugte Strom wird komplett als Einspeisung abgerechnet, obwohl ein Teil physikalisch vor Ort bleibt.',b:()=>netz([M('Z1',[L('la','h','Verbraucher'),M('Z2',[pvw('pv')],'z1','Z2 Erzeugung')])]),sl:[['pv','PV-Leistung',30,8],sH],f:[['Einspeisung (bilanziell) = Z2',m=>m.Z2.l],['Bezug (bilanziell) = Z1 Bezug + Z2 − Z1 Lieferung',m=>m.Z1.b+m.Z2.l-m.Z1.l]],h:'Spart einen zweiten Anschluss oder eine eigene Leitung zum Netz. Gemessen wird viertelstündlich.'+q(14)+q(17),p:['gross']},
 {t:'Mieterstrom mit Summenzähler',z:'Z1 misst das ganze Haus. Wohnung C hat einen eigenen Lieferanten und wird herausgerechnet.',b:()=>netz([M('Z1',[M('ZA',[L('la','h','Wohnung A')],'z1'),M('ZB',[L('la','h2','Wohnung B')],'z1'),M('ZC',[L('la','h3','Wohnung C')],'z1','ZC (extern)'),M('Z2',[pvw('pv')],'z1')],'z2','Z1 Summenzähler')]),sl:[['pv','PV-Leistung',20,8],['h','Wohnung A',6,2],['h2','Wohnung B',6,1.5],['h3','Wohnung C, eigener Lieferant',6,1]],f:[['Saldo der Gemeinschaft = Z1 Bezug − Z1 Lieferung − ZC',m=>m.Z1.b-m.Z1.l-m.ZC.b],['Positiv: Netzbezug der Gemeinschaft',m=>Math.max(0,m.Z1.b-m.Z1.l-m.ZC.b)],['Negativ: Einspeisung',m=>Math.max(0,-(m.Z1.b-m.Z1.l-m.ZC.b))]],h:'Wohnung C bezieht bilanziell alles aus dem Netz. Der Summenzähler steht in § 20 Abs. 1d EnWG.'+q(14)+q(18),p:['gross']},
-{t:'Virtueller Summenzähler',z:'Wie Mieterstrom, aber ohne Gerät am Hausanschluss. Nützlich, wenn für einen großen Wandlerzähler der Platz fehlt.',b:()=>netz([N('zv','Z1 wird berechnet',[M('ZA',[L('la','h','Wohnung A')],'z1'),M('ZB',[L('la','h2','Wohnung B')],'z1'),M('Z2',[pvw('pv')],'z1')])]),sl:[['pv','PV-Leistung',20,3],['h','Wohnung A',6,2],['h2','Wohnung B',6,2.5]],f:[['Saldo = ZA + ZB − Z2',m=>m.ZA.b+m.ZB.b-m.Z2.l],['Netzbezug, wenn positiv',m=>Math.max(0,m.ZA.b+m.ZB.b-m.Z2.l)],['Einspeisung, wenn negativ',m=>Math.max(0,-(m.ZA.b+m.ZB.b-m.Z2.l))]],h:'Nur zulässig, wenn alle Zähler intelligente Messsysteme sind. Jeder Stromkreis im Haus muss erfasst sein, auch der Allgemeinstrom.'+q(15)+q(18),p:['gross']},
-{t:'Gemeinschaftliche Gebäudeversorgung',z:'Solarstrom im Haus teilen, jeder behält seinen Stromlieferanten (§ 42b EnWG).',b:()=>netz([M('ZA',[L('la','h','Wohnung A')],'z1'),M('ZB',[L('la','h2','Wohnung B')],'z1'),M('Z2',[pvw('pv')],'z2')]),sl:[['pv','PV-Leistung',20,5],['h','Wohnung A',6,2],['h2','Wohnung B',6,3.5]],f:[['Solaranteil A = kleinerer Wert aus ½ Z2 und ZA',m=>Math.min(m.Z2.l/2,m.ZA.b)],['Solaranteil B = kleinerer Wert aus ½ Z2 und ZB',m=>Math.min(m.Z2.l/2,m.ZB.b)],['Reststrom A vom eigenen Lieferanten',m=>m.ZA.b-Math.min(m.Z2.l/2,m.ZA.b)],['Reststrom B vom eigenen Lieferanten',m=>m.ZB.b-Math.min(m.Z2.l/2,m.ZB.b)]],h:'Beispiel mit festem Schlüssel 50 zu 50. Gerechnet wird je Viertelstunde, alle Zähler brauchen Viertelstundenwerte.'+q(15)+q(18),p:['gross']}];
+{t:'Virtueller Summenzähler',z:'Wie Mieterstrom, aber ohne Gerät am Hausanschluss. Nützlich, wenn für einen großen Wandlerzähler der Platz fehlt.',b:()=>netz([N('zv','Z1 wird berechnet',[M('ZA',[L('la','h','Wohnung A')],'z1'),M('ZB',[L('la','h2','Wohnung B')],'z1'),M('ZAllg',[L('la','a','Allgemeinstrom')],'z1','ZAllg'),M('Z2',[pvw('pv')],'z1')])]),sl:[['pv','PV-Leistung',20,3],['h','Wohnung A',6,2],['h2','Wohnung B',6,2.5],['a','Allgemeinstrom',3,.5]],f:[['Saldo = ZA + ZB + ZAllg − Z2',m=>m.ZA.b+m.ZB.b+m.ZAllg.b-m.Z2.l],['Netzbezug, wenn positiv',m=>Math.max(0,m.ZA.b+m.ZB.b+m.ZAllg.b-m.Z2.l)],['Einspeisung, wenn negativ',m=>Math.max(0,-(m.ZA.b+m.ZB.b+m.ZAllg.b-m.Z2.l))]],h:'Nur zulässig, wenn alle Zähler intelligente Messsysteme sind. Jeder Stromkreis im Haus muss erfasst sein, auch der Allgemeinstrom.'+q(15)+q(18),p:['gross']},
+{t:'Gemeinschaftliche Gebäudeversorgung',z:'Solarstrom im Haus teilen, jeder behält seinen Stromlieferanten (§ 42b EnWG).',b:()=>netz([M('ZA',[L('la','h','Wohnung A')],'z1'),M('ZB',[L('la','h2','Wohnung B')],'z1'),M('ZC',[L('la','h3','Wohnung C')],'z1','ZC (ohne GGV)'),M('Z2',[pvw('pv')],'z2')]),sl:[['pv','PV-Leistung',20,5],['h','Wohnung A',6,2],['h2','Wohnung B',6,3.5],['h3','Wohnung C, macht nicht mit',6,1]],f:[['Solaranteil A = kleinerer Wert aus ½ Z2 und ZA',m=>Math.min(m.Z2.l/2,m.ZA.b)],['Solaranteil B = kleinerer Wert aus ½ Z2 und ZB',m=>Math.min(m.Z2.l/2,m.ZB.b)],['Reststrom A vom eigenen Lieferanten',m=>m.ZA.b-Math.min(m.Z2.l/2,m.ZA.b)],['Reststrom B vom eigenen Lieferanten',m=>m.ZB.b-Math.min(m.Z2.l/2,m.ZB.b)]],h:'Beispiel mit festem Schlüssel 50 zu 50. Gerechnet wird je Viertelstunde, alle Zähler brauchen Viertelstundenwerte.'+q(15)+q(18),p:['gross']}];
 let ki=10,kx={};
 const flow=(n,x,m)=>{let p=n.g?({pv:1,p2:1}[n.g]?x[n.g]:-(x[n.g]||0)):0;n.c.forEach(k=>p+=flow(k,x,m));if(Math.abs(p)<1e-9)p=0;if(n.m)m[n.m]={b:Math.max(0,-p),l:Math.max(0,p)};return p};
 const bat=(k,x)=>{if(k.bat)x.bat=Math.max(-3,Math.min(3,x.pv-x.h))};
@@ -2531,10 +2654,10 @@ let sv='neu',ss='aar',sf=null,sp_=0,sn_=0;
 const VN={neu:'Neubau mit Stecktechnik',alt:'Bestand mit Dreipunkt-Zähler'};
 const teile=()=>[...SK[sv](0),rechts.skv,...(sv==='alt'?[rechts.ant]:[])];
 function szei(){const a=document.activeElement?.closest?.('#sz [data-z]')?.dataset.z,sc=$('sz').scrollLeft;$('sz').innerHTML=zei(teile(),{v:sv,sel:ss,blind:!!sf});$('sz').scrollLeft=sc;if(a)$('sz').querySelector(`[data-z="${a}"]`)?.focus({preventScroll:true});
- const b=B[ss];$('si').innerHTML=sf||!b?'<h3>Abfrage läuft</h3><p>Klick das gesuchte Teil in der Zeichnung an. Die Auflösung steht unten im Kasten.</p>':`<h3>${b[0]}</h3>${b[2]?`<p><b>${b[2]}</b></p>`:''}<p>${b[1]}${q(b[3])}</p>`;
+ const b=B[ss];$('si').innerHTML=sf||!b?'<h3>Abfrage läuft</h3><p>Klick das gesuchte Teil in der Zeichnung an. Die Auflösung steht unten im Kasten.</p>':`<h3>${b[0]}</h3>${b[2]?`<p><b>${b[2]}</b></p>`:''}<p>${b[1]}${q(b[3])}</p>${window.NA?.feld?.(ss)||''}`;
  [...$('sv').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===sv))}
 const frag=()=>{const l=[...new Set(teile().map(t=>t[0]))].filter(i=>i!==sf&&i!=='f2');sf=rnd(l);return'Wo ist: '+B[sf][0]+'?'};
-const tipp=i=>{if(!sf){ss=i;return szei()}const r=sf,ok=i===r;sn_++;if(ok)sp_++;const m=ok?'Richtig.':`Nein, das war: ${B[i][0]}. ${B[r][0]}: ${B[r][1].split('. ')[0]}.`;$('sf').innerHTML=`${esc(m)} (${sp_} von ${sn_})<br><b>${esc(frag())}</b>`;szei()};
+const tipp=i=>{if(!sf){ss=i;szei();window.NA?.feldauf?.(i);return}const r=sf,ok=i===r;sn_++;if(ok)sp_++;const m=ok?'Richtig.':`Nein, das war: ${B[i][0]}. ${B[r][0]}: ${B[r][1].split('. ')[0]}.`;$('sf').innerHTML=`${esc(m)} (${sp_} von ${sn_})<br><b>${esc(frag())}</b>`;szei()};
 const taste=(el,at,fn)=>{el.addEventListener('click',e=>{const g=e.target.closest(`[${at}]`);if(g)fn(g.getAttribute(at))});el.addEventListener('keydown',e=>{const g=e.target.closest(`[${at}]`);if(g&&(e.key==='Enter'||e.key===' ')&&g.tagName!=='BUTTON'){e.preventDefault();fn(g.getAttribute(at))}})};
 taste($('sz'),'data-z',tipp);
 $('sq').onclick=()=>{if(sf){sf=null;$('sq').textContent='Abfrage starten';$('sf').textContent=sn_?`Geschafft: ${sp_} von ${sn_} richtig.`:'Die Beschriftung verschwindet und du suchst das genannte Teil in der Zeichnung.'}else{sp_=sn_=0;$('sq').textContent='Abfrage beenden';$('sf').innerHTML=`<b>${esc(frag())}</b>`}szei()};
@@ -2752,6 +2875,6 @@ const ausH=()=>window.NAstill||document.querySelector('dialog[open]')?undefined:
 
 const alt=ls.get('na-plan');let okp=false;try{if(alt&&S[alt.s]&&Array.isArray(alt.c)){baum=reid(alt);sel=baum.id;bau();okp=true}}catch{}if(!okp){baum=reid(V['Einfamilienhaus']());sel=baum.id;bau()}
 zk(10);such();ausH();
-window.NA={E,KF,merk,suche:such,S,N,K,NO,draw,ic,esc,q,go,FT,$,cred,ein,norm,var_,baum:()=>baum,ki:()=>ki,konzept:zk,baukasten:b=>{aufg=null;setz(b);go('t-bau')},blindneu:()=>window.NABLIND?.(),fertig(){vs.push($('v-kapitel'));E.forEach(e=>{e.go=window.NAZUL?.[e.go]||e.go;if(e.n1===undefined){e.tt=txt(e.t);e.x=txt(e.h);e.n1=norm(e.tt+' '+(e.w.startsWith('<')?'':e.w));e.n2=norm(e.k);e.n3=norm(e.x)}});such();ausH()}};
+window.NA={B,flow,bat,teilneu:szei,E,KF,merk,suche:such,S,N,K,NO,draw,ic,esc,q,go,FT,$,cred,ein,norm,var_,baum:()=>baum,ki:()=>ki,konzept:zk,baukasten:b=>{aufg=null;setz(b);go('t-bau')},blindneu:()=>window.NABLIND?.(),fertig(){vs.push($('v-kapitel'));E.forEach(e=>{e.go=window.NAZUL?.[e.go]||e.go;if(e.n1===undefined){e.tt=txt(e.t);e.x=txt(e.h);e.n1=norm(e.tt+' '+(e.w.startsWith('<')?'':e.w));e.n2=norm(e.k);e.n3=norm(e.x)}});such();ausH()}};
 }</script>
-<script src="normen.js"></script><script src="bilder.js"></script><script src="nachweis.js"></script><script src="plantext.js"></script><script src="menue.js"></script><script src="rechner.js"></script><script src="bedarf.js"></script><script src="lesen.js"></script><script src="glossar.js"></script><script src="begriffe-texte.js"></script><script src="struktur.js"></script><script src="kapitelsuche.js"></script><script src="begriffe.js"></script><script src="suche.js"></script><script src="fotos.js"></script><script src="gemeinsam.js"></script></body></html>
+<script src="normen.js"></script><script src="bilder.js"></script><script src="nachweis.js"></script><script src="plantext.js"></script><script src="menue.js"></script><script src="rechner.js"></script><script src="bedarf.js"></script><script src="konzepte.js"></script><script src="lesen.js"></script><script src="felder.js"></script><script src="glossar.js"></script><script src="begriffe-texte.js"></script><script src="struktur.js"></script><script src="kapitelsuche.js"></script><script src="begriffe.js"></script><script src="suche.js"></script><script src="fotos.js"></script><script src="gemeinsam.js"></script></body></html>
