@@ -3,15 +3,14 @@
 const NA=window.NA,{$,esc,go,norm,var_,K}=NA,KA=window.NAKAP,SEL='h2,h3,p,li,tr,dt,figcaption,.sy>div,.nm,label,summary,details.zr',LUPE='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg>';
 const sicht=()=>[...document.querySelectorAll('[data-view]')].find(v=>!v.hidden),sauber=e=>{const c=e.cloneNode(true);c.querySelectorAll('svg,button,.q,input,select,script,option').forEach(x=>x.remove());return c.textContent.replace(/­/g,'').replace(/\s+/g,' ').trim()};
 
-/* ---------- Unterpunkte für das Menü ---------- */
-const kopfe=v=>{const n=$(v);return n?[...n.querySelectorAll('h2,h3')].filter(h=>!h.closest('svg,.nm,.e,.sy,.uez,#tr,[data-neben],.calc')&&!h.id.match(/^(bpt|zsk|zt)$/)&&sauber(h)&&!eigenHidden(h,n)):[]},eigenHidden=(e,v)=>{for(let x=e;x&&x!==v;x=x.parentElement)if(x.hidden)return true;return false};
-window.NAPUNKTE=v=>kopfe(v).map(h=>[h.tagName==='H2'?'m2':'m3',esc(sauber(h))]);
-const zeig=(e,block='start')=>{for(let x=e;x;x=x.parentElement)if(x.tagName==='DETAILS')x.open=true;e.scrollIntoView({block});document.querySelectorAll('.fund').forEach(x=>x.classList.remove('fund'));void e.offsetWidth;e.classList.add('fund');setTimeout(()=>e.classList.remove('fund'),3600)};
-window.NAZIEL=(v,i)=>{const h=kopfe(v)[i];go(v);if(h)requestAnimationFrame(()=>zeig(h))};
+const eigenHidden=(e,v)=>{for(let x=e;x&&x!==v;x=x.parentElement)if(x.hidden)return true;return false};
+/* Thema öffnen, zu dem der Treffer gehört, aufklappen, hinscrollen */
+const zeig=(e,block='start')=>{const v=e.closest('[data-view]'),z=NA.beiZiel(e,v,true,''),s=e.closest('.thm');if(s&&location.hash!=='#'+s.id)history.replaceState(history.state,'','#'+s.id);const m=typeof z==='number'?e:z;if(typeof z==='number')scrollTo(0,z);else m.scrollIntoView({block});document.querySelectorAll('.fund').forEach(x=>x.classList.remove('fund'));void m.offsetWidth;m.classList.add('fund');setTimeout(()=>m.classList.remove('fund'),3600)};
 
 /* ---------- Verzeichnis eines Kapitels ---------- */
 const bau=v=>{const r=[];let a='',b='';
- v.querySelectorAll(SEL).forEach(e=>{if(e.closest('svg,.uez,thead,[data-neben]')||eigenHidden(e,v))return;if(e.parentElement.closest('li,tr,.sy>div,.nm,figcaption,label,summary'))return;
+ const quer=(window.NATH[v.id]||[]).filter(t=>t[3]==='quer').map(t=>$(t[0])).filter(Boolean);
+ [v,...(v.id==='v-rechnen'?quer:[])].flatMap(x=>[...x.querySelectorAll(SEL)]).forEach(e=>{if(e.closest('svg,.uez,.hub,.wn,thead,[data-neben]')||e.matches('.ak>summary')||eigenHidden(e,e.closest('[data-view]')))return;if(e.parentElement.closest('li,tr,.sy>div,.nm,figcaption,label,summary'))return;
   let t=sauber(e);if(e.tagName==='DT'){const d=e.nextElementSibling;if(d?.tagName==='DD')t+=': '+sauber(d)}if(t.length<2)return;
   const k=e.tagName==='H2'||e.tagName==='H3';if(e.tagName==='H2'){a=t;b=''}else if(k)b=t;
   r.push({t,k,o:k?(e.tagName==='H3'?a:''):b||a,e})});
@@ -30,11 +29,11 @@ const marke=(t,w)=>{const n=t.toLowerCase(),k=w.filter(x=>x.length>1).map(x=>[n.
 const d=document.createElement('dialog');d.id='ks';d.setAttribute('aria-labelledby','ksl');
 d.innerHTML=`<div class="ksk"><label id="ksl" for="ksi"></label><div><input id="ksi" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" data-zu aria-label="Schließen">✕</button></div></div><p class="note" id="ksz" aria-live="polite"></p><div id="kse"></div><p id="ksa"></p>`;document.body.append(d);
 const f=window.NADLG(d);let L=[],T=[],W=[],wo='';
-const VOR={'v-rechnen':['kW in kVA','cos φ','Ampere','kWh','Netzwinkel'],'v-plan':['RCD','Wallbox','NYM-J','LS-Schalter','rot','Wandler','Wechselrichter'],'v-sicherung':['DIN 18015','14,5 kVA','SLS','Wallbox','Spannungsfall','63 A'],'v-netz':['PEN','Erder','Jena','Abschaltzeit'],'v-schrank':['AAR','SLS','APZ','Bestand'],'v-zaehler':['Kaskade','Wärmepumpe','Speicher'],'v-mieter':['Summenzähler','Zuschlag','GGV','Wandler'],'v-steuer':['Steuerbox','4,2 kW','Modul 2'],'v-blind':['cos φ','Q(U)','Kompensation'],'v-normen':['0100','4105','RCD'],'v-regeln':['30 kVA','Frist','Zertifikat','F.1.1']};
+const VOR={'v-rechnen':['kW in kVA','cos φ','Ampere','kWh','Netzwinkel'],'v-plan':['Wallbox','rot','Wandler','Wechselrichter','Trenner'],'v-sicherung':['RCD','NYM-J','LS-Schalter','DIN 18015','SLS','Spannungsfall'],'v-netz':['PEN','Erder','Jena','Abschaltzeit'],'v-schrank':['AAR','SLS','APZ','Bestand'],'v-zaehler':['Kaskade','Wärmepumpe','Speicher'],'v-mieter':['Summenzähler','Zuschlag','GGV','Wandler'],'v-steuer':['Steuerbox','4,2 kW','Modul 2'],'v-blind':['cos φ','Q(U)','Kompensation'],'v-normen':['0100','4105','RCD'],'v-regeln':['30 kVA','Frist','Zertifikat','F.1.1']};
 const los=()=>{const s=$('ksi').value;[T,W]=such(L,s);const leer=!s.trim();
  $('ksz').textContent=leer?'':T.length?`${T.length} Treffer in diesem Kapitel`:'Kein Treffer in diesem Kapitel.';if(teil&&T.length&&!leer)$('ksz').textContent='Nicht alle Wörter zusammen gefunden. Am besten passen:';
  $('kse').innerHTML=leer?`<div class="fl" style="padding:12px 16px">${(VOR[wo]||[]).map(x=>`<button type="button" data-kv="${esc(x)}">${esc(x)}</button>`).join('')}</div>`:T.slice(0,40).map((x,i)=>`<button type="button" data-kt="${i}" class="kst">${x.o?`<span>${esc(x.o)}</span>`:''}${x.k?'<b>'+marke(x.t,W)+'</b>':marke(x.t,W)}</button>`).join('');
- $('ksa').innerHTML=leer?'':`<button type="button" id="ksg">In allen Kapiteln nach „${esc(s.trim())}“ suchen</button>`};
+ $('ksa').innerHTML=leer?'':`<button type="button" id="ksg">Überall nach „${esc(s.trim())}“ suchen</button>`};
 const auf=()=>{const v=sicht();if(!v)return;wo=v.id;const k=KA.find(x=>x[0]===wo);if(!k){go('v-suche');$('s').focus();return}L=bau(v);$('ksl').textContent='Suchen in: '+k[1];leiste.hidden=true;f.auf();$('ksi').focus();$('ksi').select();los()};
 $('ksi').oninput=los;$('ksi').onkeydown=e=>{if(e.key==='Enter'&&T.length){e.preventDefault();zu(0)}};
 
@@ -45,7 +44,7 @@ leiste.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='kt
 d.addEventListener('click',e=>{const t=e.target.closest('[data-kt]'),v=e.target.closest('[data-kv]');if(t)zu(+t.dataset.kt);if(v){$('ksi').value=v.dataset.kv;los();$('ksi').focus()}if(e.target.closest('#ksg')){const s=$('ksi').value;f.weg();$('s').value=s;$('s').dispatchEvent(new Event('input'));go('v-suche')}});
 document.addEventListener('click',e=>{if(e.target.closest('[data-ks]'))auf()});
 /* Feld oben in jedem Kapitel */
-KA.forEach(k=>{const v=$(k[0]);if(v)v.insertAdjacentHTML('afterbegin',`<div class="kfz"><button type="button" class="kfeld" data-ks>${LUPE}In „${k[1]}“ suchen</button></div>`)});
+KA.forEach(k=>$(k[0])?.querySelector('.hub h1')?.insertAdjacentHTML('afterend',`<button type="button" class="kfeld" data-ks>${LUPE}Hier suchen</button>`));
 const alt=NA.beiWechsel;let letzt='';NA.beiWechsel=v=>{alt(v);if(v!==letzt)leiste.hidden=true;letzt=v};
 const j=sicht();if(j)NA.beiWechsel(j.id);
 })();

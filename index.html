@@ -22,15 +22,14 @@ p{margin:0 0 10px;max-width:66ch}a{color:inherit}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .akt{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .st{display:flex;gap:28px;margin:20px 0 0;font-variant-numeric:tabular-nums}.st b{display:block;font-size:34px;line-height:1.05;font-weight:800}.st span{font-size:14px;color:var(--mut)}
-.th{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:0 44px;border-top:2px solid var(--line)}
-.th div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:2px 8px;align-items:center;padding:8px 0 12px;border-bottom:1px solid var(--soft)}
-.th b{font-size:17px;line-height:1.25}.th small{grid-column:1/-1;order:3;font-size:13px;color:var(--mut)}
-.th a{min-height:44px;display:flex;align-items:center;padding:0 10px;font-size:15px;text-underline-offset:3px}.th a:last-of-type{font-weight:700;color:var(--red)}
-.bar{grid-column:1/-1;order:2;height:8px;background:var(--soft);display:flex}.bar i{background:var(--ja)}.bar i+i{background:var(--red)}
-.dir{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.dir a{min-height:56px;padding:10px 12px;border:1.5px solid var(--line);border-radius:3px;text-decoration:none;font-weight:500;line-height:1.25;display:flex;align-items:center}
+.sf{display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 14px;margin-top:18px;background:var(--panel);color:var(--mut);border-radius:3px;text-decoration:none}
+.sf svg,.dir svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.sf svg{width:22px;height:22px}
+.dir{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.dir a{min-height:62px;padding:10px 12px;border:1.5px solid var(--soft);background:var(--panel);border-radius:3px;text-decoration:none;font-weight:600;font-size:15px;line-height:1.2;display:flex;align-items:center;gap:10px}.dir svg{color:var(--red)}
+.mehr{display:inline-flex;align-items:center;min-height:48px;margin-top:8px;font-weight:600;text-underline-offset:3px}
+details{border-top:1px solid var(--soft)}summary{min-height:48px;display:flex;align-items:center;font-weight:600;cursor:pointer}
 select{font:inherit;min-height:44px;padding:6px 10px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:3px}
 .note{font-size:14px;color:var(--mut)}
-@media(max-width:400px){.th a{padding:0 7px}.st{gap:20px}}
+@media(max-width:400px){.st{gap:20px}}
 
 /* Gemeinsam: untere Leiste */
 body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
@@ -57,32 +56,28 @@ dialog::backdrop{background:#000a}
 .mk{display:grid;grid-template-columns:minmax(0,1fr) 52px;border-bottom:1px solid var(--soft)}.mk>a{display:block;padding:12px 4px 12px 16px;text-decoration:none!important;border:0}.mk>a b{display:block;font-size:17px;line-height:1.25}.mk>a span{display:block;font-size:14px;font-weight:400;color:var(--mut);line-height:1.35}
 .mk.an{border-inline-start:4px solid var(--red)}.mk.an>a{padding-inline-start:12px}
 .mk>button{border:0;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer;padding:0;min-height:48px}.mk>button[aria-expanded=true] svg{transform:rotate(180deg)}
-.mu{grid-column:1/-1;padding:0 12px 12px 16px}.mu a{display:block;padding:9px 8px;text-decoration:none;font-size:15px;line-height:1.3;border:0}.mu .m2{font-weight:700}.mu .m3{padding-inline-start:22px;color:var(--mut);font-weight:400}
+.mu{grid-column:1/-1;padding:0 12px 12px 16px}.mu a{display:flex;align-items:center;min-height:44px;padding:6px 8px 6px 16px;text-decoration:none;font-size:15px;line-height:1.3;border:0;border-inline-start:2px solid var(--soft)}
+#mnl h3{font-size:13px;font-weight:700;color:var(--red);margin:0;padding:20px 16px 4px}.mk>a{display:flex!important;align-items:center;min-height:50px}.mk>a b{font-weight:600}
 </style></head><body>
 <main>
-<section class="black"><div class="kz_"><h1>Netzanschluss</h1><button type="button" data-menue class="mb" aria-label="Alle Kapitel"></button></div>
+<section class="black"><div class="kz_"><h1>Netzanschluss</h1><button type="button" data-menue class="mb" aria-label="Alle Themen"></button></div>
+<a class="sf" href="lesen.html#v-suche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg>Stichwort suchen</a>
 <div class="st" id="st"></div>
 <div class="akt"><a class="kn haupt" id="ue" href="ueben.html#lernen">Üben</a><a class="kn" id="le" href="lesen.html#v-kapitel">Nachlesen</a><a class="kn" id="pr" href="ueben.html#pruefung" hidden>Prüfung fortsetzen</a></div>
 </section>
-<section style="background:var(--panel)"><h2>Alle Themen</h2><div class="th" id="th"></div></section>
-<section><h2>Schnell nachsehen</h2><div class="dir">
-<a href="lesen.html#v-normen">Normen mit Info und Details</a><a href="lesen.html#sy">Schaltzeichen</a><a href="lesen.html#beispiele">Beispielanlagen als Plan</a><a href="lesen.html#zsb">Zählerkonzepte im Schrank</a><a href="lesen.html#v-sicherung">Hausanschluss berechnen</a><a href="lesen.html#skr">Sicherung, RCD und Kabel berechnen</a><a href="lesen.html#din18">Strombedarf nach DIN 18015</a><a href="lesen.html#kwkva">kW in kVA umrechnen</a><a href="lesen.html#v-check">Anschluss-Check</a><a href="ueben.html#begriffe">Begriffe</a><a href="ueben.html#stand">Mein Stand</a></div></section>
-<section style="background:var(--panel)">
-<div id="inst" hidden><h2>Auf dem Handy installieren</h2><p>Dann startet die App vom Startbildschirm und läuft ohne Internet.</p><button type="button" class="kn haupt" id="ib">App installieren</button></div>
-<p style="margin-top:12px"><label>Darstellung <select id="da"><option value="">wie das Handy</option><option value="light">hell</option><option value="dark">dunkel</option></select></label></p>
-<p class="note">Private Lernhilfe, Stand Dezember 2026. Normtexte sind geschützt und hier nur in eigenen Worten erklärt. Vor einem echten Projekt gelten die Vorgaben des Netzbetreibers und die gekaufte Norm. Arbeiten am Zählerschrank darf nur ein eingetragener Elektrobetrieb ausführen.</p></section>
+<section><h2>Nachsehen</h2><div class="dir"><a href="lesen.html#v-rechnen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8 7h8M8 12h1M12 12h1M16 12h0M8 16h1M12 16h1M16 16h0"/></svg>Rechner</a><a href="lesen.html#v-sicherung"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v5M12 16v5"/><rect x="8" y="8" width="8" height="8"/><path d="M12 8v8"/></svg>Absicherung</a><a href="lesen.html#v-plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v6M5 9h14M5 9v5M12 9v5M19 9v5"/><rect x="3" y="14" width="4" height="5"/><rect x="10" y="14" width="4" height="5"/><rect x="17" y="14" width="4" height="5"/></svg>Schaltplan</a><a href="lesen.html#v-schrank"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18"/><path d="M4 8h16M4 16h16M12 8v8"/></svg>Zählerschrank</a><a href="lesen.html#v-zaehler"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7 10h10v4H7zM10 10v4M14 10v4"/></svg>Zähler&shy;konzepte</a><a href="lesen.html#v-steuer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L6 13h5l-1 8 8-11h-5z"/></svg>§ 14a EnWG</a><a href="lesen.html#v-normen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/></svg>Normen</a><a href="lesen.html#glossar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M9 9h6M9 13h4"/></svg>Begriffe</a></div><a class="mehr" href="lesen.html#v-kapitel">Alle Themen</a></section>
+<section style="padding-top:0"><div id="inst" hidden style="margin-bottom:16px"><button type="button" class="kn haupt" id="ib">App installieren</button></div>
+<details><summary>Darstellung und Hinweise</summary><p><label>Darstellung <select id="da"><option value="">wie das Handy</option><option value="light">hell</option><option value="dark">dunkel</option></select></label></p>
+<p class="note">Private Lernhilfe, Stand Dezember 2026. Normtexte sind geschützt und hier nur in eigenen Worten erklärt. Vor einem echten Projekt gelten die Vorgaben des Netzbetreibers und die gekaufte Norm. Arbeiten am Zählerschrank darf nur ein eingetragener Elektrobetrieb ausführen.</p></details></section>
 </main>
 <script>
 {const $=i=>document.getElementById(i),lies=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},
-/* Kürzel, Name, Kapitel, Zahl der Fragen (bis die Übungsseite das erste Mal offen war) */
-T=[['schrank','Zählerschrank','v-schrank',82],['zaehl','Zählerkonzepte','v-zaehler',62],['miete','Mieterstrom','v-mieter',24],['sich','Absicherung','v-sicherung',27],['netz','Netzform','v-netz',59],['steu','§ 14a','v-steuer',32],['ns','VDE 4105','v-regeln',25],['ms','VDE 4110','v-regeln',19],['plan','Schaltplan und Symbole','v-plan',72],['norm','Normen','v-normen',49],['blind','Blindleistung','v-blind',22],['recht','Recht und Fristen','v-regeln',15]],
 TAGE=[0,1,3,7,21];
-const zeig=()=>{const q=lies('np-stand',{}).q||{},L=lies('np-liste',null),G=L?Object.keys(L).length:T.reduce((s,t)=>s+t[3],0),id=Object.keys(q).filter(i=>L?.[i]&&Array.isArray(q[i])),sitzt=id.filter(i=>q[i][2]>=2),dran=id.filter(i=>Date.now()>q[i][3]+TAGE[q[i][2]]*864e5);
+const zeig=()=>{const q=lies('np-stand',{}).q||{},L=lies('np-liste',null),G=L?Object.keys(L).length:488,id=Object.keys(q).filter(i=>L?.[i]&&Array.isArray(q[i])),sitzt=id.filter(i=>q[i][2]>=2),dran=id.filter(i=>Date.now()>q[i][3]+TAGE[q[i][2]]*864e5);
 $('st').innerHTML=`<div><b>${sitzt.length}</b><span>von ${G} Fragen sitzen</span></div><div><b>${dran.length}</b><span>heute wiederholen</span></div>`;
 if(dran.length){$('ue').textContent=dran.length===1?'Eine Frage wiederholen':dran.length+' Fragen wiederholen';$('ue').href='ueben.html#auswahl-faellig'}else{$('ue').textContent=id.length?'Weiter üben':'Erste Fragen üben';$('ue').href=id.length?'ueben.html#lernen':'ueben.html#auswahl-alle'}
-let k=null;try{k=localStorage.getItem('na-kap')}catch{}const kt={'v-regeln':'VDE 4105 und 4110','v-check':'Anschluss-Check','v-rechnen':'Rechnen','v-ueben':'Wissensfragen','v-quellen':'Begriffe und Quellen','v-steuer':'§ 14a EnWG'},kn=kt[k]||T.find(t=>t[2]===k)?.[1];if(kn){$('le').textContent='Weiterlesen: '+kn;$('le').href='lesen.html#'+k}
-const px=lies('np-x',null);$('pr').hidden=!(px&&px.i&&!px.e);
-$('th').innerHTML=T.map(t=>{const l=L?Object.keys(L).filter(i=>L[i]===t[0]):[],n=L?l.length:t[3],a=l.filter(i=>q[i]?.[2]>=2).length,b=l.filter(i=>q[i]&&q[i][2]===0).length;return`<div><b>${t[1]}</b><a href="lesen.html#${t[2]}" aria-label="${t[1]} nachlesen">Lesen</a><a href="ueben.html#thema-${t[0]}" aria-label="${t[1]} üben">Üben</a><span class="bar"><i style="width:${a/n*100}%"></i><i style="width:${b/n*100}%"></i></span><small>${a} von ${n} Fragen sitzen${b?`, ${b} zuletzt falsch`:''}</small></div>`}).join('')};
+const w=lies('na-the',null);if(Array.isArray(w)&&/^[\w-]+$/.test(w[0])){$('le').textContent='Weiterlesen: '+w[1];$('le').href='lesen.html#'+w[0]}
+const px=lies('np-x',null);$('pr').hidden=!(px&&px.i&&!px.e);};
 zeig();addEventListener('pageshow',e=>{if(e.persisted)zeig()});
 try{$('da').value=localStorage.getItem('na-thema')||''}catch{}
 $('da').onchange=e=>{const v=e.target.value;try{v?localStorage.setItem('na-thema',v):localStorage.removeItem('na-thema')}catch{}v?document.documentElement.dataset.theme=v:delete document.documentElement.dataset.theme};
