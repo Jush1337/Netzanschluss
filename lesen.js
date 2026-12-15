@@ -94,8 +94,14 @@ const zs=el(`<section class="white" id="zsb"><h2>So sieht das im Zählerschrank 
 <h3>Wann es passt</h3><p id="kwa"></p><div class="kwpc"><div><b>Dafür spricht</b><ul id="kwd"></ul></div><div><b>Dagegen spricht</b><ul id="kwg"></ul></div></div>
 <h3>Platz und Sicherungen</h3><div id="kwb"></div>
 <h3>Darauf achten</h3><ul id="kwc"></ul>
-<h3>Fotos aus der Praxis</h3><div class="fo2" id="zsf"></div><p class="note">Die Zeichnung zeigt den typischen Aufbau, keinen Ausführungsplan. Anordnung und Zahl der Felder bestimmt der Netzbetreiber. Arbeiten am Zählerschrank darf nur ein eingetragener Elektrobetrieb ausführen.</p></section>`);zsec.after(zs);
-const UH=['Mittag','Abend','Nacht'];let kt=0,kn=0;
+<h3>Fotos aus der Praxis</h3><div class="fo2" id="zsf"></div>
+<h3>Übersichtsschaltplan</h3><p>So zeichnet man dieses Konzept im Übersichtsschaltplan: einpolig, vom Netz oben bis zu den Abgängen unten. Tipp auf ein Zeichen, dann steht daneben, was es ist und warum es dort sitzt.</p><div id="kwsl"></div><div class="pg" data-neben><div class="bild"><div class="scroll ph" id="kwsp"></div><button type="button" class="info" id="kwsg" aria-pressed="false">Ganze Höhe zeigen</button></div><div id="kwse" aria-live="polite"></div></div><p><b>Alle Zeichen der Reihe nach</b></p><div id="kwsr"></div><p class="note">Werte wie Sicherungsgrößen und Leistungen sind Beispiele für ein typisches Haus.</p>
+<p class="note">Die Zeichnung zeigt den typischen Aufbau, keinen Ausführungsplan. Anordnung und Zahl der Felder bestimmt der Netzbetreiber. Arbeiten am Zählerschrank darf nur ein eingetragener Elektrobetrieb ausführen.</p></section>`);zsec.after(zs);
+const UH=['Mittag','Abend','Nacht'];let kt=0,kn=0,kgr=0;
+const KPL=window.KPLAN((s,l,c=[],e='')=>N(s,l,c,{e})),kpl=i=>typeof KPL[i]==='number'?KPL[i]:{t:'Übersichtsschaltplan '+K[i].t,b:KPL[i],ohne:1};
+const kplan=(i,j=0,mit=1)=>zeigPlan($('kwsp'),$('kwse'),kpl(i),null,j,{num:1,mit});
+$('kwsr').onclick=e=>{const b=e.target.closest('[data-zp]');if(b){kplan(kn,+b.dataset.zp);$('kwsp').closest('.pg').scrollIntoView({block:'nearest'})}};
+$('kwsg').onclick=()=>{kgr=!kgr;$('kwsp').classList.toggle('ph',!kgr);$('kwsg').setAttribute('aria-pressed',kgr);$('kwsg').textContent=kgr?'Kleiner anzeigen':'Ganze Höhe zeigen'};
 $('kwu').innerHTML=UH.map((u,j)=>`<button type="button" data-u="${j}">${u}</button>`).join('');
 const li_=l=>l.map(x=>`<li>${x}</li>`).join('');
 /* Werte je Tageszeit: [Mittag, Abend, Nacht] */
@@ -104,7 +110,7 @@ function laufend(){const k=K[kn],t=window.KTX[kn],x={};k.sl.forEach(s=>x[s[0]]=(
  const b=k.b(),m={},w={},d={};const netz=NA.flow(b,x,m);
  const blatt=n=>n.g?({pv:1,p2:1}[n.g]?x[n.g]:-(x[n.g]||0)):0,innen=n=>n.c.reduce((s,c)=>s+(c.m?0:blatt(c)+innen(c)),0);
  (function lauf(n){if(n.m){w[n.m]=m[n.m].b-m[n.m].l;d[n.m]=-innen(n)}n.c.forEach(lauf)})(b);
- const r=schrank(kn,{tipp:1,werte:{w,d}}),sc=$('zsi').querySelector('.schw')?.scrollLeft||0;
+ const r=schrank(kn,{tipp:1,werte:{w,d,x}}),sc=$('zsi').querySelector('.schw')?.scrollLeft||0;
  $('zsi').innerHTML=`<div class="sbx"><div class="scroll schw">${r.svg}</div><p class="note">Tipp auf eine Nummer, dann springst du zur Erklärung. Ein Tipp auf die Zahl dort führt zurück zum Bild. <span class="ku">Kupferfarben</span> ist ungemessen, <span class="bl_">blau</span> gemessen. Die wandernden Striche zeigen, wohin der Strom gerade fließt.</p><p class="lead">${r.s}</p>${nrListe(r)}</div>`;$('zsi').querySelector('.schw').scrollLeft=sc;
  const er=(x.pv||0)+(x.p2||0),ve=['h','h2','h3','w','a'].reduce((s,q)=>s+(x[q]||0),0),sp=k.bat?x.bat:0;
  $('kwe').innerHTML=[['Erzeugung',er],['Verbrauch',ve],...(k.bat?[[sp<0?'Speicher gibt ab':'Speicher lädt',Math.abs(sp)]]:[]),[netz>0?'Ins Netz':'Aus dem Netz',Math.abs(netz)]].map(q=>`<div><span>${q[0]}</span><b>${de(q[1],1)} kW</b></div>`).join('');
@@ -113,7 +119,7 @@ function laufend(){const k=K[kn],t=window.KTX[kn],x={};k.sl.forEach(s=>x[s[0]]=(
  $('kwp').innerHTML=draw(b,{w:170,val,titel:'Schaltbild '+k.t});
  [...$('kwu').children].forEach((q,j)=>q.setAttribute('aria-pressed',j===kt))}
 const schr=i=>{kn=i;const k=K[i],t=window.KTX[i],p=REI.indexOf(i);$('zsk').textContent=k.t;$('kwt').innerHTML=k.z;$('kws').value=i;$('kwn').textContent=`Konzept ${p+1} von ${REI.length}`;
- $('kwf').innerHTML=li_(t.w);$('kwo').innerHTML=t.r;$('kwm').innerHTML=k.h;$('kwa').innerHTML=t.p;$('kwd').innerHTML=li_(t.v);$('kwg').innerHTML=li_(t.n);$('kwb').innerHTML=window.KTXPLATZ(i,q);$('kwc').innerHTML=li_(t.a);$('zsf').innerHTML=KFO[i].map(foto).join('');$('zsi').innerHTML='';laufend()};
+ $('kwf').innerHTML=li_(t.w);$('kwo').innerHTML=t.r;$('kwm').innerHTML=k.h;$('kwa').innerHTML=t.p;$('kwd').innerHTML=li_(t.v);$('kwg').innerHTML=li_(t.n);$('kwb').innerHTML=window.KTXPLATZ(i,q);$('kwc').innerHTML=li_(t.a);$('zsf').innerHTML=KFO[i].map(foto).join('');{const p=pl(kpl(i));$('kwsl').innerHTML=legende(BB.alle(p.b()).some(k=>k.nw));$('kwsr').innerHTML=liste(p);$('kwsp').scrollTop=0;$('kwsp').scrollLeft=0;kplan(i)}$('zsi').innerHTML='';laufend()};
 $('kwu').onclick=e=>{const b=e.target.closest('[data-u]');if(b){kt=+b.dataset.u;laufend()}};
 $('kws').onchange=e=>NA.konzept(+e.target.value);
 const blaett=d=>NA.konzept(REI[(REI.indexOf(kn)+d+REI.length)%REI.length]);$('kwz').onclick=()=>blaett(-1);$('kwv').onclick=()=>blaett(1);
