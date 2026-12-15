@@ -5,7 +5,7 @@ const NA=window.NA,{$,E,esc,norm,var_,NO,K}=NA,TH=window.NATH,KA=window.NAKAP,BG
 const rein=t=>t.replace(/­/g,'').replace(/\s+/g,' ').trim(),roh=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 
 /* ---------- Zu jedem Treffer das genaue Ziel ---------- */
-const KAP={4105:['v-regeln'],4110:['v-regeln'],recht:['v-regeln'],zaehler:['v-zaehler','v-mieter'],plan:['v-plan'],sicherung:['v-sicherung'],netz:['v-netz'],schrank:['v-schrank'],steuer:['v-steuer'],blind:['v-blind'],norm:['v-normen']};
+const KAP={4105:['v-regeln'],4110:['v-regeln'],recht:['v-regeln'],zaehler:['v-zaehler','v-mieter'],plan:['v-plan'],sicherung:['v-sicherung','v-teile'],netz:['v-netz'],schrank:['v-schrank'],steuer:['v-steuer'],blind:['v-blind'],norm:['v-normen']};
 const STD={4105:'ns',4110:'ms',recht:'regelwerk',zaehler:'t-zwahl',plan:'t-guter',sicherung:'t-kette',netz:'t-netzregeln',schrank:'t-teile',steuer:'t-14a',blind:'t-blvorg',norm:'t-nliste'};
 const punkt=(s,t)=>[...$(s).querySelectorAll('.ak')].find(k=>rein(k.firstChild.textContent)===t);
 const versteckt=e=>{for(let x=e;x&&!x.dataset.view&&!x.matches('[data-view]');x=x.parentElement)if(x.hidden)return true;return false};

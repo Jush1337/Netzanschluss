@@ -27,7 +27,7 @@ const verlinke=(root,ohne)=>{const da=new Map(),set=b=>{if(!da.has(b))da.set(b,n
 const d=document.createElement('dialog');d.id='bgd';d.setAttribute('aria-labelledby','bgt');
 d.innerHTML='<div class="dk"><button type="button" id="bgz" aria-label="Zurück zum vorigen Begriff">‹</button><h2 id="bgt"></h2><button type="button" data-zu aria-label="Schließen">✕</button></div><div id="bgb"></div>';document.body.append(d);
 const F=window.NADLG(d);let st=[];
-const thema=id=>{if(!TH)return null;for(const v in TH){const t=TH[v].find(t=>t[0]===id&&t[3]!=='quer');if(t)return t[1]}return null};
+const thema=id=>{if(/^bt-/.test(id))return window.BTD?.T[id.slice(3)]?.n||null;if(!TH)return null;for(const v in TH){const t=TH[v].find(t=>t[0]===id&&t[3]!=='quer');if(t)return t[1]}return null};
 const zeige=()=>{const x=st.at(-1);$('bgz').hidden=st.length<2;$('bgt').textContent=x.f?'Claude fragen':x.n;
  if(x.f){frage(x);d.scrollTop=0;return}
  const e=M.get(x.n),hier=lesen&&$(e.z)&&$(e.z).offsetHeight>0;

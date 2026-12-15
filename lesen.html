@@ -373,6 +373,143 @@ dialog::backdrop{background:#000a}
 .fss .fl{fill:light-dark(#efece7,#1f1c19);stroke:var(--mut)}.fss .hu{stroke:light-dark(#b9b3ab,#5e574f);stroke-width:8}.fss .st{stroke:var(--mut)}.fss .g0,.fss .g2,.fss .g1,.fss .g3,.fss .g4{stroke:light-dark(#77716a,#9a928a);fill:light-dark(#fff,#37322d)}.fss .g1{fill:light-dark(#f7d3c8,#5c2417)}.fss .g2{fill:light-dark(#d8d3cb,#4b453e)}.fss .g4{fill:light-dark(#dfe6ea,#2d3a42)}.fss .g9{fill:none;stroke:var(--mut);stroke-dasharray:4 4}.fss .kn{fill:currentColor;opacity:.75}.fss .gt{font-size:11.5px;font-weight:600}.fss .lcd{fill:#c5d2b7;stroke:#77716a}.fss .cu{stroke:#c0622d;stroke-width:4}.fss .un{fill:transparent}
 .fsl{list-style:none;padding:0;margin:12px 0 18px;display:grid;gap:4px}.fsl li{display:flex;gap:10px;align-items:center;font-size:15px;max-width:none}.fsl i{flex:none;width:26px;height:18px;border:1.5px solid #c8371e;border-radius:2px}.fsl .p1{background:#c8371e}.fsl .p2{background:repeating-linear-gradient(135deg,#c8371e90 0 4px,transparent 4px 9px)}.fsl .p3{border:1.5px dashed var(--mut)}
 #ter{max-width:640px}.tez{display:grid;grid-template-columns:minmax(0,1fr) 48px 40px 48px;gap:4px;align-items:center;border-bottom:1px solid var(--soft);padding:4px 0}.tez small{display:block;color:var(--mut);font-size:13px;font-weight:400}.tez label{margin:0;font-size:16px;font-weight:600}#fst .fss{width:540px;max-width:none}@media(min-width:700px){#fst .fss{width:100%;max-width:620px}}.tez button{padding:0;font-size:22px;min-height:44px}.tez output{text-align:center;font-weight:700;font-variant-numeric:tabular-nums}.fss.te{max-width:560px;margin:0}
+
+/* ---------- Kapitel Bauteile ---------- */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.btk{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px;margin:12px 0 18px}
+.btk button{display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px;align-items:center;text-align:start;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:8px 12px 8px 8px;min-height:76px;font-weight:400}
+.btk button:hover{background:var(--soft);color:var(--ink)}
+.btk .ic{display:flex;align-items:center;justify-content:center;height:62px}
+.btk b{display:block;font-size:16px;line-height:1.25}
+.btk span>span{display:block;font-size:13.5px;color:var(--mut);line-height:1.35;margin-top:2px}
+.btk i{display:block;font-style:normal;font-size:12px;font-weight:700;color:var(--red);margin-top:2px}
+.btk.btkv button{grid-template-columns:minmax(0,1fr);min-height:56px;padding:8px 12px}
+.btw .dk h2{font-size:20px;line-height:1.2}
+.btbc{margin:0 0 2px;font-size:13px;color:var(--mut)}
+.btwb{padding:12px 16px 48px;max-width:900px}
+.btwb h3{margin:18px 0 8px}
+.btkopf{display:grid;gap:14px;margin-bottom:8px}
+@media(min-width:720px){.btkopf{grid-template-columns:auto minmax(0,1fr);align-items:start}.btbild{position:sticky;top:76px}}
+.btbild{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:10px;text-align:center;overflow-x:auto}
+.btbild svg{max-width:100%;height:auto}
+.btmk{background:var(--panel);border-left:4px solid var(--red);padding:10px 14px;margin:10px 0 12px;min-height:64px}
+.btmk p{margin:4px 0}
+.btmk .tou{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;font-size:14px;color:var(--mut)}
+.btmk .tou button{min-height:42px;padding:4px 12px}
+.btw .alle{margin:6px 0 10px;min-height:42px;padding:4px 12px;font-size:14px}
+.btol{list-style:none;padding:0;margin:0}
+.btol button{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;width:100%;text-align:start;background:none;color:var(--ink);border:0;border-bottom:1px solid var(--soft);padding:9px 0;font-weight:400}
+.btol button:hover{background:var(--soft);color:var(--ink)}
+.btol b{display:block}
+.btol span>span{display:block;font-size:14.5px;line-height:1.45}
+.btol .zn,.btol button.an .zn{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:2px solid var(--red);color:var(--red);font-weight:800;font-size:14px}
+.btol button.an .zn{background:var(--red);color:#fff}
+.btort{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:6px 0 10px}
+.btort>span{border:1px solid var(--line);border-radius:3px;padding:3px 8px;font-size:13.5px;color:var(--mut)}
+.btort>span.an{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.btort i{font-style:normal;color:var(--mut)}
+/* Zeichnungen */
+.btz text{fill:var(--ink);font-family:system-ui,Roboto,sans-serif}
+.btz .k{fill:light-dark(#f3f1ed,#3a3632);stroke:var(--ink);stroke-width:.5}
+.btz .f{fill:light-dark(#fff,#2c2926);stroke:var(--mut);stroke-width:.3}
+.btz .sch{fill:light-dark(#d9d6d0,#5f5a54);stroke:var(--ink);stroke-width:.3}
+.btz .dn{fill:none;stroke:var(--ink);stroke-width:.25}
+.btz .sl{fill:light-dark(#d8d4cd,#4a4540);stroke:var(--ink);stroke-width:.3}
+.btz .hb{fill:light-dark(#3b3732,#d9d4cc);stroke:var(--ink);stroke-width:.25}
+.btz .hb.rot{fill:#c8371e}
+.btz .kn{fill:light-dark(#e6e2dc,#4a4540);stroke:var(--ink);stroke-width:.35}
+.btz .mt{fill:light-dark(#c9c6c0,#7a746d);stroke:var(--ink);stroke-width:.3}
+.btz .iso{fill:light-dark(#e8e3d9,#4a4540);stroke:var(--ink);stroke-width:.3}
+.btz .ln{fill:none;stroke:var(--ink);stroke-width:.5}
+.btz .disp{fill:light-dark(#d5e6cd,#1d2a1d);stroke:var(--ink);stroke-width:.3}
+.btz .dt{fill:light-dark(#18301a,#a6eba0)}
+.btz .wl{fill:none;stroke:var(--red);stroke-width:.45}
+.btz .m{cursor:pointer;outline:none}
+.btz .m path{fill:none;stroke:var(--red);stroke-width:.35}
+.btz .m .pk{fill:var(--red)}
+.btz .m .hit{fill:transparent}
+.btz .m .nr{fill:var(--panel);stroke:var(--red);stroke-width:.6}
+.btz .m text{fill:var(--red)}
+.btz .m.an .nr,.btz .m:hover .nr{fill:var(--red)}
+.btz .m.an text,.btz .m:hover text{fill:#fff}
+.btz .m.an path{stroke-width:.7}
+.btz .m:focus-visible .nr{stroke:var(--ink);stroke-width:1}
+/* Grafiken auf den Seiten */
+.btg{display:block;max-width:none;height:auto}
+.btg text{fill:var(--ink)}
+.btg .fl{fill:none;stroke:var(--red);stroke-width:3}
+.btg .zs{fill:none;stroke:var(--mut);stroke-width:1.2;stroke-dasharray:6 4}
+.btg .st{fill:var(--panel);stroke:var(--ink);stroke-width:1.2}
+.btg .pt{fill:var(--red)}
+.btg .btc{cursor:pointer;outline:none}
+.btg .btc rect{fill:light-dark(#fff,#2c2926);stroke:var(--ink);stroke-width:1}
+.btg .btc.rc rect{fill:light-dark(#fbe6df,#4a2a22)}
+.btg .btc:hover rect{fill:var(--ink)}
+.btg .btc:hover text{fill:var(--bg)}
+.btg .btc:focus-visible rect{stroke:var(--red);stroke-width:2.5}
+.btuvs .btc rect{stroke-width:.5}
+.btuvs .btc:focus-visible rect{stroke-width:1.2}
+.btg .frei{fill:none;stroke:var(--mut);stroke-width:.4;stroke-dasharray:2 1.5}
+.btg .mu{fill:var(--mut)}
+.btg .k{fill:light-dark(#f3f1ed,#3a3632);stroke:var(--ink);stroke-width:.6}
+.btg .mt{fill:light-dark(#c9c6c0,#7a746d);stroke:var(--ink);stroke-width:.4}
+.btg .gl,.btrt .gl{fill:none;stroke:var(--line);stroke-width:1}
+.btg .ln{fill:none;stroke:var(--ink);stroke-width:1.6}
+.btg .ln2{fill:none;stroke:var(--ink);stroke-width:2.5}
+.btg .ln2.rt2{stroke:var(--red)}
+.btg .rt,.btkl .rt{fill:var(--red)}
+.btg .c1{fill:none;stroke:var(--red);stroke-width:2.5}
+.btg .c2{fill:none;stroke:var(--ink);stroke-width:2.5}
+.btg .p1{fill:var(--red)}
+.btg .p2{fill:var(--ink)}
+.btg .fe2{fill:none;stroke:var(--red);stroke-width:2}
+.btg .ps{fill:none;stroke:var(--ink);stroke-width:2.2}
+.btg .fe{fill:none;stroke:var(--red);stroke-width:2.5;stroke-dasharray:5 3}
+.btkls{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;margin-bottom:10px}
+.btkls label{display:grid;gap:6px;font-size:15px}
+.btkls input{width:min(320px,78vw)}
+.btkld{overflow-x:auto}
+.btkl{width:100%;max-width:640px;min-width:320px;height:auto;display:block}
+.btkl text{fill:var(--ink)}
+.btkl .gl{stroke:var(--line);stroke-width:1}
+.btkl .ok{fill:var(--red)}
+.btkl .no{fill:var(--soft);stroke:var(--mut);stroke-width:1}
+.btkl .an{stroke:var(--ink);stroke-width:2}
+.btkl .ik{stroke:var(--ink);stroke-width:2;stroke-dasharray:4 3}
+.btklt{font-size:15.5px}
+.btmx,.btrt{border-collapse:collapse;min-width:520px}
+.btmx th,.btmx td,.btrt th,.btrt td{border-bottom:1px solid var(--soft);padding:8px 6px;text-align:center;font-size:14px;vertical-align:middle}
+.btmx tbody th,.btrt tbody th{text-align:start;font-weight:700;width:auto}
+.btmx thead th{font-weight:700;font-size:13px}
+.btmx svg{width:16px;height:16px;vertical-align:middle}
+.btmx .v{fill:var(--red)}
+.btmx .h0{fill:none;stroke:var(--red);stroke-width:1.5}
+.btmx tr[data-bt],.btrt tr[data-btv]{cursor:pointer}
+.btmx tr[data-bt]:hover,.btrt tr[data-btv]:hover{background:var(--soft)}
+.btmx tr:focus-visible,.btrt tr:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.btrt thead th{font-weight:400;font-size:12px;color:var(--mut);vertical-align:bottom}
+.btrt thead svg{display:block;width:46px;height:24px;margin:0 auto 4px}
+.btrt .wl{fill:none;stroke:var(--red);stroke-width:1.6}
+.btrt td b{color:var(--red);font-size:18px}
+.btaz{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 18px;border-top:2px solid var(--line);margin:8px 0 16px}
+.btaz button{display:block;text-align:start;background:none;color:var(--ink);border:0;border-bottom:1px solid var(--soft);padding:9px 2px;min-height:52px;font-weight:400}
+.btaz button:hover{background:var(--soft);color:var(--ink)}
+.btaz b{display:block;font-size:15.5px}
+.btaz span{display:block;font-size:12.5px;color:var(--mut)}
+.btfg{margin:0 0 14px}
+.btfg>div{display:flex;flex-wrap:wrap;gap:10px 6px;margin-top:6px}
+.btfg span{display:inline-flex;flex-direction:column;align-items:center;width:62px;font-size:14px}
+.btfg svg{width:30px;height:30px}
+.btfg i{font-style:normal;font-size:12px;color:var(--mut)}
+.btdc{font-size:clamp(22px,7vw,32px);font-weight:800;margin:6px 0 10px;display:flex;flex-wrap:wrap;gap:2px}
+.btdc span{cursor:pointer;padding:0 3px;border-bottom:4px solid var(--soft)}
+.btdc span.an{color:var(--red);border-color:var(--red)}
+.btdl li{margin:4px 0}
+.btdl li.an b{color:var(--red)}
+.btdl b{display:inline-block;min-width:36px}
+.kwe2{background:var(--panel);border-left:4px solid var(--red);padding:10px 14px}.btmx td,.btrt td,.btort>span{position:relative}
+.btkl text{paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round}
+.btz .m path{opacity:.8}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
 
 <nav id="nav" class="scroll" aria-label="Bereiche"><a href="#v-suche">Suchen</a><a href="#v-check">Check</a><a href="#v-regeln">4105/4110</a><a href="#v-sicherung">Absicherung</a><a href="#v-netz">Netzform</a><a href="#v-schrank">Zählerschrank</a><a href="#v-steuer">§ 14a</a><a href="#v-blind">Blindleistung</a><a href="#v-zaehler">Zählerkonzepte</a><a href="#v-plan">Schaltplan</a><a href="#v-rechnen">Rechnen</a><a href="#v-normen">Normen</a><a href="#v-ueben">Üben</a><a href="#v-quellen">Quellen</a></nav>
@@ -1588,6 +1725,216 @@ dialog::backdrop{background:#000a}
 </section>
 </div>
 
+<div id="v-teile" data-view hidden>
+<section id="t-btweg" data-ix="sicherung">
+<h2>Vom Netz bis zum Gerät</h2>
+<p class="lead">Auf dem Weg vom Netz bis zur Steckdose läuft der Strom durch eine Kette von Bauteilen. Jedes hat eine eigene Aufgabe.</p>
+<p>Tipp auf ein Bauteil im Bild. Dann öffnet sich ein Fenster mit allem, was du dazu wissen musst: wofür es da ist, wie du den Aufdruck liest, welche Größen üblich sind und wo es eingebaut wird. Aus diesem Fenster kommst du in weitere Fenster, zum Beispiel zu jeder Charakteristik oder jedem RCD-Typ. Mit ✕ oder der Zurück-Taste gehst du immer einen Schritt zurück.</p>
+<div class="bild"><div class="scroll" id="btweg"></div></div>
+<p class="note">HAK Hausanschlusskasten, NAR netzseitiger Anschlussraum, AAR anlagenseitiger Anschlussraum, UV Unterverteilung. Das Bild zeigt ein Einfamilienhaus im TT-System, wie in Jena.</p>
+<h3>Die vier Fragen bei jedem Schutzgerät</h3>
+<ol><li><b>Wovor schützt es?</b> Überlast, Kurzschluss, Fehlerstrom, Überspannung oder Lichtbogen. Kein Gerät kann alles.</li><li><b>Ab wann löst es aus?</b> Beim LS-Schalter der Bemessungsstrom und die Charakteristik, beim RCD der Fehlerstrom, zum Beispiel 30 mA.</li><li><b>Wie schnell?</b> Das zeigt die Kennlinie. Ein selektives Gerät wartet absichtlich etwas, damit das kleinere dahinter zuerst auslöst.</li><li><b>Hält es den Kurzschluss aus?</b> Das Schaltvermögen muss größer sein als der Kurzschlussstrom, der an dieser Stelle fließen kann. In Wohnungen sind das mindestens 6 kA.</li></ol>
+<h3>Wovor schützt welches Bauteil?</h3>
+<p>Tipp auf eine Zeile, dann öffnet sich das Bauteil.</p>
+<div class="scroll" id="btmx"></div>
+<p class="note">Voller Punkt: dafür ist es gemacht. Halber Punkt: nur teilweise oder nur in bestimmten Fällen.</p>
+<h3>Alle Bauteile von A bis Z</h3>
+<div class="btaz" id="btaz"></div>
+</section>
+
+<section id="t-btsich" data-ix="sicherung">
+<h2>Sicherungen und Schutzschalter</h2>
+<p class="lead">Sicherungen schützen Leitungen vor zu viel Strom. Fließt dauerhaft zu viel (Überlast) oder plötzlich sehr viel (Kurzschluss), trennen sie den Stromkreis.</p>
+<div class="btk" data-btg="sich"></div>
+<h3>Schmelzsicherung oder Schutzschalter?</h3>
+<div class="scroll"><table class="stack"><thead><tr><th></th><th>Schmelzsicherung (NH, NEOZED, DIAZED)</th><th>Schutzschalter (LS, SLS)</th></tr></thead><tbody>
+<tr><td><b>So löst sie aus</b></td><td>Ein Draht schmilzt durch, Sand löscht den Lichtbogen</td><td>Bimetall bei Überlast, Spule bei Kurzschluss</td></tr>
+<tr><td><b>Danach</b></td><td>Verbraucht, wird getauscht</td><td>Wieder einschalten</td></tr>
+<tr><td><b>Schaltvermögen</b></td><td>Sehr hoch, 50 bis 120 kA</td><td>LS 6 bis 10 kA, SLS 25 kA</td></tr>
+<tr><td><b>Bedienen</b></td><td>NH nur Fachkraft mit Schutzausrüstung</td><td>Auch Laien</td></tr>
+<tr><td><b>Heute typisch</b></td><td>Hausanschlusskasten, Hauptverteilung, Altbau</td><td>Zählerplatz und jeder Stromkreis</td></tr></tbody></table></div>
+<h3>Kennlinien B, C, D, K und Z</h3>
+<p>Der Buchstabe auf dem LS-Schalter sagt, ab welchem Vielfachen des Bemessungsstroms er sofort abschaltet. Stell den Bemessungsstrom und den Kurzschlussstrom an deiner Steckdose ein. Das Bild zeigt, welche Charakteristik sicher schnell auslöst.</p>
+<div class="calc" id="btkl"></div>
+<h3>Die Farben der Schraubsicherungen</h3>
+<p>Bei NEOZED und DIAZED zeigt ein farbiger Punkt, der Kennmelder, die Stromstärke. Der Passeinsatz im Sockel hat dieselbe Farbe. So siehst du schon von außen, ob die richtige Sicherung drin ist.</p>
+<div class="bild"><div class="scroll" id="btfarb"></div></div>
+<p class="note">Schwarz und Rot kommen doppelt vor: 13 und 35 A sind schwarz, 10 und 100 A rot. Im Zweifel den Aufdruck lesen. <a class="q" href="#q70">70</a></p>
+<h3>Wer löst zuerst aus?</h3>
+<p>Hintereinander geschaltete Sicherungen sollen <b>selektiv</b> sein: Bei einem Fehler löst nur die Sicherung direkt davor aus, alle anderen bleiben drin. Darum wird jede Stufe Richtung Netz größer oder träger.</p>
+<p>Die Kette im Einfamilienhaus: NH-Sicherung 63 A im Hausanschlusskasten, SLS-Schalter 35 bis 63 A vor dem Zähler, LS-Schalter B16 im Stromkreis. Zwischen zwei gG-Schmelzsicherungen gilt als Faustregel ein Verhältnis von mindestens 1,6 zu 1, also etwa 100 A vor 63 A. Für Schutzschalter zählen die Selektivitätstabellen der Hersteller.</p>
+<p><a href="#t-kette">Mehr zur Sicherungskette mit Beispielen</a></p>
+<h3>Was die Angaben auf jeder Sicherung bedeuten</h3>
+<table class="zw2"><tbody>
+<tr><th>Bemessungsstrom In</th><td>Strom, den sie dauernd führt, ohne auszulösen. Er muss zur Leitung passen, nicht zum Gerät.</td></tr>
+<tr><th>Kennlinie oder Klasse</th><td>Wie schnell sie bei welchem Strom auslöst. Bei LS-Schaltern B, C, D, K, Z, beim SLS E, bei Schmelzsicherungen gG, aM oder gPV.</td></tr>
+<tr><th>Schaltvermögen</th><td>Der größte Kurzschlussstrom, den sie sicher abschaltet, ohne zu zerbrechen. In kA oder als Zahl im Rechteck, zum Beispiel 6000.</td></tr>
+<tr><th>Bemessungsspannung</th><td>Die höchste Spannung, für die sie gebaut ist, etwa 230/400 V AC oder 1000 V DC.</td></tr>
+<tr><th>Norm</th><td>Nach welcher Norm sie geprüft ist. LS: EN 60898-1, SLS: DIN VDE 0641-21, Schmelzsicherungen: Reihe EN 60269.</td></tr></tbody></table>
+</section>
+
+<section id="t-btfi" data-ix="sicherung">
+<h2>Fehlerstromschutz</h2>
+<p class="lead">RCD-Schalter schützen Menschen. Sie schalten ab, wenn Strom einen falschen Weg nimmt, zum Beispiel über einen Menschen zur Erde.</p>
+<div class="btk" data-btg="fi"></div>
+<h3>So funktioniert ein RCD</h3>
+<p>Alle Leiter, die zum Verbraucher hin- und zurückführen, laufen durch einen Ring aus Eisen. Ist alles in Ordnung, fließt genauso viel hin wie zurück. Die Magnetfelder heben sich auf. Fließt ein Teil über einen Menschen oder den Schutzleiter ab, fehlt er auf dem Rückweg. Der Ring merkt den Unterschied und der RCD schaltet ab.</p>
+<div class="calc" id="btrcdp"></div>
+<p>Fasst jemand gleichzeitig L und N an, merkt der RCD nichts: Der Strom fließt hin und wieder zurück. Gegen diesen Fall schützt nur die Isolierung.</p>
+<h3>Welcher Typ erkennt was?</h3>
+<p>Elektronische Geräte erzeugen andere Fehlerströme als eine Glühlampe. Nicht jeder RCD erkennt sie. Tipp auf einen Typ, dann öffnet sich die Erklärung.</p>
+<div class="scroll" id="btrcdt"></div>
+<p class="note">Typ AC erkennt nur reine Wechselströme und ist in Deutschland nicht mehr erlaubt. <a class="q" href="#q69">69</a></p>
+<h3>Welcher Typ für welches Gerät?</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Gerät</th><th>Üblich</th><th>Darauf achten</th></tr></thead><tbody>
+<tr><td>Steckdosen, Licht, Herd</td><td>Typ A, 30 mA</td><td>Standard in jeder Wohnung</td></tr>
+<tr><td>Waschmaschine, Klimagerät, einphasige Wärmepumpe mit Umrichter</td><td>Typ A oder F</td><td>F, wenn der Hersteller es verlangt oder Typ A ohne Grund auslöst</td></tr>
+<tr><td>Wallbox mit eingebauter 6-mA-DC-Erkennung</td><td>Typ A, 30 mA, eigener RCD je Ladepunkt</td><td>Steht im Datenblatt als RDC-DD oder DC-Fehlerstromerkennung</td></tr>
+<tr><td>Wallbox ohne DC-Erkennung</td><td>Typ B, 30 mA</td><td>Nie hinter einen Typ A schalten</td></tr>
+<tr><td>PV-Wechselrichter, Speicher</td><td>Meist Typ A, manchmal B</td><td>Der Hersteller schreibt es in die Anleitung</td></tr>
+<tr><td>Dreiphasige Wärmepumpe oder Maschine mit Frequenzumrichter</td><td>Typ B</td><td>Herstellerangabe zählt</td></tr></tbody></table></div>
+<h3>Wo 30 mA vorgeschrieben sind</h3>
+<p>Nach DIN VDE 0100-410 brauchen diese Stromkreise einen RCD mit höchstens 30 mA als zusätzlichen Schutz:</p>
+<ul><li>Steckdosen bis 32 A, die von Laien benutzt werden</li><li>Stromkreise im Freien für tragbare Geräte bis 32 A</li><li>Stromkreise für Licht in Wohnungen</li><li>Alle Stromkreise im Bad (DIN VDE 0100-701)</li><li>Jeder Ladepunkt für Elektroautos (DIN VDE 0100-722)</li></ul>
+<p class="note">In eigenen Worten zusammengefasst. Verbindlich ist die gültige Norm.</p>
+<h3>Wie viele RCDs und wie aufteilen?</h3>
+<ul><li><b>Nicht alles an einen RCD.</b> Löst er aus, ist sonst das ganze Haus dunkel, auch Kühlschrank und Heizung.</li><li><b>Nach Räumen oder Etagen aufteilen,</b> nicht nach Art. Fällt ein RCD, soll in jedem Raum noch Licht sein.</li><li><b>Ableitströme beachten.</b> Jedes Gerät mit Netzfilter leitet etwas Strom ab. Die Summe hinter einem RCD sollte unter 30 Prozent des Bemessungsfehlerstroms bleiben, also unter 9 mA bei 30 mA. Sonst löst er ohne echten Fehler aus.</li><li><b>Wichtige Geräte einzeln schützen,</b> etwa Gefriertruhe, Heizung oder Wallbox, mit eigenem RCD oder einem FI/LS-Schalter.</li><li><b>Neutralleiter nie mischen.</b> Jeder RCD hat seine eigene N-Klemme. Ein N, der zum falschen RCD führt, lässt beide auslösen.</li></ul>
+<h3>Im TT-System, zum Beispiel in Jena</h3>
+<p>Im TT-System ist der Erdwiderstand meist zu groß, als dass ein LS-Schalter bei einem Körperschluss schnell genug auslöst. Dann übernimmt der RCD den <b>Fehlerschutz</b>. Die Bedingung: Erdwiderstand mal Bemessungsfehlerstrom höchstens 50 V. Bei 30 mA darf der Anlagenerder bis über 1.600 Ω haben, bei 300 mA rund 166 Ω.</p>
+<p>Auch die Leitung vom Zähler zur Unterverteilung braucht dann Schutz. Oft sitzt dafür ein selektiver RCD mit 300 mA am Anfang der Anlage.</p>
+<p><a href="#t-jena">Vorgaben für Jena</a> · <a href="#t-abschalt">Abschaltung prüfen</a></p>
+</section>
+
+<section id="t-btschalt" data-ix="sicherung">
+<h2>Schalten, Trennen, Steuern</h2>
+<p class="lead">Nicht jeder Schalter schützt. Manche trennen nur, manche schalten Lasten aus der Ferne, manche überwachen das Netz.</p>
+<div class="btk" data-btg="schalt"></div>
+<h3>Trennen, schalten, schützen: der Unterschied</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Gerät</th><th>Unter Last schalten?</th><th>Löst bei Kurzschluss aus?</th><th>Wofür</th></tr></thead><tbody>
+<tr><td>Trennschalter</td><td>Nein</td><td>Nein</td><td>Sichtbare Trennstrecke zum Arbeiten</td></tr>
+<tr><td>Lasttrennschalter, Hauptschalter</td><td>Ja</td><td>Nein</td><td>Anlage oder Verteiler ausschalten</td></tr>
+<tr><td>Sicherungslasttrennschalter</td><td>Ja</td><td>Ja, über die Sicherungen</td><td>Abgänge in Hauptverteilungen</td></tr>
+<tr><td>Leistungsschalter</td><td>Ja</td><td>Ja, einstellbar</td><td>Große Ströme, Gewerbe, Trafo</td></tr>
+<tr><td>LS-Schalter</td><td>Ja</td><td>Ja</td><td>Jeder Stromkreis</td></tr>
+<tr><td>Schütz, Relais</td><td>Ja, ferngesteuert</td><td>Nein</td><td>Lasten automatisch schalten</td></tr></tbody></table></div>
+<p><a href="#t-guter">Mehr dazu im Kapitel Schaltplan</a></p>
+<h3>Klemmen von Schütz und Relais lesen</h3>
+<p>Die Klemmen haben genormte Nummern. Wer sie kennt, kann jeden Schaltplan lesen.</p>
+<div class="bild"><div class="scroll" id="btkont"></div></div>
+<table class="zw2"><tbody>
+<tr><th>A1 und A2</th><td>Die Spule. Liegt hier Spannung an, zieht das Schütz an.</td></tr>
+<tr><th>1-2, 3-4, 5-6</th><td>Hauptkontakte, meist Schließer für L1, L2, L3. Ungerade Zahl oben, gerade unten.</td></tr>
+<tr><th>13-14, 43-44</th><td>Hilfskontakt als Schließer. Die zweite Ziffer 3-4 bedeutet Schließer.</td></tr>
+<tr><th>21-22, 31-32</th><td>Hilfskontakt als Öffner. Die zweite Ziffer 1-2 bedeutet Öffner.</td></tr>
+<tr><th>11-12-14</th><td>Wechsler: 11 ist die Mitte, 12 der Öffner, 14 der Schließer.</td></tr></tbody></table>
+<h3>Steuern nach § 14a</h3>
+<p>Steuerbare Geräte wie Wallbox und Wärmepumpe muss der Netzbetreiber bei Bedarf herunterregeln können. Der Befehl kommt von der Steuerbox, digital oder über einen Relaiskontakt. Schütz und Koppelrelais leiten ihn weiter, wenn das Gerät keinen passenden Eingang hat.</p>
+<p><a href="#t-14schnitt">Klemmen, Koppelrelais und EMS im Kapitel § 14a</a></p>
+</section>
+
+<section id="t-btspd" data-ix="sicherung">
+<h2>Überspannung und Brand</h2>
+<p class="lead">Blitze und Schaltvorgänge erzeugen kurze Spannungsspitzen von mehreren tausend Volt. Überspannungsschutz leitet sie zur Erde ab. Brandschutzschalter erkennen Lichtbögen in beschädigten Leitungen.</p>
+<div class="btk" data-btg="spd"></div>
+<h3>Die zwei Prüfwellen: Blitzstrom und Überspannung</h3>
+<p>Überspannungsschutz wird mit genormten Stromstößen geprüft. Die Zahlen geben an, nach wie vielen Mikrosekunden der Stoß seinen Höchstwert erreicht und nach wie vielen er auf die Hälfte abgeklungen ist.</p>
+<div class="bild"><div class="scroll" id="btwel"></div></div>
+<p>Die Welle <b>10/350 µs</b> steht für einen direkten Blitzstrom. Sie dauert lange und trägt sehr viel Energie. Das hält nur Typ 1 aus. Die Welle <b>8/20 µs</b> steht für Überspannungen aus entfernten Blitzen und Schaltvorgängen. Dafür ist Typ 2 gemacht. <a class="q" href="#q71">71</a></p>
+<h3>Typ 1, 2 und 3 hintereinander</h3>
+<p>Ein Gerät allein reicht nicht. Jede Stufe senkt die Spannung weiter, bis sie für die Geräte ungefährlich ist. Tipp auf eine Stufe.</p>
+<div class="bild"><div class="scroll" id="btzon"></div></div>
+<h3>Pflicht oder nicht?</h3>
+<ul><li><b>Typ 2</b> ist nach DIN VDE 0100-443 in neuen Wohngebäuden praktisch immer gefordert, ebenso bei großen Änderungen.</li><li><b>Typ 1</b> ist nötig, wenn das Gebäude einen äußeren Blitzschutz hat, also eine Fangeinrichtung auf dem Dach, oder an einer Freileitung hängt.</li><li><b>Typ 3</b> ist freiwillig und schützt einzelne empfindliche Geräte.</li><li>Ist die Unterverteilung mehr als etwa 10 m Leitung vom Überspannungsschutz im Zählerschrank entfernt, braucht sie einen eigenen Typ 2.</li></ul>
+<p class="note">In eigenen Worten zusammengefasst. Welche Geräte gefordert sind, hängt von der Risikobewertung nach DIN VDE 0100-443 und den Vorgaben des Netzbetreibers ab.</p>
+<h3>Anschluss: kurz und V-förmig</h3>
+<p>Jeder Zentimeter Leitung zum Ableiter erhöht die Spannung, die bei den Geräten ankommt. Darum gilt: Leitungen so kurz wie möglich, zusammen höchstens 0,5 m. Noch besser ist die V-Verdrahtung, bei der die Leitung direkt durch die Klemme des Ableiters läuft.</p>
+<div class="bild"><div class="scroll" id="btvv"></div></div>
+<h3>Schaltung nach Netzform</h3>
+<table class="zw2"><tbody>
+<tr><th>TN-C</th><td>3 Ableiter zwischen L1, L2, L3 und PEN (3+0)</td></tr>
+<tr><th>TN-S</th><td>4 Ableiter (4+0) oder 3 Ableiter und eine Funkenstrecke zwischen N und PE (3+1)</td></tr>
+<tr><th>TT, zum Beispiel Jena</th><td>Immer 3+1: drei Ableiter von L nach N, eine Summenfunkenstrecke von N nach PE</td></tr></tbody></table>
+<p>Im TT-System darf zwischen N und Erde im Normalbetrieb kein Strom fließen. Die Funkenstrecke leitet erst bei einer Überspannung. Darum ist hier die Schaltung 3+1 Pflicht.</p>
+<h3>Brandschutzschalter: wann sinnvoll?</h3>
+<p>Ein gebrochener Draht im Kabel oder eine lockere Klemme kann einen Lichtbogen bilden. Der Strom steigt dabei nicht, er fließt auch nicht zur Erde. LS-Schalter und RCD merken nichts. Der Brandschutzschalter (AFDD) erkennt das typische Rauschen des Lichtbogens. <a class="q" href="#q72">72</a></p>
+<p>DIN VDE 0100-420 empfiehlt ihn für einphasige Stromkreise in Räumen mit Schlafplätzen in Heimen und Kitas, in Räumen mit besonderer Brandgefahr, in Gebäuden aus brennbaren Baustoffen wie Holzhäusern und in Räumen mit unersetzlichen Gütern. Wird er dort nicht eingebaut, ist das in einer Risikobewertung zu begründen.</p>
+</section>
+
+<section id="t-btmess" data-ix="sicherung">
+<h2>Messen und Zählen</h2>
+<p class="lead">Der Zähler und alles, was dazugehört. Diese Geräte gehören meist dem Messstellenbetreiber, nicht dem Kunden.</p>
+<div class="btk" data-btg="mess"></div>
+<h3>Wo sitzt was im Zählerschrank?</h3>
+<p>Zähler und Gateway sitzen im Zählerfeld, die Steuerbox im Raum für Zusatzanwendungen. Davor liegt der netzseitige Anschlussraum mit dem SLS-Schalter, dahinter der anlagenseitige mit Hauptschalter und Abzweigklemme.</p>
+<p><a href="#t-aufbau">Zählerschrank zum Antippen</a> · <a href="#t-platz">Wie viel Platz welches Gerät braucht</a></p>
+<h3>Direkt messen oder mit Wandler?</h3>
+<p>Bis zu einem bestimmten Strom fließt der ganze Strom durch den Zähler. Das heißt direkte Messung. Die Grenze legt der Netzbetreiber fest, meist zwischen 63 und 100 A. Darüber messen Stromwandler einen kleinen Teil des Stroms, zum Beispiel 5 A bei 250 A. Der Zähler rechnet das hoch.</p>
+<p><a href="#t-zwahl">Zählerarten, Wandler und Kaskade</a></p>
+</section>
+
+<section id="t-btvert" data-ix="sicherung">
+<h2>Verteilen und Verbinden</h2>
+<p class="lead">Schienen, Klemmen und Leitungen bringen den Strom von Gerät zu Gerät. Hier passieren die meisten Fehler beim Verdrahten.</p>
+<div class="btk" data-btg="vert"></div>
+<h3>Aderfarben</h3>
+<div class="bild"><div class="scroll" id="btader"></div></div>
+<p>Grün-gelb ist immer und ausschließlich der Schutzleiter. Blau ist der Neutralleiter. Braun, Schwarz und Grau sind die drei Außenleiter. In Altanlagen vor etwa 2006 findest du noch andere Farben, etwa Rot für N oder Grau für PE. Dann vorher messen.</p>
+<h3>Leitungsnamen entschlüsseln</h3>
+<p>Tipp auf eine Leitung. Jeder Buchstabe und jede Zahl wird erklärt.</p>
+<div class="calc" id="btdec"></div>
+<h3>Querschnitt und Sicherung: übliche Paare</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Querschnitt Kupfer</th><th>Üblicher LS-Schalter</th><th>Typisch für</th></tr></thead><tbody>
+<tr><td>1,5 mm²</td><td>B16, bei Wärmedämmung oder Häufung B13 oder B10</td><td>Licht, Steckdosen</td></tr>
+<tr><td>2,5 mm²</td><td>B16 oder B20</td><td>Küche, Waschmaschine, lange Steckdosenkreise, Herd mit 3 × B16</td></tr>
+<tr><td>4 mm²</td><td>B25 oder B32</td><td>Durchlauferhitzer, kleine Unterverteilung</td></tr>
+<tr><td>6 mm²</td><td>32 A, je nach Verlegung bis 40 A</td><td>Wallbox 22 kW mit kurzer Leitung</td></tr>
+<tr><td>10 mm²</td><td>50 A</td><td>Zuleitung zur Unterverteilung</td></tr>
+<tr><td>16 mm²</td><td>63 A</td><td>Hauptleitung, große Unterverteilung</td></tr></tbody></table></div>
+<p class="note">Faustwerte für kurze Leitungen ohne Häufung und ohne Wärmedämmung. Verlegeart, Länge und Spannungsfall entscheiden. Immer nachrechnen: <a href="#t-leitung">Leitung prüfen</a> oder <a href="#skr">Sicherung, RCD und Kabel berechnen</a>.</p>
+<h3>N und PE: wo sie getrennt werden</h3>
+<p>Im TN-C-System kommt ein gemeinsamer Leiter für N und PE ins Haus, der PEN. An einer Stelle, meist im Hausanschlusskasten oder im Zählerschrank, wird er in N und PE aufgeteilt. Danach dürfen N und PE <b>nie wieder</b> verbunden werden, sonst fließt Betriebsstrom über den Schutzleiter und RCDs lösen aus.</p>
+<p>Im TT-System gibt es keinen PEN. Der PE kommt vom eigenen Erder über die Haupterdungsschiene.</p>
+<p><a href="#t-buch">Die Netzformen und ihre Buchstaben</a></p>
+</section>
+
+<section id="t-btuv" data-ix="sicherung">
+<h2>Unterverteilung</h2>
+<p class="lead">Die Unterverteilung, auch Stromkreisverteiler oder Sicherungskasten, verteilt den Strom auf die einzelnen Stromkreise. Hier sitzen RCD, LS-Schalter und Steuergeräte.</p>
+<p>Tipp auf ein Gerät im Bild. Oben wählst du das Beispiel.</p>
+<div class="calc" id="btuv"></div>
+<h3>Was ist eine Unterverteilung?</h3>
+<p>Jede Anlage beginnt am Zähler. Danach muss der Strom auf viele Stromkreise aufgeteilt werden, und jeder braucht seinen eigenen Schutz. Das passiert im Stromkreisverteiler. Im Einfamilienhaus kann er das Verteilerfeld im Zählerschrank sein oder ein eigener Kasten, oft im Flur oder Hauswirtschaftsraum. In Mehrfamilienhäusern hat jede Wohnung ihren eigenen.</p>
+<p>„Unterverteilung“ heißt er, weil er unter einer anderen Verteilung hängt: unter dem Zählerschrank oder unter einer Hauptverteilung.</p>
+<h3>Wie viele Reihen und Teilungseinheiten?</h3>
+<p>Verteiler werden nach Reihen verkauft. Eine Reihe fasst meist 12 TE, eine TE ist 18 mm breit.</p>
+<div class="bild"><div class="scroll" id="btrei"></div></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Wofür</th><th>Üblich</th></tr></thead><tbody>
+<tr><td>Garage, Gartenhaus, Werkstatt-Ecke</td><td>1 Reihe, 12 TE (Kleinverteiler)</td></tr>
+<tr><td>Einraumwohnung</td><td>mindestens 3 Reihen, 36 TE</td></tr>
+<tr><td>Wohnung mit mehreren Räumen</td><td>mindestens 4 Reihen, 48 TE</td></tr>
+<tr><td>Einfamilienhaus ohne PV, Wärmepumpe und Wallbox</td><td>4 bis 5 Reihen, 48 bis 60 TE</td></tr>
+<tr><td>Einfamilienhaus mit PV, Speicher, Wärmepumpe, Wallbox</td><td>5 bis 7 Reihen, 60 bis 84 TE, oft auf zwei Verteiler verteilt</td></tr>
+<tr><td>Wohnung über mehrere Etagen</td><td>mindestens zwei Verteiler, der zweite mit mindestens 2 Reihen</td></tr></tbody></table></div>
+<p>DIN 18015 empfiehlt rund 20 Prozent Reserve. Nachrüsten ist fast immer teurer als ein größerer Verteiler. <a class="q" href="#q24">24</a> <a class="q" href="#q31">31</a></p>
+<h3>Aufputz, Unterputz oder Hohlwand?</h3>
+<table class="zw2"><tbody>
+<tr><th>Aufputz</th><td>Hängt auf der Wand. Einfach nachzurüsten, typisch in Keller, Garage und Altbau.</td></tr>
+<tr><th>Unterputz</th><td>Sitzt in einer Nische in der Wand, nur die Tür schaut heraus. Typisch im Neubau mit Mauerwerk.</td></tr>
+<tr><th>Hohlwand</th><td>Für Trockenbau- und Ständerwände, mit Spannkrallen befestigt.</td></tr>
+<tr><th>Verteilerfeld im Zählerschrank</th><td>Spart einen Kasten. Im Feld über dem AAR dürfen nur begrenzt Dauerströme laufen.</td></tr></tbody></table>
+<h3>So wird sie bestückt</h3>
+<ol><li><b>Oben die Einspeisung:</b> Zuleitung auf Hauptschalter oder Klemmen, daneben der Überspannungsschutz Typ 2, wenn die UV weit vom Zählerschrank weg ist.</li><li><b>Je Reihe eine RCD-Gruppe:</b> links der RCD, rechts daneben seine LS-Schalter. Die Phasenschiene verbindet sie.</li><li><b>Außenleiter gleichmäßig verteilen:</b> Einphasige Stromkreise reihum auf L1, L2, L3 legen, damit keine Phase überlastet wird.</li><li><b>Steuergeräte zusammen:</b> Schütze, Relais, Stromstoßschalter und Energiemanager in eine eigene Reihe.</li><li><b>Unten die Klemmen:</b> N-Klemmen je RCD, PE-Schiene, Reihenklemmen für die abgehenden Leitungen.</li><li><b>Reserve frei lassen</b> und mit Blindabdeckungen verschließen.</li></ol>
+<h3>Zuleitung zur Unterverteilung</h3>
+<p>Die Leitung vom Zählerschrank zur Unterverteilung ist fünfadrig: L1, L2, L3, N und PE. In Wohnungen ist meist NYM-J 5 × 10 mm² oder 5 × 16 mm² verlegt, geschützt vom SLS-Schalter oder einem LS-Schalter im AAR. Der Querschnitt hängt von der Absicherung, der Länge und der Verlegeart ab.</p>
+<p>Im TT-System braucht auch diese Leitung einen Fehlerschutz, oft durch einen selektiven RCD am Anfang.</p>
+<h3>Beschriftung und Stromkreisliste</h3>
+<p>Jedes Schutzgerät muss so beschriftet sein, dass man erkennt, welchen Stromkreis es schützt. Das verlangt DIN VDE 0100-514. Gut ist ein Plan in der Tür mit Nummer, Raum, Schutzgerät und Leitung. Dazu gehört der Übersichtsschaltplan in die Anlagendokumentation.</p>
+<h3>Häufige Fehler</h3>
+<ul><li>Zu kleiner Verteiler ohne Reserve</li><li>Alle Stromkreise hinter einem einzigen RCD</li><li>Neutralleiter von RCD-Gruppen vertauscht oder auf eine gemeinsame N-Schiene gelegt</li><li>Einphasige Stromkreise alle auf L1</li><li>Phasenschiene ohne Endkappe, Einspeisung am Ende überlastet</li><li>Keine Beschriftung, keine Dokumentation</li><li>Überspannungsschutz fehlt in einer weit entfernten UV</li></ul>
+<p><a href="#t-platz">TE-Rechner: Passt alles hinein?</a></p>
+</section>
+</div>
+
 <div id="v-plan" data-view hidden>
 <section>
 <h2>Übersichtsschaltplan selbst bauen</h2>
@@ -1880,6 +2227,12 @@ dialog::backdrop{background:#000a}
 <li id="q65">[65] Stromnetz Berlin: <a href="https://www.stromnetz.berlin/files/globalassets/dokumente/technische-anschlussbedingungen/tab-ns-nord-2023/TAB_NS_Nord_2023_v2-0_Erlaeuterungen_Berlin.pdf">Erläuterungen zu den TAB NS Nord 2023 v2.0, Juli 2024</a></li>
 <li id="q66">[66] Mainzer Netze: <a href="https://www.mainzer-netze.de/-/media/project/mainzer-stadtwerke/websites-mainzer-netze/mainzer-netze/dateien/ordnerstruktur-clean/g_s_w_anschluss/strom/s_technische-anschlussbedingungen-tab-ns.pdf">TAB Niederspannung, Ausgabe November 2026</a></li>
 <li id="q67">[67] Wikipedia: <a href="https://de.wikipedia.org/wiki/Teilungseinheit">Teilungseinheit</a>; Hager: <a href="https://hager.com/de/katalog/produkt/hts335e-sls-schalter-3p-e-35a-sammelschiene-qc">SLS-Schalter HTS335E</a></li>
+<li id="q68">[68] Wikipedia: <a href="https://de.wikipedia.org/wiki/Leitungsschutzschalter">Leitungsschutzschalter</a></li>
+<li id="q69">[69] Wikipedia: <a href="https://de.wikipedia.org/wiki/Fehlerstromschutzschalter">Fehlerstromschutzschalter</a></li>
+<li id="q70">[70] Wikipedia: <a href="https://de.wikipedia.org/wiki/Schmelzsicherung">Schmelzsicherung</a></li>
+<li id="q71">[71] Wikipedia: <a href="https://de.wikipedia.org/wiki/%C3%9Cberspannungsschutz">Überspannungsschutz</a></li>
+<li id="q72">[72] Wikipedia: <a href="https://de.wikipedia.org/wiki/Brandschutzschalter">Brandschutzschalter</a></li>
+<li id="q73">[73] Wikipedia: <a href="https://de.wikipedia.org/wiki/Selektiver_Hauptleitungsschutzschalter">Selektiver Hauptleitungsschutzschalter</a></li>
 </ol></section>
 </div>
 
@@ -2878,4 +3231,4 @@ const alt=ls.get('na-plan');let okp=false;try{if(alt&&S[alt.s]&&Array.isArray(al
 zk(10);such();ausH();
 window.NA={B,flow,bat,teilneu:szei,E,KF,merk,suche:such,S,N,K,NO,draw,ic,esc,q,go,FT,$,cred,ein,norm,var_,baum:()=>baum,ki:()=>ki,konzept:zk,baukasten:b=>{aufg=null;setz(b);go('t-bau')},blindneu:()=>window.NABLIND?.(),fertig(){vs.push($('v-kapitel'));E.forEach(e=>{e.go=window.NAZUL?.[e.go]||e.go;if(e.n1===undefined){e.tt=txt(e.t);e.x=txt(e.h);e.n1=norm(e.tt+' '+(e.w.startsWith('<')?'':e.w));e.n2=norm(e.k);e.n3=norm(e.x)}});such();ausH()}};
 }</script>
-<script src="normen.js"></script><script src="bilder.js"></script><script src="nachweis.js"></script><script src="plantext.js"></script><script src="menue.js"></script><script src="rechner.js"></script><script src="bedarf.js"></script><script src="konzepte.js"></script><script src="konzepte-plan.js"></script><script src="lesen.js"></script><script src="felder.js"></script><script src="glossar.js"></script><script src="begriffe-texte.js"></script><script src="struktur.js"></script><script src="kapitelsuche.js"></script><script src="begriffe.js"></script><script src="suche.js"></script><script src="fotos.js"></script><script src="gemeinsam.js"></script></body></html>
+<script src="normen.js"></script><script src="bilder.js"></script><script src="nachweis.js"></script><script src="plantext.js"></script><script src="menue.js"></script><script src="rechner.js"></script><script src="bedarf.js"></script><script src="konzepte.js"></script><script src="konzepte-plan.js"></script><script src="lesen.js"></script><script src="felder.js"></script><script src="bauteile-daten.js"></script><script src="bauteile.js"></script><script src="glossar.js"></script><script src="begriffe-texte.js"></script><script src="struktur.js"></script><script src="kapitelsuche.js"></script><script src="begriffe.js"></script><script src="suche.js"></script><script src="fotos.js"></script><script src="gemeinsam.js"></script></body></html>
