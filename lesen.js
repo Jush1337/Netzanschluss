@@ -110,8 +110,8 @@ function laufend(){const k=K[kn],t=window.KTX[kn],x={};k.sl.forEach(s=>x[s[0]]=(
  const b=k.b(),m={},w={},d={};const netz=NA.flow(b,x,m);
  const blatt=n=>n.g?({pv:1,p2:1}[n.g]?x[n.g]:-(x[n.g]||0)):0,innen=n=>n.c.reduce((s,c)=>s+(c.m?0:blatt(c)+innen(c)),0);
  (function lauf(n){if(n.m){w[n.m]=m[n.m].b-m[n.m].l;d[n.m]=-innen(n)}n.c.forEach(lauf)})(b);
- const r=schrank(kn,{tipp:1,werte:{w,d,x}}),sc=$('zsi').querySelector('.schw')?.scrollLeft||0;
- $('zsi').innerHTML=`<div class="sbx"><div class="scroll schw">${r.svg}</div><p class="note">Tipp auf eine Nummer, dann springst du zur Erklärung. Ein Tipp auf die Zahl dort führt zurück zum Bild. <span class="ku">Kupferfarben</span> ist ungemessen, <span class="bl_">blau</span> gemessen. Die wandernden Striche zeigen, wohin der Strom gerade fließt.</p><p class="lead">${r.s}</p>${nrListe(r)}</div>`;$('zsi').querySelector('.schw').scrollLeft=sc;
+ const r=schrank(kn,{tipp:1,werte:{w,d,x,aus:netz>-.004}}),sc=$('zsi').querySelector('.schw')?.scrollLeft||0;
+ $('zsi').innerHTML=`<div class="sbx"><div class="scroll schw">${r.svg}</div><p class="note">Tipp auf eine Nummer, dann springst du zur Erklärung. Ein Tipp auf die Zahl dort führt zurück zum Bild. <span class="ku">Kupferfarben</span> ist ungemessen, <span class="bl_">blau</span> gemessen. Die wandernden Striche zeigen, wohin der Strom gerade fließt. Die weißen Buchstaben A, B, C erklären jede Leitung.</p>${NA.stromweg?.(r.fw,{x,netz,zeit:UH[kt],bat:k.bat})||''}<p class="lead">${r.s}</p>${nrListe(r)}</div>`;$('zsi').querySelector('.schw').scrollLeft=sc;
  const er=(x.pv||0)+(x.p2||0),ve=['h','h2','h3','w','a'].reduce((s,q)=>s+(x[q]||0),0),sp=k.bat?x.bat:0;
  $('kwe').innerHTML=[['Erzeugung',er],['Verbrauch',ve],...(k.bat?[[sp<0?'Speicher gibt ab':'Speicher lädt',Math.abs(sp)]]:[]),[netz>0?'Ins Netz':'Aus dem Netz',Math.abs(netz)]].map(q=>`<div><span>${q[0]}</span><b>${de(q[1],1)} kW</b></div>`).join('');
  $('kwr').innerHTML=k.f.map(f=>`<tr><td>${f[0]}</td><th>${de(f[1](m,x),2)} kW</th></tr>`).join('');

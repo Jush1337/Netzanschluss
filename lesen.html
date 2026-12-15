@@ -510,6 +510,79 @@ dialog::backdrop{background:#000a}
 .kwe2{background:var(--panel);border-left:4px solid var(--red);padding:10px 14px}.btmx td,.btrt td,.btort>span{position:relative}
 .btkl text{paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round}
 .btz .m path{opacity:.8}
+
+/* ---------- Weg des Stroms im Zählerschrank ---------- */
+.sch .fwb{cursor:pointer;outline:none}
+.sch .fwk{fill:#fff;stroke:#1f6fb5;stroke-width:3}
+.sch .fwt{fill:#1f6fb5}
+.sch .fwb:hover .fwk,.sch .fwb.swan .fwk{fill:#1f6fb5;stroke:#fff}
+.sch .fwb:hover .fwt,.sch .fwb.swan .fwt{fill:#fff}
+.sch .fwb:focus-visible .fwk{stroke:#c8371e;stroke-width:4}
+.sch .fwp{fill:none;stroke:transparent;stroke-width:16;stroke-linejoin:round;pointer-events:none}
+.sch .fwp.swan{stroke:#f1c232;stroke-opacity:.6}
+.swg{margin:14px 0 18px;background:var(--panel);border-left:4px solid #1f6fb5;padding:12px 14px}
+.swh{font-weight:800;font-size:17px;margin:0 0 6px}
+.sw{list-style:none;padding:0;margin:10px 0}
+.sw li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:9px 4px;border-bottom:1px solid var(--soft);font-size:15px;line-height:1.5}
+.sw li.swan{background:light-dark(#e6f0fa,#17324a)}
+.sw .swn{width:30px;height:30px;min-height:0;padding:0;border-radius:50%;border:2.5px solid #1f6fb5;background:#fff;color:#1f6fb5;font-weight:800;font-size:14px}
+.sw li.swan .swn,.sw .swn:hover{background:#1f6fb5;color:#fff}
+.sw b{display:block}
+.sw .sww{display:block;margin-top:4px;color:var(--mut);font-size:14.5px}
+.swr{margin-top:6px}
+
+/* ---------- Baukasten Schrank bestücken ---------- */
+.bbg{margin-bottom:6px}
+.bbp{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.bbk{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:44px;padding:6px 10px;border:1.5px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);text-align:left;font-size:14px;line-height:1.25;cursor:pointer}
+.bbk span{font-size:12.5px;color:var(--mut)}
+.bbk.aus{border-style:dashed}
+.bbk[aria-pressed=true]{border-color:#2e8b57;background:light-dark(#e3f4e8,#173a24);box-shadow:0 0 0 1.5px #2e8b57}
+.bbk.aus[aria-pressed=true]{border-color:var(--red);background:light-dark(#fbe6df,#4a2a22);box-shadow:0 0 0 1.5px var(--red)}
+.bbhw{position:sticky;top:60px;z-index:3;background:var(--panel);border-left:4px solid #1f6fb5;padding:8px 12px;margin:8px 0;box-shadow:0 2px 6px rgba(0,0,0,.12);font-size:15px}
+.bbhw p{margin:4px 0}
+.bbhw .bbn{color:inherit}.bbhw:has(.bbn){border-left-color:var(--red)}.bbhw:has(.bbj){border-left-color:#2e8b57}
+.bbb{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.bbb button{min-height:40px;padding:6px 12px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-size:14px;cursor:pointer}
+.bbs{display:block;width:100%;height:auto;margin:0 auto}
+.bbs text{font-family:system-ui,Roboto,sans-serif;fill:currentColor}
+.bbs .bbf{font-size:8.5px;font-weight:700}
+.bbs .bbl{font-size:6px;font-weight:700;fill:var(--mut)}
+.bbs .bbs1{font-size:5.6px;font-weight:700}
+.bbs .bbs3{font-size:6.4px;font-weight:700}
+.bbs .bbs2{font-size:6px;fill:var(--mut)}
+.bbs .bbm{font-size:13px;font-weight:800}
+.bbs .bbr{fill:light-dark(#e9e5df,#1f1c19);stroke:var(--mut);stroke-width:1.2}
+.bbs .bbz{cursor:pointer;outline:none}
+.bbs .bbz .bg{fill:light-dark(#f7f5f1,#2a2723);stroke:light-dark(#c9c3ba,#4a443d);stroke-width:.8}
+.bbs .bbz:focus-visible .bg{stroke:var(--red);stroke-width:2}
+.bbs .bbz.ja .bg{fill:light-dark(#d9f0df,#163a22);stroke:#2e8b57;stroke-width:2}
+.bbs .bbz.voll .bg{fill:light-dark(#fbefcf,#3d3214);stroke:#b8860b;stroke-width:1.5;stroke-dasharray:4 3}
+.bbs .bbz.nein{opacity:.45}
+.bbs .bbe{fill:none;stroke:light-dark(#bdb6ac,#5a534b);stroke-width:.7;stroke-dasharray:3 2}
+.bbs .bbh_{fill:light-dark(#c8c3bb,#4d4740)}
+.bbs .bbd rect{stroke:light-dark(#4a453f,#b9b1a7);stroke-width:.7;fill:light-dark(#fff,#3a3530)}
+.bbs .bbd .lcd{fill:#c5d2b7}
+.bbs .c-r rect{fill:light-dark(#f7d9cf,#5a2c20)}
+.bbs .c-h rect{fill:light-dark(#e9edf1,#34404a)}
+.bbs .c-u rect{fill:light-dark(#fcefb4,#4a4114)}
+.bbs .c-t rect{fill:light-dark(#dde3ea,#2f3a44)}
+.bbs .c-m rect{fill:light-dark(#d6e6f5,#1c3550)}
+.bbs .c-k rect{fill:light-dark(#d8d3cb,#4b453e)}
+.bbs .bbd.pk rect:first-child{stroke:var(--red);stroke-width:2}
+.bbu{margin:14px 0 4px}
+.bbc{list-style:none;padding:0;margin:0}
+.bbc li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;padding:7px 0;border-bottom:1px solid var(--soft);font-size:15px;line-height:1.45}
+.bbc li>span:first-child{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-weight:800;font-size:13px;color:#fff;margin-top:1px}
+.bbc .ok>span:first-child{background:#2e8b57}
+.bbc .x>span:first-child{background:#c8371e}
+.bbc .w>span:first-child{background:#b8860b}
+.bbc .i>span:first-child{background:#1f6fb5;font-style:italic;font-family:Georgia,serif}
+.bbu2{margin:10px 0 4px;font-size:13px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.bbw{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:thin}
+.bbw button{flex:none;min-height:40px;padding:6px 14px;border:1.5px solid var(--line);border-radius:20px;background:var(--panel);color:var(--ink);font-size:14px;white-space:nowrap;cursor:pointer}
+.bbw button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bbhw{max-height:42vh;overflow:auto}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
 
 <nav id="nav" class="scroll" aria-label="Bereiche"><a href="#v-suche">Suchen</a><a href="#v-check">Check</a><a href="#v-regeln">4105/4110</a><a href="#v-sicherung">Absicherung</a><a href="#v-netz">Netzform</a><a href="#v-schrank">Zählerschrank</a><a href="#v-steuer">§ 14a</a><a href="#v-blind">Blindleistung</a><a href="#v-zaehler">Zählerkonzepte</a><a href="#v-plan">Schaltplan</a><a href="#v-rechnen">Rechnen</a><a href="#v-normen">Normen</a><a href="#v-ueben">Üben</a><a href="#v-quellen">Quellen</a></nav>
@@ -1933,6 +2006,23 @@ dialog::backdrop{background:#000a}
 <ul><li>Zu kleiner Verteiler ohne Reserve</li><li>Alle Stromkreise hinter einem einzigen RCD</li><li>Neutralleiter von RCD-Gruppen vertauscht oder auf eine gemeinsame N-Schiene gelegt</li><li>Einphasige Stromkreise alle auf L1</li><li>Phasenschiene ohne Endkappe, Einspeisung am Ende überlastet</li><li>Keine Beschriftung, keine Dokumentation</li><li>Überspannungsschutz fehlt in einer weit entfernten UV</li></ul>
 <p><a href="#t-platz">TE-Rechner: Passt alles hinein?</a></p>
 </section>
+
+<section id="t-btbau" data-ix="sicherung">
+<h2>Schrank bestücken</h2>
+<p class="lead">Probier selbst aus, welches Bauteil wohin im Zählerschrank darf. Die App prüft dabei die Regeln.</p>
+<p>So geht es: Oben den Schrank wählen. Dann ein Bauteil antippen. Grün leuchten die Felder, in die es hinein darf. Tipp auf ein grünes Feld, und das Bauteil sitzt in der ersten Reihe mit genug Platz. Tipp auf ein eingebautes Gerät, um es zu entfernen. Unten siehst du, was noch fehlt.</p>
+<div class="calc" id="btbau"></div>
+<h3>Warum gibt es diese Felder?</h3>
+<p>Der Zählerschrank ist in Bereiche geteilt, die verschiedenen Leuten gehören. Von unten nach oben folgt jeder Bereich dem Weg des Stroms:</p>
+<ol><li><b>NAR:</b> Hier kommt die Hauptleitung an. Der Strom ist noch nicht gezählt. Deshalb ist alles plombiert, und es sitzen nur Sammelschiene, SLS-Schalter und Überspannungsschutz Typ 1 darin.</li>
+<li><b>Zählerfeld:</b> Nur der Zähler. Unten geht ungezählter Strom hinein, oben gezählter hinaus.</li>
+<li><b>RfZ:</b> Raum des Messstellenbetreibers für Gateway und Steuerbox.</li>
+<li><b>AAR:</b> Hier beginnt die Anlage des Kunden. Wichtig ist die Trennstelle, mit der sich alles hinter dem Zähler abschalten lässt.</li>
+<li><b>Verteilerfeld:</b> RCD, LS-Schalter und Steuergeräte für die Stromkreise. Über dem AAR ist nur wenig Platz, als eigenes Feld daneben gibt es bis zu sieben Reihen.</li>
+<li><b>APZ:</b> Anschlusspunkt für die Datenleitung des Netzbetreibers. Im neuen Schrank Pflicht.</li></ol>
+<p class="note">Der Baukasten vereinfacht. Breiten in TE sind typische Werte. Welche Geräte genau zugelassen sind, legen die Technischen Anschlussbedingungen deines Netzbetreibers fest.</p>
+<p><a href="#t-aufbau">Zählerschrank zum Antippen</a> · <a href="#t-teile">Felder im Detail</a> · <a href="#t-platz">TE-Rechner</a></p>
+</section>
 </div>
 
 <div id="v-plan" data-view hidden>
@@ -3231,4 +3321,4 @@ const alt=ls.get('na-plan');let okp=false;try{if(alt&&S[alt.s]&&Array.isArray(al
 zk(10);such();ausH();
 window.NA={B,flow,bat,teilneu:szei,E,KF,merk,suche:such,S,N,K,NO,draw,ic,esc,q,go,FT,$,cred,ein,norm,var_,baum:()=>baum,ki:()=>ki,konzept:zk,baukasten:b=>{aufg=null;setz(b);go('t-bau')},blindneu:()=>window.NABLIND?.(),fertig(){vs.push($('v-kapitel'));E.forEach(e=>{e.go=window.NAZUL?.[e.go]||e.go;if(e.n1===undefined){e.tt=txt(e.t);e.x=txt(e.h);e.n1=norm(e.tt+' '+(e.w.startsWith('<')?'':e.w));e.n2=norm(e.k);e.n3=norm(e.x)}});such();ausH()}};
 }</script>
-<script src="normen.js"></script><script src="bilder.js"></script><script src="nachweis.js"></script><script src="plantext.js"></script><script src="menue.js"></script><script src="rechner.js"></script><script src="bedarf.js"></script><script src="konzepte.js"></script><script src="konzepte-plan.js"></script><script src="lesen.js"></script><script src="felder.js"></script><script src="bauteile-daten.js"></script><script src="bauteile.js"></script><script src="glossar.js"></script><script src="begriffe-texte.js"></script><script src="struktur.js"></script><script src="kapitelsuche.js"></script><script src="begriffe.js"></script><script src="suche.js"></script><script src="fotos.js"></script><script src="gemeinsam.js"></script></body></html>
+<script src="normen.js"></script><script src="bilder.js"></script><script src="nachweis.js"></script><script src="plantext.js"></script><script src="menue.js"></script><script src="rechner.js"></script><script src="bedarf.js"></script><script src="konzepte.js"></script><script src="konzepte-plan.js"></script><script src="stromweg.js"></script><script src="lesen.js"></script><script src="felder.js"></script><script src="bauteile-daten.js"></script><script src="bauteile.js"></script><script src="bauteile-bau.js"></script><script src="glossar.js"></script><script src="begriffe-texte.js"></script><script src="struktur.js"></script><script src="kapitelsuche.js"></script><script src="begriffe.js"></script><script src="suche.js"></script><script src="fotos.js"></script><script src="gemeinsam.js"></script></body></html>
